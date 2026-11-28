@@ -89,11 +89,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "https://aniketarora.be/assets/images/Portfolio.png",
+        url: "https://aniketarora.be/assets/images/Portfolio.webp",
         width: 2543,
         height: 1269,
         alt: "Image is a preview of my portfolio website",
-        type: "image/png"
+        type: "image/webp"
       }
     ]
   },
@@ -102,9 +102,9 @@ export const metadata: Metadata = {
     title: "Portfolio Of Aniket Arora",
     description:
       "Senior Data Scientist @ IBM Consulting focused on Generative AI, machine learning, and LLMs.",
-    site: "@Anipoes",
-    creator: "@Anipoes",
-    images: ["https://aniketarora.be/assets/images/Portfolio.png"]
+    site: "@AniketArora_1",
+    creator: "@AniketArora_1",
+    images: ["https://aniketarora.be/assets/images/Portfolio.webp"]
   }
 };
 

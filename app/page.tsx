@@ -62,7 +62,7 @@ const featuredProjects = [
     description:
       "This project was made with the company ML6. My team and I had to look at how we could make their office 'Future Proof'.",
     labels: "Chart.js - Google Cloud - OpenCV - Flask",
-    imageSrc: "/assets/images/Office_Of_The_Future.png",
+    imageSrc: "/assets/images/Office_Of_The_Future.webp",
     imageAlt: "Office of the Future project interface preview",
     imageClass: "c-project__img--ml6",
     githubUrl: "https://github.com/StijnVandendriessche1/MCT-S4-Project-III",
@@ -74,10 +74,10 @@ const featuredProjects = [
     description:
       "The classic snake game made as an exergame. Children between 6 to 12 years need to move the snake around by pushing buttons placed on the ground.",
     labels: "Flask - SocketIO - Python",
-    imageSrc: "/assets/images/Snek.png",
+    imageSrc: "/assets/images/Snek.webp",
     imageAlt: "Snek exergame interface preview",
     imageClass: "c-project__img--Snek",
-    githubUrl: "https://github.com/AniketArora/Project-II",
+    githubUrl: null,
     githubLabel: "View Snek Exergame on GitHub",
     layout: "Left"
   },
@@ -86,7 +86,7 @@ const featuredProjects = [
     description:
       "A Webapp & App that visualizes the most popular cryptocurrencies at the moment. The goal was to make both projects look similar.",
     labels: "Xamarin - Chart.js - Coinbase API - Micro-interactions",
-    imageSrc: "/assets/images/Krypto.png",
+    imageSrc: "/assets/images/Krypto.webp",
     imageAlt: "Krypto cryptocurrency charting interface preview",
     imageClass: "c-project__img--ml6",
     githubUrl: "https://github.com/AniketArora/Krypto-CreateIII",
@@ -128,7 +128,7 @@ const otherProjects = [
     title: "Stadsbouwers",
     description: "A website that I designed for a local builder.",
     labels: "Adobe XD",
-    githubUrl: "https://github.com/Jonas-D-M/Stadsbouwers",
+    githubUrl: "https://github.com/Nobilus/Stadsbouwers",
     githubLabel: "View Stadsbouwers project on GitHub"
   },
   {
@@ -142,7 +142,7 @@ const otherProjects = [
     title: "Daylight app",
     description: "An assignment that I got for my course on User Interaction.",
     labels: "Web - Micro-interactions",
-    githubUrl: "https://github.com/nmct-create3/daylight-app-AniketArora",
+    githubUrl: null,
     githubLabel: "View Daylight app project on GitHub"
   }
 ];
@@ -158,7 +158,7 @@ export default function HomePage() {
       <ScrollNavbar />
       <nav className="c-header" id="top">
         <div className="c-header__logo">
-          <a href="#top">
+          <a href="#top" aria-label="A. Aniket Arora">
             <svg
               className="c-logo"
               xmlns="http://www.w3.org/2000/svg"
@@ -229,6 +229,7 @@ export default function HomePage() {
         </div>
       </nav>
 
+      <main>
       <header className="o-container">
         <div className="c-top">
           <div className="c-top__background-image">
@@ -251,7 +252,7 @@ export default function HomePage() {
             <div className="c-top__right">
               <div className="c-top__text">Hi, my name is.</div>
               <h1 className="c-top__name">Aniket Arora.</h1>
-              <div className="c-top__text">And I'm a Senior Data Scientist.</div>
+              <div className="c-top__text">And I&apos;m a Senior Data Scientist.</div>
             </div>
           </div>
         </div>
@@ -270,19 +271,19 @@ export default function HomePage() {
                 <div className="c-content__line"></div>
               </div>
               <p className="c-about">
-                Hello, my name is <span>Aniket Arora</span>. I'm a <span>Senior Data Scientist</span> at{" "}
+                Hello, my name is <span>Aniket Arora</span>. I&apos;m a <span>Senior Data Scientist</span> at{" "}
                 <span>IBM Consulting</span> in <span>Belgium</span>. As a data scientist with a focus on{" "}
                 <span>Generative AI</span>, I transform complex data into actionable insights that drive innovation
                 and business growth. My expertise in <span>machine learning</span>, <span>deep learning</span>, and{" "}
                 <span>statistical analysis</span> helps me build intelligent, data-driven solutions across industries.
-                I'm committed to continuous learning and exploring new methods and applications in Generative AI to
+                I&apos;m committed to continuous learning and exploring new methods and applications in Generative AI to
                 unlock transformative potential.
               </p>
               <article className="c-about__list">
                 <ul className="c-list c-list--grid">
                   {aboutHighlights.map((item) => (
                     <li key={item}>
-                      <h4>{item}</h4>
+                      <h3>{item}</h3>
                     </li>
                   ))}
                 </ul>
@@ -358,7 +359,7 @@ export default function HomePage() {
                 <ul className="c-list">
                   {educationItems.map((item) => (
                     <li key={item}>
-                      <h4>{item}</h4>
+                      <h3>{item}</h3>
                     </li>
                   ))}
                 </ul>
@@ -411,11 +412,13 @@ export default function HomePage() {
                   <h3 className="c-project__name">{project.title}</h3>
                   <p className="c-project__details">{project.description}</p>
                   <p className="c-project__labels">{project.labels}</p>
-                  <div className="c-project__links">
-                    <a href={project.githubUrl} aria-label={project.githubLabel}>
-                      <GithubIcon size={40} />
-                    </a>
-                  </div>
+                  {project.githubUrl ? (
+                    <div className="c-project__links">
+                      <a href={project.githubUrl} aria-label={project.githubLabel}>
+                        <GithubIcon size={40} />
+                      </a>
+                    </div>
+                  ) : null}
                 </div>
               );
               return (
@@ -497,7 +500,7 @@ export default function HomePage() {
             <p
               className="c-content__text"
             >
-              I'm always open to connecting about data science, Generative AI, and consulting opportunities. If you have
+              I&apos;m always open to connecting about data science, Generative AI, and consulting opportunities. If you have
               a project or collaboration in mind, feel free to mail me and I will get back as soon as possible!
             </p>
 
@@ -511,6 +514,7 @@ export default function HomePage() {
           </footer>
         </div>
       </div>
+      </main>
       <CookieBanner />
     </>
   );

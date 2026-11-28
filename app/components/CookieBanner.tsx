@@ -1,28 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const listeners = new Set<() => void>();
+let sessionDismissed = false;
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function emit() {
+  listeners.forEach((listener) => listener());
+}
+
+function persistedHidden() {
+  try {
+    return window.localStorage.getItem("cookies") != null;
+  } catch {
+    return false;
+  }
+}
+
+function getSnapshot() {
+  return sessionDismissed || persistedHidden();
+}
+
+const hiddenOnServer = true;
+
+function getServerSnapshot() {
+  return hiddenOnServer;
+}
 
 export default function CookieBanner() {
-  const [isHidden, setIsHidden] = useState(true);
-
-  useEffect(() => {
-    try {
-      const storage = window.localStorage;
-      if (storage.getItem("cookies") == null) {
-        setIsHidden(false);
-      }
-    } catch (error) {
-      setIsHidden(false);
-    }
-  }, []);
+  const isHidden = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const handleConfirm = () => {
     try {
       window.localStorage.setItem("cookies", "true");
-    } catch (error) {
-      // Ignore storage errors; the banner still dismisses for this session.
+    } catch {
+      sessionDismissed = true;
     }
-    setIsHidden(true);
+    emit();
   };
 
   return (
