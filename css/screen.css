@@ -159,6 +159,7 @@ Default markup for images to make them responsive
 
 img {
   max-width: 100%;
+  height: auto;
   vertical-align: top;
 }
 

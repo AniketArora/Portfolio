@@ -59,6 +59,7 @@ export default async function ProjectPage({
               height={project.image.height}
               sizes="(max-width: 991px) 100vw, 720px"
               priority
+              fetchPriority="high"
             />
           ) : null}
           {project.labels ? (
