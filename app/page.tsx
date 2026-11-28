@@ -1,6 +1,7 @@
 import Image from "next/image";
 import CookieBanner from "./components/CookieBanner";
 import ScrollNavbar from "./components/ScrollNavbar";
+import { featuredProjects, otherProjects } from "../lib/projects";
 
 const GithubIcon = ({ size }: { size: number }) => (
   <svg className="c-project__link" xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24">
@@ -55,102 +56,6 @@ const educationItems = [
   "Guldensporencollege Kaai - Informaticabeheer · 2016 - 2018",
   "Spes Nostra Heule - Handel · 2012 - 2016"
 ];
-
-const featuredProjects = [
-  {
-    title: "Office Of The Future - ML6",
-    description:
-      "This project was made with the company ML6. My team and I had to look at how we could make their office 'Future Proof'.",
-    labels: "Chart.js - Google Cloud - OpenCV - Flask",
-    imageSrc: "/assets/images/Office_Of_The_Future.webp",
-    imageAlt: "Office of the Future project interface preview",
-    imageClass: "c-project__img--ml6",
-    githubUrl: "https://github.com/StijnVandendriessche1/MCT-S4-Project-III",
-    githubLabel: "View Office Of The Future project on GitHub",
-    layout: "Right"
-  },
-  {
-    title: "Snek - Exergame",
-    description:
-      "The classic snake game made as an exergame. Children between 6 to 12 years need to move the snake around by pushing buttons placed on the ground.",
-    labels: "Flask - SocketIO - Python",
-    imageSrc: "/assets/images/Snek.webp",
-    imageAlt: "Snek exergame interface preview",
-    imageClass: "c-project__img--Snek",
-    githubUrl: null,
-    githubLabel: "View Snek Exergame on GitHub",
-    layout: "Left"
-  },
-  {
-    title: "Krypto - Cryptocurrency charts",
-    description:
-      "A Webapp & App that visualizes the most popular cryptocurrencies at the moment. The goal was to make both projects look similar.",
-    labels: "Xamarin - Chart.js - Coinbase API - Micro-interactions",
-    imageSrc: "/assets/images/Krypto.webp",
-    imageAlt: "Krypto cryptocurrency charting interface preview",
-    imageClass: "c-project__img--ml6",
-    githubUrl: "https://github.com/AniketArora/Krypto-CreateIII",
-    githubLabel: "View Krypto project on GitHub",
-    layout: "Right"
-  }
-];
-
-const otherProjects = [
-  {
-    title: "Apollo Fitness",
-    description: "A personalized fitness assistant (WIP) using AI agents to suggest exercises and recipes based on user preferences.",
-    labels: "Python - LangChain - PyTorch - OpenAI API",
-    githubUrl: "https://github.com/AniketArora",
-    githubLabel: "View Fitness AI Agent project on GitHub"
-  },
-  {
-    title: "Point",
-    description: "A POS system where you can manage stock, make payments, and order.",
-    labels: "Flutter - Work In Progress",
-    githubUrl: "https://github.com/AniketArora/Point",
-    githubLabel: "View Point project on GitHub"
-  },
-  {
-    title: "Quiz",
-    description: "A .NET site where you can play a quiz with friends. Includes a full auto-generated controller & repo.",
-    labels: "C# - .NET Core - Work In Progress",
-    githubUrl: "https://github.com/AniketArora/Project-Quiz-Backend",
-    githubLabel: "View Quiz project on GitHub"
-  },
-  {
-    title: "Fake News Database",
-    description: "A python server where you can connect clients to and see data.",
-    labels: "Python - Threading - NumPy",
-    githubUrl: "https://github.com/StijnVandendriessche1/project-2020-Aniket_Arora-Stijn_Vandendriessche",
-    githubLabel: "View Fake news database project on GitHub"
-  },
-  {
-    title: "Stadsbouwers",
-    description: "A website that I designed for a local builder.",
-    labels: "Adobe XD",
-    githubUrl: "https://github.com/Nobilus/Stadsbouwers",
-    githubLabel: "View Stadsbouwers project on GitHub"
-  },
-  {
-    title: "Portfolio",
-    description: "My portfolio website that you are currently on.",
-    labels: "Adobe XD - Web - Work In Progress",
-    githubUrl: "https://github.com/AniketArora/Portfolio",
-    githubLabel: "View Portfolio project on GitHub"
-  },
-  {
-    title: "Daylight app",
-    description: "An assignment that I got for my course on User Interaction.",
-    labels: "Web - Micro-interactions",
-    githubUrl: null,
-    githubLabel: "View Daylight app project on GitHub"
-  }
-];
-
-const projectImageDimensions = {
-  width: 1284,
-  height: 738
-};
 
 export default function HomePage() {
   return (
@@ -392,27 +297,31 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            {featuredProjects.map((project) => {
-              const projectImage = (
+            {featuredProjects().map((project) => {
+              const projectImage = project.image ? (
                 <div className="c-project__img">
                   <img
-                    className={project.imageClass}
-                    src={project.imageSrc}
-                    alt={project.imageAlt}
-                    width={projectImageDimensions.width}
-                    height={projectImageDimensions.height}
+                    className={project.home.imageClass}
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    width={project.image.width}
+                    height={project.image.height}
                     loading="lazy"
                     decoding="async"
                   />
                 </div>
-              );
+              ) : null;
               const projectContent = (
                 <div className="c-project__content">
                   <div className="c-project__label">Featured</div>
-                  <h3 className="c-project__name">{project.title}</h3>
-                  <p className="c-project__details">{project.description}</p>
+                  <h3 className="c-project__name">
+                    <a className="c-project__page" href={`/projects/${project.slug}`}>
+                      {project.title}
+                    </a>
+                  </h3>
+                  <p className="c-project__details">{project.summary}</p>
                   <p className="c-project__labels">{project.labels}</p>
-                  {project.githubUrl ? (
+                  {project.githubUrl && project.githubLabel ? (
                     <div className="c-project__links">
                       <a href={project.githubUrl} aria-label={project.githubLabel}>
                         <GithubIcon size={40} />
@@ -422,8 +331,8 @@ export default function HomePage() {
                 </div>
               );
               return (
-                <article key={project.title} className={`c-content__project__${project.layout}`}>
-                  {project.layout === "Right" ? (
+                <article key={project.slug} className={`c-content__project__${project.home.layout}`}>
+                  {project.home.layout === "Right" ? (
                     <>
                       {projectImage}
                       {projectContent}
@@ -451,13 +360,13 @@ export default function HomePage() {
             </div>
 
             <div className="c-content__grid">
-              {otherProjects.map((project) => (
-                <article key={project.title} className="c-content__cube u-x-span-1-bp3">
+              {otherProjects().map((project) => (
+                <article key={project.slug} className="c-content__cube u-x-span-1-bp3">
                   <div className="c-cube__icons">
                     <div className="c-cube__folder">
                       <FolderIcon />
                     </div>
-                    {project.githubUrl ? (
+                    {project.githubUrl && project.githubLabel ? (
                       <div className="c-cube__github">
                         <a href={project.githubUrl} aria-label={project.githubLabel}>
                           <GithubIcon size={32} />
@@ -465,8 +374,12 @@ export default function HomePage() {
                       </div>
                     ) : null}
                   </div>
-                  <h3 className="c-cube__title">{project.title}</h3>
-                  <p className="c-cube__text">{project.description}</p>
+                  <h3 className="c-cube__title">
+                    <a className="c-project__page" href={`/projects/${project.slug}`}>
+                      {project.title}
+                    </a>
+                  </h3>
+                  <p className="c-cube__text">{project.summary}</p>
                   <p className="c-cube__labels">{project.labels}</p>
                 </article>
               ))}

@@ -985,6 +985,14 @@ li {
   margin-bottom: 16px;
 }
 
+a.c-project__page,
+a.c-project__page:visited,
+a.c-project__page:hover,
+a.c-project__page:active {
+  color: inherit;
+  text-decoration: none;
+}
+
 .c-project__details {
   background-color: var(--global-beta);
   padding: 24px;
