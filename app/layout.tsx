@@ -88,24 +88,14 @@ export const metadata: Metadata = {
     url: "/",
     type: "website",
     siteName,
-    locale: "en_US",
-    images: [
-      {
-        url: "https://aniketarora.be/assets/images/Portfolio.webp",
-        width: 2543,
-        height: 1269,
-        alt: "Image is a preview of my portfolio website",
-        type: "image/webp"
-      }
-    ]
+    locale: "en_US"
   },
   twitter: {
     card: "summary_large_image",
     title: homeTitle,
     description: homeDescription,
     site: twitterHandle,
-    creator: twitterHandle,
-    images: ["https://aniketarora.be/assets/images/Portfolio.webp"]
+    creator: twitterHandle
   }
 };
 
