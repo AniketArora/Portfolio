@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Roboto } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { homeDescription, homeTitle, siteName, siteUrl, twitterHandle } from "../lib/site";
 import "../css/normalize.css";
 import "../css/screen.css";
 
@@ -45,10 +46,12 @@ const structuredData = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aniketarora.be"),
-  title: "Aniket Arora",
-  description:
-    "Portfolio of Aniket Arora, Senior Data Scientist at IBM Consulting.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: homeTitle,
+    template: `%s | ${siteName}`
+  },
+  description: homeDescription,
   manifest: "/site.webmanifest",
   icons: {
     icon: [
@@ -80,12 +83,11 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: "Portfolio Of Aniket Arora",
-    description:
-      "Senior Data Scientist @ IBM Consulting focused on Generative AI, machine learning, and LLMs.",
+    title: homeTitle,
+    description: homeDescription,
     url: "/",
     type: "website",
-    siteName: "Aniket Arora",
+    siteName,
     locale: "en_US",
     images: [
       {
@@ -99,11 +101,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio Of Aniket Arora",
-    description:
-      "Senior Data Scientist @ IBM Consulting focused on Generative AI, machine learning, and LLMs.",
-    site: "@AniketArora_1",
-    creator: "@AniketArora_1",
+    title: homeTitle,
+    description: homeDescription,
+    site: twitterHandle,
+    creator: twitterHandle,
     images: ["https://aniketarora.be/assets/images/Portfolio.webp"]
   }
 };
