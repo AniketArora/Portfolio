@@ -32,11 +32,6 @@ export type Project = {
 const homepageBlurb =
   "TODO(aniket): This page only repeats the homepage blurb. Write what you did, what shipped, and what a client should know.";
 
-const featuredImage = {
-  width: 1284,
-  height: 738
-};
-
 export const projects: Project[] = [
   {
     slug: "office-of-the-future",
@@ -44,11 +39,7 @@ export const projects: Project[] = [
     summary:
       "This project was made with the company ML6. My team and I had to look at how we could make their office 'Future Proof'.",
     labels: "Chart.js - Google Cloud - OpenCV - Flask",
-    image: {
-      src: "/assets/images/Office_Of_The_Future.webp",
-      alt: "Office of the Future project interface preview",
-      ...featuredImage
-    },
+    image: null,
     githubUrl: "https://github.com/StijnVandendriessche1/MCT-S4-Project-III",
     githubLabel: "View Office Of The Future project on GitHub",
     liveUrl: null,
@@ -66,11 +57,7 @@ export const projects: Project[] = [
     summary:
       "The classic snake game made as an exergame. Children between 6 to 12 years need to move the snake around by pushing buttons placed on the ground.",
     labels: "Flask - SocketIO - Python",
-    image: {
-      src: "/assets/images/Snek.webp",
-      alt: "Snek exergame interface preview",
-      ...featuredImage
-    },
+    image: null,
     githubUrl: null,
     githubLabel: null,
     liveUrl: null,
@@ -88,11 +75,7 @@ export const projects: Project[] = [
     summary:
       "A Webapp & App that visualizes the most popular cryptocurrencies at the moment. The goal was to make both projects look similar.",
     labels: "Xamarin - Chart.js - Coinbase API - Micro-interactions",
-    image: {
-      src: "/assets/images/Krypto.webp",
-      alt: "Krypto cryptocurrency charting interface preview",
-      ...featuredImage
-    },
+    image: null,
     githubUrl: "https://github.com/AniketArora/Krypto-CreateIII",
     githubLabel: "View Krypto project on GitHub",
     liveUrl: null,

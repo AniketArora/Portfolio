@@ -1,0 +1,2368 @@
+{
+ "site": "https://f1.aniketarora.be",
+ "sources": [
+  "https://f1.aniketarora.be/assets/index-nK3mS11c.css",
+  "https://f1.aniketarora.be/assets/index-HuFY66Ej.js (team colour map)",
+  "https://f1.aniketarora.be/data/session-dashboard/bootstrap/2026/21/11420.json (timingTower teamColor)"
+ ],
+ "fetched": "2026-11-28T23:30:39+01:00",
+ "team": {
+  "red_bull": "#3671C6",
+  "ferrari": "#E80020",
+  "mercedes": "#27F4D2",
+  "mclaren": "#FF8000",
+  "aston_martin": "#229971",
+  "alpine": "#0093CC",
+  "williams": "#64C4FF",
+  "rb": "#6692FF",
+  "haas": "#B6BABD",
+  "sauber": "#52E252",
+  "alphatauri": "#5E8FAA",
+  "alfa": "#C92D4B",
+  "cadillac": "#CFB023",
+  "racing_bulls": "#6692FF",
+  "data #00A1E8": "#00A1E8",
+  "data #00D7B6": "#00D7B6",
+  "data #1868DB": "#1868DB",
+  "data #229971": "#229971",
+  "data #4781D7": "#4781D7",
+  "data #6C98FF": "#6C98FF",
+  "data #909090": "#909090",
+  "data #9C9FA2": "#9C9FA2",
+  "data #ED1131": "#ED1131",
+  "data #F47600": "#F47600",
+  "data #F50537": "#F50537"
+ },
+ "colors": [
+  {
+   "literal": "oklch(69.6% .17 162.48)",
+   "oklch": [
+    0.696,
+    0.17,
+    162.48
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.3)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.3,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.2)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.2,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.35)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.35,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(98.5% .002 265)",
+   "oklch": [
+    0.985,
+    0.002,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(20% .01 265)",
+   "oklch": [
+    0.2,
+    0.01,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(100% 0 0)",
+   "oklch": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(96.5% .003 265)",
+   "oklch": [
+    0.965,
+    0.003,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(32% .01 265)",
+   "oklch": [
+    0.32,
+    0.01,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(92% .004 265)",
+   "oklch": [
+    0.92,
+    0.004,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(99% .002 95)",
+   "oklch": [
+    0.99,
+    0.002,
+    95.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(48% .01 265)",
+   "oklch": [
+    0.48,
+    0.01,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(95.5% .012 27)",
+   "oklch": [
+    0.955,
+    0.012,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(58% .22 27)",
+   "oklch": [
+    0.58,
+    0.22,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(91.5% .004 265)",
+   "oklch": [
+    0.915,
+    0.004,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(90% .004 265)",
+   "oklch": [
+    0.9,
+    0.004,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(45% .01 265)",
+   "oklch": [
+    0.45,
+    0.01,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(95.5% .014 27)",
+   "oklch": [
+    0.955,
+    0.014,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(55% .15 148)",
+   "oklch": [
+    0.55,
+    0.15,
+    148.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(62% .15 68)",
+   "oklch": [
+    0.62,
+    0.15,
+    68.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(40% .13 148)",
+   "oklch": [
+    0.4,
+    0.13,
+    148.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(42% .12 68)",
+   "oklch": [
+    0.42,
+    0.12,
+    68.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(48% .19 27)",
+   "oklch": [
+    0.48,
+    0.19,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(55% .16 250)",
+   "oklch": [
+    0.55,
+    0.16,
+    250.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(43% .14 250)",
+   "oklch": [
+    0.43,
+    0.14,
+    250.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(55% .2 310)",
+   "oklch": [
+    0.55,
+    0.2,
+    310.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(72% .14 80)",
+   "oklch": [
+    0.72,
+    0.14,
+    80.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(60% .01 260)",
+   "oklch": [
+    0.6,
+    0.01,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(58% .1 55)",
+   "oklch": [
+    0.58,
+    0.1,
+    55.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(20% .01 265/.05)",
+   "oklch": [
+    0.2,
+    0.01,
+    265.0
+   ],
+   "alpha": 0.05,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(20% .01 265/.04)",
+   "oklch": [
+    0.2,
+    0.01,
+    265.0
+   ],
+   "alpha": 0.04,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(20% .01 265/.055)",
+   "oklch": [
+    0.2,
+    0.01,
+    265.0
+   ],
+   "alpha": 0.055,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(20% .01 265/.06)",
+   "oklch": [
+    0.2,
+    0.01,
+    265.0
+   ],
+   "alpha": 0.06,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(20% .01 265/.1)",
+   "oklch": [
+    0.2,
+    0.01,
+    265.0
+   ],
+   "alpha": 0.1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.16)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.16,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(60% .22 27)",
+   "oklch": [
+    0.6,
+    0.22,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(70% .15 80)",
+   "oklch": [
+    0.7,
+    0.15,
+    80.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(55% .01 260)",
+   "oklch": [
+    0.55,
+    0.01,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(60% .15 148)",
+   "oklch": [
+    0.6,
+    0.15,
+    148.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(68% .15 68)",
+   "oklch": [
+    0.68,
+    0.15,
+    68.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(55% .01 265/.12)",
+   "oklch": [
+    0.55,
+    0.01,
+    265.0
+   ],
+   "alpha": 0.12,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(94% .003 265)",
+   "oklch": [
+    0.94,
+    0.003,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(88% .005 265)",
+   "oklch": [
+    0.88,
+    0.005,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(55% .01 265)",
+   "oklch": [
+    0.55,
+    0.01,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(32% .018 265/.72)",
+   "oklch": [
+    0.32,
+    0.018,
+    265.0
+   ],
+   "alpha": 0.72,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(32% .018 265/.06)",
+   "oklch": [
+    0.32,
+    0.018,
+    265.0
+   ],
+   "alpha": 0.06,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.72)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.72,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(72% .16 72)",
+   "oklch": [
+    0.72,
+    0.16,
+    72.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(52% .02 260)",
+   "oklch": [
+    0.52,
+    0.02,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.18)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.18,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(70% .01 265)",
+   "oklch": [
+    0.7,
+    0.01,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(6% .006 265)",
+   "oklch": [
+    0.06,
+    0.006,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(93% .006 260)",
+   "oklch": [
+    0.93,
+    0.006,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(13% .006 265)",
+   "oklch": [
+    0.13,
+    0.006,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(15% .005 265)",
+   "oklch": [
+    0.15,
+    0.005,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(17% .005 265)",
+   "oklch": [
+    0.17,
+    0.005,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(9% .005 265)",
+   "oklch": [
+    0.09,
+    0.005,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(80% .008 260)",
+   "oklch": [
+    0.8,
+    0.008,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(20% .006 265)",
+   "oklch": [
+    0.2,
+    0.006,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(10% .005 265)",
+   "oklch": [
+    0.1,
+    0.005,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(16% .006 265)",
+   "oklch": [
+    0.16,
+    0.006,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(98% .002 95)",
+   "oklch": [
+    0.98,
+    0.002,
+    95.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(78% .008 260)",
+   "oklch": [
+    0.78,
+    0.008,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(16% .004 265)",
+   "oklch": [
+    0.16,
+    0.004,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(74% .008 260)",
+   "oklch": [
+    0.74,
+    0.008,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(15% .018 27)",
+   "oklch": [
+    0.15,
+    0.018,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(55% .22 27)",
+   "oklch": [
+    0.55,
+    0.22,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(19% .005 265)",
+   "oklch": [
+    0.19,
+    0.005,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(7% .006 265)",
+   "oklch": [
+    0.07,
+    0.006,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(60% .008 260)",
+   "oklch": [
+    0.6,
+    0.008,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(14% .005 265)",
+   "oklch": [
+    0.14,
+    0.005,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(13% .03 27)",
+   "oklch": [
+    0.13,
+    0.03,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(8% .006 265)",
+   "oklch": [
+    0.08,
+    0.006,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(16% .005 265)",
+   "oklch": [
+    0.16,
+    0.005,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(13% .02 27)",
+   "oklch": [
+    0.13,
+    0.02,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(72% .16 148)",
+   "oklch": [
+    0.72,
+    0.16,
+    148.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(78% .16 68)",
+   "oklch": [
+    0.78,
+    0.16,
+    68.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(80% .14 148)",
+   "oklch": [
+    0.8,
+    0.14,
+    148.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(84% .14 68)",
+   "oklch": [
+    0.84,
+    0.14,
+    68.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(76% .19 27)",
+   "oklch": [
+    0.76,
+    0.19,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(70% .14 250)",
+   "oklch": [
+    0.7,
+    0.14,
+    250.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(78% .12 250)",
+   "oklch": [
+    0.78,
+    0.12,
+    250.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(65% .2 310)",
+   "oklch": [
+    0.65,
+    0.2,
+    310.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(100% 0 0/.025)",
+   "oklch": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.025,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(0% 0 0/.2)",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.2,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(100% 0 0/.04)",
+   "oklch": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.04,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(0% 0 0/.38)",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.38,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(82% .15 80)",
+   "oklch": [
+    0.82,
+    0.15,
+    80.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(70% .01 260)",
+   "oklch": [
+    0.7,
+    0.01,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(65% .1 55)",
+   "oklch": [
+    0.65,
+    0.1,
+    55.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(68% .22 27)",
+   "oklch": [
+    0.68,
+    0.22,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(78% .16 80)",
+   "oklch": [
+    0.78,
+    0.16,
+    80.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(60% .16 250)",
+   "oklch": [
+    0.6,
+    0.16,
+    250.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(45% .01 260)",
+   "oklch": [
+    0.45,
+    0.01,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(50% .01 260)",
+   "oklch": [
+    0.5,
+    0.01,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(25% .005 265)",
+   "oklch": [
+    0.25,
+    0.005,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(52% .01 260)",
+   "oklch": [
+    0.52,
+    0.01,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(100% 0 0/.08)",
+   "oklch": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.08,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(20% .005 265)",
+   "oklch": [
+    0.2,
+    0.005,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(22% .006 265)",
+   "oklch": [
+    0.22,
+    0.006,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(40% .01 260)",
+   "oklch": [
+    0.4,
+    0.01,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(76% .02 260/.72)",
+   "oklch": [
+    0.76,
+    0.02,
+    260.0
+   ],
+   "alpha": 0.72,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(76% .02 260/.08)",
+   "oklch": [
+    0.76,
+    0.02,
+    260.0
+   ],
+   "alpha": 0.08,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(70% .22 27/.82)",
+   "oklch": [
+    0.7,
+    0.22,
+    27.0
+   ],
+   "alpha": 0.82,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(80% .16 72)",
+   "oklch": [
+    0.8,
+    0.16,
+    72.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(62% .02 260)",
+   "oklch": [
+    0.62,
+    0.02,
+    260.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.22)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.22,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(35% .01 265)",
+   "oklch": [
+    0.35,
+    0.01,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(82% .006 265)",
+   "oklch": [
+    0.82,
+    0.006,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(25% .01 265)",
+   "oklch": [
+    0.25,
+    0.01,
+    265.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(68% .22 27/.3)",
+   "oklch": [
+    0.68,
+    0.22,
+    27.0
+   ],
+   "alpha": 0.3,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(97% .03 27)",
+   "oklch": [
+    0.97,
+    0.03,
+    27.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.06)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.06,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.55)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.55,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.15)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.15,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.25)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.25,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "oklch(64% .24 27/.12)",
+   "oklch": [
+    0.64,
+    0.24,
+    27.0
+   ],
+   "alpha": 0.12,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#0000",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.0,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fff",
+   "oklch": [
+    1.0,
+    0.0,
+    89.88
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#000",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#00000026",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.149,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#000000b3",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.702,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#0000001a",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.102,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#00000040",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.251,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#e11d4800",
+   "oklch": [
+    0.5858,
+    0.222,
+    17.58
+   ],
+   "alpha": 0.0,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#0000000a",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.039,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#ff2f3e33",
+   "oklch": [
+    0.6475,
+    0.2383,
+    24.14
+   ],
+   "alpha": 0.2,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#0f172a06",
+   "oklch": [
+    0.2077,
+    0.0398,
+    265.75
+   ],
+   "alpha": 0.024,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#0000000d",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.051,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#0003",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.2,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#ffffff0d",
+   "oklch": [
+    1.0,
+    0.0,
+    89.88
+   ],
+   "alpha": 0.051,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#e11d4829",
+   "oklch": [
+    0.5858,
+    0.222,
+    17.58
+   ],
+   "alpha": 0.161,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#ccc",
+   "oklch": [
+    0.8452,
+    0.0,
+    89.88
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#111116",
+   "oklch": [
+    0.18,
+    0.0102,
+    285.33
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e40",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.251,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#c2c4c8",
+   "oklch": [
+    0.8199,
+    0.006,
+    264.53
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#a2a5aa",
+   "oklch": [
+    0.721,
+    0.008,
+    260.73
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#1f2227",
+   "oklch": [
+    0.251,
+    0.0105,
+    260.69
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#383b40",
+   "oklch": [
+    0.3513,
+    0.0096,
+    260.72
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#51bf68",
+   "oklch": [
+    0.7198,
+    0.1599,
+    148.01
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#f9a129",
+   "oklch": [
+    0.7796,
+    0.1598,
+    68.06
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#373b40",
+   "oklch": [
+    0.3504,
+    0.0103,
+    253.97
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e0f",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.059,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e4d",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.302,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e80",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.502,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#ff51494d",
+   "oklch": [
+    0.6764,
+    0.2116,
+    27.02
+   ],
+   "alpha": 0.302,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#ecaa0b4d",
+   "oklch": [
+    0.7802,
+    0.1599,
+    80.2
+   ],
+   "alpha": 0.302,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#9b9fa533",
+   "oklch": [
+    0.7011,
+    0.0099,
+    258.34
+   ],
+   "alpha": 0.2,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e99",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.6,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2ecc",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.8,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fff2f0",
+   "oklch": [
+    0.9708,
+    0.0143,
+    28.01
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e33",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.2,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#050302",
+   "oklch": [
+    0.1012,
+    0.0085,
+    54.77
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e26",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.149,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#00000014",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.078,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e8c",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.549,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#d2d4d8",
+   "oklch": [
+    0.8696,
+    0.0059,
+    264.53
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#0000000e",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.055,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#1d1f24",
+   "oklch": [
+    0.2393,
+    0.01,
+    268.26
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#00000047",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.278,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#0000000f",
+   "oklch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alpha": 0.059,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e14",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.078,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e66",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.4,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e59",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.349,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fd2b2e1a",
+   "oklch": [
+    0.64,
+    0.2403,
+    26.95
+   ],
+   "alpha": 0.102,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#ad524d99",
+   "oklch": [
+    0.5507,
+    0.1203,
+    24.97
+   ],
+   "alpha": 0.6,
+   "sources": [
+    "https://f1.aniketarora.be/assets/index-nK3mS11c.css"
+   ]
+  },
+  {
+   "literal": "#fafafa",
+   "oklch": [
+    0.9851,
+    0.0,
+    89.88
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/ inline <style>"
+   ]
+  },
+  {
+   "literal": "#0a0a10",
+   "oklch": [
+    0.1479,
+    0.0129,
+    284.72
+   ],
+   "alpha": 1,
+   "sources": [
+    "https://f1.aniketarora.be/ inline <style>"
+   ]
+  },
+  {
+   "literal": "#3671C6",
+   "oklch": [
+    0.5532,
+    0.1459,
+    257.86
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:red_bull"
+   ]
+  },
+  {
+   "literal": "#E80020",
+   "oklch": [
+    0.586,
+    0.2382,
+    26.09
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:ferrari"
+   ]
+  },
+  {
+   "literal": "#27F4D2",
+   "oklch": [
+    0.8675,
+    0.1552,
+    177.28
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:mercedes"
+   ]
+  },
+  {
+   "literal": "#FF8000",
+   "oklch": [
+    0.7319,
+    0.1858,
+    52.98
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:mclaren"
+   ]
+  },
+  {
+   "literal": "#229971",
+   "oklch": [
+    0.6095,
+    0.1187,
+    164.97
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:aston_martin",
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "#0093CC",
+   "oklch": [
+    0.6261,
+    0.1328,
+    235.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:alpine"
+   ]
+  },
+  {
+   "literal": "#64C4FF",
+   "oklch": [
+    0.7854,
+    0.1238,
+    238.13
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:williams"
+   ]
+  },
+  {
+   "literal": "#6692FF",
+   "oklch": [
+    0.6798,
+    0.1681,
+    265.61
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:rb",
+    "team:racing_bulls"
+   ]
+  },
+  {
+   "literal": "#B6BABD",
+   "oklch": [
+    0.7866,
+    0.0062,
+    239.84
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:haas"
+   ]
+  },
+  {
+   "literal": "#52E252",
+   "oklch": [
+    0.8064,
+    0.2223,
+    143.17
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:sauber"
+   ]
+  },
+  {
+   "literal": "#5E8FAA",
+   "oklch": [
+    0.6256,
+    0.0667,
+    233.43
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:alphatauri"
+   ]
+  },
+  {
+   "literal": "#C92D4B",
+   "oklch": [
+    0.5531,
+    0.1906,
+    15.9
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:alfa"
+   ]
+  },
+  {
+   "literal": "#CFB023",
+   "oklch": [
+    0.7625,
+    0.1484,
+    95.38
+   ],
+   "alpha": 1,
+   "sources": [
+    "team:cadillac"
+   ]
+  },
+  {
+   "literal": "#00A1E8",
+   "oklch": [
+    0.674,
+    0.151,
+    238.64
+   ],
+   "alpha": 1,
+   "sources": [
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "#00D7B6",
+   "oklch": [
+    0.7856,
+    0.1466,
+    176.25
+   ],
+   "alpha": 1,
+   "sources": [
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "#1868DB",
+   "oklch": [
+    0.5405,
+    0.1913,
+    258.97
+   ],
+   "alpha": 1,
+   "sources": [
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "#4781D7",
+   "oklch": [
+    0.6056,
+    0.1448,
+    258.18
+   ],
+   "alpha": 1,
+   "sources": [
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "#6C98FF",
+   "oklch": [
+    0.6951,
+    0.1591,
+    265.1
+   ],
+   "alpha": 1,
+   "sources": [
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "#909090",
+   "oklch": [
+    0.6534,
+    0.0,
+    89.88
+   ],
+   "alpha": 1,
+   "sources": [
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "#9C9FA2",
+   "oklch": [
+    0.701,
+    0.0056,
+    247.9
+   ],
+   "alpha": 1,
+   "sources": [
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "#ED1131",
+   "oklch": [
+    0.6004,
+    0.2374,
+    23.78
+   ],
+   "alpha": 1,
+   "sources": [
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "#F47600",
+   "oklch": [
+    0.7016,
+    0.1824,
+    51.19
+   ],
+   "alpha": 1,
+   "sources": [
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "#F50537",
+   "oklch": [
+    0.6134,
+    0.2459,
+    22.42
+   ],
+   "alpha": 1,
+   "sources": [
+    "data:teamColor 2026/21/11420"
+   ]
+  },
+  {
+   "literal": "oklch(0.99 0 0)",
+   "oklch": [
+    0.99,
+    0.0,
+    0.0
+   ],
+   "alpha": 1,
+   "sources": [
+    "rule: hard-tyre white (Aniket)"
+   ]
+  }
+ ]
+}

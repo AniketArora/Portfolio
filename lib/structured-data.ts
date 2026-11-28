@@ -31,7 +31,6 @@ export function siteGraph() {
         "@type": "Person",
         name: siteName,
         url: siteUrl,
-        image: `${siteUrl}/assets/images/Face_Blob_50.png`,
         jobTitle,
         worksFor: {
           "@type": "Organization",
