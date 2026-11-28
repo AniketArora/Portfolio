@@ -46,7 +46,12 @@ export default async function ProjectPage({
           <Link href="/">Aniket Arora</Link>
         </p>
         <h1>{project.title}</h1>
-        <p>{project.summary}</p>
+        <h2>Question</h2>
+        <p>{project.question ?? project.pending}</p>
+        <h2>What I built</h2>
+        <p>{project.built}</p>
+        <h2>Result</h2>
+        <p>{project.result ?? project.pending}</p>
         {project.labels ? (
           <>
             <h2>Stack</h2>
@@ -67,7 +72,6 @@ export default async function ProjectPage({
             </a>
           </p>
         ) : null}
-        <p>{project.placeholder}</p>
       </div>
     </main>
   );

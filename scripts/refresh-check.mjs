@@ -234,7 +234,7 @@ async function watch(setup) {
 
 const fresh = await watch(async () => {});
 const bannerText = await fresh.page.locator(".cookie").innerText().catch(() => "");
-report.freshBanner = bannerText.includes("Analytics stay off until you choose.");
+report.freshBanner = bannerText.includes("I load Vercel Analytics and Speed Insights only if you accept.");
 report.freshRequests = fresh.urls;
 if (!report.freshBanner) fail("fresh banner", bannerText.slice(0, 120));
 if (fresh.urls.length) fail("analytics before choice", fresh.urls);
@@ -382,7 +382,7 @@ for (const phrase of banned) {
 }
 for (const phrase of [
   "[findings — pending OK]",
-  "TODO(aniket): Replace this sentence with the consent wording you want.",
+  "I load Vercel Analytics and Speed Insights only if you accept.",
   "Energy & Utilities",
   "Document extraction 3-5x faster (from 60+ minutes to 10-15 minutes).",
   "About 200 incidents a month.",

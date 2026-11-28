@@ -55,7 +55,8 @@ export const actions = {
   cookieReject: "Reject",
   cookieAccept: "Accept",
   cookieSettings: "Cookie settings",
-  cookieCopy: "Analytics stay off until you choose.",
+  // draft: needs Aniket review
+  cookieCopy: "I load Vercel Analytics and Speed Insights only if you accept.",
   skipToContent: "Skip to content",
   openMenu: "Open menu",
   readCaseStudy: "Read case study",
@@ -248,7 +249,7 @@ export const projects = {
       id: "pit-wall",
       title: "Pit Wall",
       badge: { text: "Live", variant: "outline" as const },
-      summary: "Live analysis dashboard for the 2026 F1 season.",
+      summary: "Formula 1 decision dashboard.",
       meta: "2026 · Data product · F1 session analysis",
       metaMobile: "2026 · Data product",
       image: {
@@ -258,17 +259,20 @@ export const projects = {
         width: 790,
         height: 494,
       },
-      question:
-        "After each race weekend, what changed, and can anyone still catch the championship leader?",
-      questionMobile:
-        "After each race weekend, what changed, and can anyone still catch the leader?",
+      // draft: needs Aniket review
+      question: "Where do the season standings, the calendar, and the latest session results sit together?",
+      // draft: needs Aniket review
+      questionMobile: "Where do the standings, the calendar, and the latest results sit together?",
+      // draft: needs Aniket review
       built:
-        "A dashboard that answers that first and puts the evidence one step below: standings, calendar, session analysis, pace, tyre strategy and race control.",
+        "I built Pit Wall, a Formula 1 decision dashboard. The stack is Vite 7, React 19, TypeScript, bun, Tailwind v4, shadcn/ui, Recharts, TanStack Query, and Convex. A script refreshes the latest completed-race snapshots from the live APIs.",
+      // draft: needs Aniket review
       builtMobile:
-        "A dashboard that answers first, with standings, sessions, pace, strategy and race control one step below.",
-      result:
-        "Live at f1.aniketarora.be for the 2026 season. Its design system is the base of this site.",
-      resultMobile: "Live at f1.aniketarora.be for the 2026 season.",
+        "I built Pit Wall, a Formula 1 decision dashboard. A script refreshes the latest completed-race snapshots from the live APIs.",
+      // draft: needs Aniket review
+      result: "The site is live at f1.aniketarora.be.",
+      // draft: needs Aniket review
+      resultMobile: "The site is live at f1.aniketarora.be.",
       links: [
         { label: "Open Pit Wall", href: "https://f1.aniketarora.be", variant: "outline" as const },
       ],

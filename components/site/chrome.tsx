@@ -104,9 +104,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       {consent === "unknown" ? (
         <div className="cookie" role="region" aria-label="Analytics consent">
           <div className="wrap">
-            <p>
-              {actions.cookieCopy} TODO(aniket): Replace this sentence with the consent wording you want.
-            </p>
+            <p>{actions.cookieCopy}</p>
             <div className="btns">
               <Button variant="outline" type="button" onClick={() => setConsent("reject")}>
                 {actions.cookieReject}
