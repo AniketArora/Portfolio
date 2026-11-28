@@ -251,7 +251,7 @@ export default function HomePage() {
             <div className="c-top__right">
               <div className="c-top__text">Hi, my name is.</div>
               <h1 className="c-top__name">Aniket Arora.</h1>
-              <div className="c-top__text">And I'm a Senior Data Scientist.</div>
+              <div className="c-top__text">And I&apos;m a Senior Data Scientist.</div>
             </div>
           </div>
         </div>
@@ -270,12 +270,12 @@ export default function HomePage() {
                 <div className="c-content__line"></div>
               </div>
               <p className="c-about">
-                Hello, my name is <span>Aniket Arora</span>. I'm a <span>Senior Data Scientist</span> at{" "}
+                Hello, my name is <span>Aniket Arora</span>. I&apos;m a <span>Senior Data Scientist</span> at{" "}
                 <span>IBM Consulting</span> in <span>Belgium</span>. As a data scientist with a focus on{" "}
                 <span>Generative AI</span>, I transform complex data into actionable insights that drive innovation
                 and business growth. My expertise in <span>machine learning</span>, <span>deep learning</span>, and{" "}
                 <span>statistical analysis</span> helps me build intelligent, data-driven solutions across industries.
-                I'm committed to continuous learning and exploring new methods and applications in Generative AI to
+                I&apos;m committed to continuous learning and exploring new methods and applications in Generative AI to
                 unlock transformative potential.
               </p>
               <article className="c-about__list">
@@ -497,7 +497,7 @@ export default function HomePage() {
             <p
               className="c-content__text"
             >
-              I'm always open to connecting about data science, Generative AI, and consulting opportunities. If you have
+              I&apos;m always open to connecting about data science, Generative AI, and consulting opportunities. If you have
               a project or collaboration in mind, feel free to mail me and I will get back as soon as possible!
             </p>
 

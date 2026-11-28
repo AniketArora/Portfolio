@@ -8,7 +8,7 @@
     "generate:resume": "bun ./scripts/compile-resume.ts",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",
@@ -22,7 +22,7 @@
     "@types/node": "^20.11.30",
     "@types/react": "^19.2.9",
     "@types/react-dom": "^19.2.3",
-    "eslint": "^8.57.0",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
     "typescript": "^5.5.4"
   },
