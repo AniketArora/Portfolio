@@ -539,13 +539,11 @@ li {
   left: 0;
   height: 75%;
   width: 100%;
-  background-image: url('/assets/images/Background_33.png');
-  background-image: image-set(
-    url('/assets/images/Background_33.webp') type('image/webp'),
-    url('/assets/images/Background_33.png') type('image/png')
-  );
-  background-size: cover;
-  background-position: center center;
+  overflow: hidden;
+}
+
+.c-top__background img {
+  object-fit: cover;
 }
 
 .c-top__overlay {

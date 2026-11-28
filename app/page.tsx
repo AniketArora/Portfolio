@@ -138,7 +138,15 @@ export default function HomePage() {
       <header className="o-container">
         <div className="c-top">
           <div className="c-top__background-image">
-            <div className="c-top__background"></div>
+            <div className="c-top__background">
+              <Image
+                src="/assets/images/Background_33.webp"
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+              />
+            </div>
             <div className="c-top__overlay"></div>
           </div>
           <div
@@ -151,7 +159,8 @@ export default function HomePage() {
                 alt="My face"
                 width={1179}
                 height={1378}
-                priority
+                sizes="(max-width: 991px) 70vw, 260px"
+                loading="eager"
               />
             </div>
             <div className="c-top__right">
@@ -197,13 +206,12 @@ export default function HomePage() {
             <div
               className="c-content__right"
             >
-              <img
+              <Image
                 src="/assets/images/undraw_programming_2svr.svg"
                 alt="Programming illustration"
-                width="544"
-                height="289.503"
-                loading="lazy"
-                decoding="async"
+                width={544}
+                height={290}
+                unoptimized
               />
             </div>
           </section>
@@ -239,12 +247,13 @@ export default function HomePage() {
                 ))}
               </div>
               <div className="c-experience__art">
-                <img
+                <Image
                   className="c-experience__svg"
                   src="/assets/images/undraw_my-resume_etai.svg"
                   alt="Resume illustration"
-                  loading="lazy"
-                  decoding="async"
+                  width={492}
+                  height={800}
+                  unoptimized
                 />
               </div>
             </div>
@@ -270,12 +279,13 @@ export default function HomePage() {
                 </ul>
               </div>
               <div className="c-education__art">
-                <img
+                <Image
                   className="c-education__svg"
                   src="/assets/images/undraw_education_3vwh.svg"
                   alt="Education illustration"
-                  loading="lazy"
-                  decoding="async"
+                  width={744}
+                  height={539}
+                  unoptimized
                 />
               </div>
             </div>
@@ -300,14 +310,13 @@ export default function HomePage() {
             {featuredProjects().map((project) => {
               const projectImage = project.image ? (
                 <div className="c-project__img">
-                  <img
+                  <Image
                     className={project.home.imageClass}
                     src={project.image.src}
                     alt={project.image.alt}
                     width={project.image.width}
                     height={project.image.height}
-                    loading="lazy"
-                    decoding="async"
+                    sizes="(max-width: 991px) 100vw, 50vw"
                   />
                 </div>
               ) : null;

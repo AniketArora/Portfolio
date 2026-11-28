@@ -15,6 +15,7 @@ const roboto = Roboto({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   display: "swap",
+  adjustFontFallback: true,
   variable: "--font-roboto"
 });
 
