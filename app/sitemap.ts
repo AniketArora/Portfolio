@@ -1,30 +1,23 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = "https://aniketarora.be";
+import { projects } from "../lib/projects";
+import { contentDate, resumeLastModified, siteUrl } from "../lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const buildTime =
-    process.env.BUILD_TIME ??
-    process.env.VERCEL_GIT_COMMIT_TIMESTAMP ??
-    process.env.SOURCE_DATE_EPOCH;
-  const lastModified = buildTime
-    ? new Date(
-        /^\d+$/.test(buildTime)
-          ? Number(buildTime) * (buildTime.length === 13 ? 1 : 1000)
-          : buildTime
-      )
-    : new Date();
-
   return [
     {
-      url: baseUrl,
-      lastModified,
+      url: siteUrl,
+      lastModified: contentDate,
       priority: 1
     },
     {
-      url: `${baseUrl}/resume`,
-      lastModified,
+      url: `${siteUrl}/resume`,
+      lastModified: resumeLastModified,
       priority: 0.8
-    }
+    },
+    ...projects.map((project) => ({
+      url: `${siteUrl}/projects/${project.slug}`,
+      lastModified: contentDate,
+      priority: 0.7
+    }))
   ];
 }
