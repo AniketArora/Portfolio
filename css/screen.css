@@ -1314,6 +1314,12 @@ a.c-content__contact:active {
   display: none;
 }
 
+.c-cookies__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .c-cookies-confirmed {
   padding: 8px 24px;
   color: var(--global-alpha);

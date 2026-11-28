@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import Script from "next/script";
 import { Roboto } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import ConsentAnalytics from "./components/ConsentAnalytics";
+import CookieBanner from "./components/CookieBanner";
 import { siteGraph } from "../lib/structured-data";
 import { homeDescription, homeTitle, siteName, siteUrl, twitterHandle } from "../lib/site";
 import "../css/normalize.css";
 import "../css/screen.css";
-
-const GA_ID = "G-Y6R2ZEYDZ9";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -96,18 +93,8 @@ export default function RootLayout({
           }}
         />
         {children}
-        <Analytics />
-        <SpeedInsights />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
-        </Script>
+        <CookieBanner />
+        <ConsentAnalytics />
       </body>
     </html>
   );

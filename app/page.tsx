@@ -1,5 +1,4 @@
 import Image from "next/image";
-import CookieBanner from "./components/CookieBanner";
 import ScrollNavbar from "./components/ScrollNavbar";
 import { featuredProjects, otherProjects } from "../lib/projects";
 
@@ -441,7 +440,6 @@ export default function HomePage() {
         </div>
       </div>
       </main>
-      <CookieBanner />
     </>
   );
 }
