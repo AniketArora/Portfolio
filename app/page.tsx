@@ -410,6 +410,10 @@ export default function HomePage() {
               Get In Touch.
             </h2>
 
+            <p className="c-content__text">
+              <a href="https://f1.aniketarora.be">Pit Wall, Aniket Arora&apos;s Formula 1 site</a>
+            </p>
+
             <p
               className="c-content__text"
             >
