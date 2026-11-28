@@ -62,7 +62,7 @@ const featuredProjects = [
     description:
       "This project was made with the company ML6. My team and I had to look at how we could make their office 'Future Proof'.",
     labels: "Chart.js - Google Cloud - OpenCV - Flask",
-    imageSrc: "/assets/images/Office_Of_The_Future.png",
+    imageSrc: "/assets/images/Office_Of_The_Future.webp",
     imageAlt: "Office of the Future project interface preview",
     imageClass: "c-project__img--ml6",
     githubUrl: "https://github.com/StijnVandendriessche1/MCT-S4-Project-III",
@@ -74,7 +74,7 @@ const featuredProjects = [
     description:
       "The classic snake game made as an exergame. Children between 6 to 12 years need to move the snake around by pushing buttons placed on the ground.",
     labels: "Flask - SocketIO - Python",
-    imageSrc: "/assets/images/Snek.png",
+    imageSrc: "/assets/images/Snek.webp",
     imageAlt: "Snek exergame interface preview",
     imageClass: "c-project__img--Snek",
     githubUrl: null,
@@ -86,7 +86,7 @@ const featuredProjects = [
     description:
       "A Webapp & App that visualizes the most popular cryptocurrencies at the moment. The goal was to make both projects look similar.",
     labels: "Xamarin - Chart.js - Coinbase API - Micro-interactions",
-    imageSrc: "/assets/images/Krypto.png",
+    imageSrc: "/assets/images/Krypto.webp",
     imageAlt: "Krypto cryptocurrency charting interface preview",
     imageClass: "c-project__img--ml6",
     githubUrl: "https://github.com/AniketArora/Krypto-CreateIII",
