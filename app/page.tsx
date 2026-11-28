@@ -77,7 +77,7 @@ const featuredProjects = [
     imageSrc: "/assets/images/Snek.png",
     imageAlt: "Snek exergame interface preview",
     imageClass: "c-project__img--Snek",
-    githubUrl: "https://github.com/AniketArora/Project-II",
+    githubUrl: null,
     githubLabel: "View Snek Exergame on GitHub",
     layout: "Left"
   },
@@ -128,7 +128,7 @@ const otherProjects = [
     title: "Stadsbouwers",
     description: "A website that I designed for a local builder.",
     labels: "Adobe XD",
-    githubUrl: "https://github.com/Jonas-D-M/Stadsbouwers",
+    githubUrl: "https://github.com/Nobilus/Stadsbouwers",
     githubLabel: "View Stadsbouwers project on GitHub"
   },
   {
@@ -142,7 +142,7 @@ const otherProjects = [
     title: "Daylight app",
     description: "An assignment that I got for my course on User Interaction.",
     labels: "Web - Micro-interactions",
-    githubUrl: "https://github.com/nmct-create3/daylight-app-AniketArora",
+    githubUrl: null,
     githubLabel: "View Daylight app project on GitHub"
   }
 ];
@@ -411,11 +411,13 @@ export default function HomePage() {
                   <h3 className="c-project__name">{project.title}</h3>
                   <p className="c-project__details">{project.description}</p>
                   <p className="c-project__labels">{project.labels}</p>
-                  <div className="c-project__links">
-                    <a href={project.githubUrl} aria-label={project.githubLabel}>
-                      <GithubIcon size={40} />
-                    </a>
-                  </div>
+                  {project.githubUrl ? (
+                    <div className="c-project__links">
+                      <a href={project.githubUrl} aria-label={project.githubLabel}>
+                        <GithubIcon size={40} />
+                      </a>
+                    </div>
+                  ) : null}
                 </div>
               );
               return (
