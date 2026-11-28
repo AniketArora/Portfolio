@@ -102,8 +102,8 @@ export const metadata: Metadata = {
     title: "Portfolio Of Aniket Arora",
     description:
       "Senior Data Scientist @ IBM Consulting focused on Generative AI, machine learning, and LLMs.",
-    site: "@Anipoes",
-    creator: "@Anipoes",
+    site: "@AniketArora_1",
+    creator: "@AniketArora_1",
     images: ["https://aniketarora.be/assets/images/Portfolio.webp"]
   }
 };
