@@ -1,0 +1,152 @@
+{
+  "failures": [],
+  "report": {
+    "freshBanner": true,
+    "freshRequests": [
+      "http://127.0.0.1:3000/_vercel/insights/script.js",
+      "http://127.0.0.1:3000/_vercel/speed-insights/script.js"
+    ],
+    "afterAccept": [
+      "http://127.0.0.1:3000/_vercel/insights/script.js",
+      "http://127.0.0.1:3000/_vercel/speed-insights/script.js"
+    ],
+    "afterReject": [],
+    "legacyBanner": 1,
+    "legacyRequests": [],
+    "scroll-320": {
+      "docW": 320,
+      "vw": 320,
+      "over": []
+    },
+    "scroll-390": {
+      "docW": 390,
+      "vw": 390,
+      "over": []
+    },
+    "scroll-768": {
+      "docW": 768,
+      "vw": 768,
+      "over": []
+    },
+    "scroll-769": {
+      "docW": 769,
+      "vw": 769,
+      "over": []
+    },
+    "scroll-1280": {
+      "docW": 1280,
+      "vw": 1280,
+      "over": []
+    },
+    "1440-light": {
+      "fontSizes": [
+        "11px",
+        "13px",
+        "14px",
+        "16px",
+        "20px",
+        "24px",
+        "48px"
+      ],
+      "offScale": 0,
+      "offGrid": 0,
+      "notTabular": 0,
+      "transformed": 0,
+      "contrastFails": 0,
+      "minBody": 5.29,
+      "minLarge": 17.32,
+      "H": 4367,
+      "palette": {
+        "literals": 31,
+        "violations": 0,
+        "badHue": 0
+      }
+    },
+    "390-light": {
+      "fontSizes": [
+        "11px",
+        "13px",
+        "14px",
+        "16px",
+        "20px",
+        "32px"
+      ],
+      "offScale": 0,
+      "offGrid": 0,
+      "notTabular": 0,
+      "transformed": 0,
+      "contrastFails": 0,
+      "minBody": 5.29,
+      "minLarge": 17.32,
+      "H": 3406,
+      "targetsUnder48": [],
+      "palette": {
+        "literals": 31,
+        "violations": 0,
+        "badHue": 0
+      }
+    },
+    "1440-dark": {
+      "fontSizes": [
+        "11px",
+        "13px",
+        "14px",
+        "16px",
+        "20px",
+        "24px",
+        "48px"
+      ],
+      "offScale": 0,
+      "offGrid": 0,
+      "notTabular": 0,
+      "transformed": 0,
+      "contrastFails": 0,
+      "minBody": 5.12,
+      "minLarge": 16.39,
+      "H": 4367,
+      "palette": {
+        "literals": 31,
+        "violations": 0,
+        "badHue": 0
+      }
+    },
+    "390-dark": {
+      "fontSizes": [
+        "11px",
+        "13px",
+        "14px",
+        "16px",
+        "20px",
+        "32px"
+      ],
+      "offScale": 0,
+      "offGrid": 0,
+      "notTabular": 0,
+      "transformed": 0,
+      "contrastFails": 0,
+      "minBody": 5.12,
+      "minLarge": 16.98,
+      "H": 3406,
+      "targetsUnder48": [],
+      "palette": {
+        "literals": 31,
+        "violations": 0,
+        "badHue": 0
+      }
+    },
+    "height390": {
+      "H": 2494,
+      "h1": 120,
+      "pos": 208
+    },
+    "red-1440": {
+      "max": 1,
+      "count": 2
+    },
+    "red-390": {
+      "max": 1,
+      "count": 2
+    },
+    "darkImage": "/_next/image?url=%2Fassets%2Fprojects%2Fpitwall-1440-dark.jpg&w=1920&q=75"
+  }
+}

@@ -8,9 +8,10 @@ export const locality = "Brussels";
 export const country = "Belgium";
 export const twitterHandle = "@AniketArora_1";
 
-export const homeTitle = "Aniket Arora, Senior Data Scientist in Brussels";
+export const homeTitle = "Aniket Arora · Senior Data Scientist, AI agents and forecasting";
 export const homeDescription =
-  "Aniket Arora is a Senior Data Scientist at IBM Consulting in Brussels, working on AI agents, machine learning, and generative AI.";
+  "Senior Data Scientist at IBM Consulting in Brussels. I build and test AI agents and forecasting models.";
+export const ogImage = "/og-image.webp";
 
 export const sameAs = [
   "https://www.linkedin.com/in/aniket-arora/",
@@ -42,14 +43,16 @@ export function projectMetadata(project: PageCopy): Metadata {
       url: path,
       type: "article",
       siteName,
-      locale: "en_US"
+      locale: "en_US",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: homeTitle }]
     },
     twitter: {
       card: "summary_large_image",
       title: project.title,
       description: project.summary,
       site: twitterHandle,
-      creator: twitterHandle
+      creator: twitterHandle,
+      images: [ogImage]
     }
   };
 }

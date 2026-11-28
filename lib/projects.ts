@@ -25,17 +25,15 @@ export type Project = {
   githubLabel: string | null;
   liveUrl: string | null;
   liveLabel: string | null;
-  placeholder: string;
+  question: string | null;
+  built: string;
+  result: string | null;
+  pending: string | null;
   home: HomePlacement | null;
 };
 
-const homepageBlurb =
+const pendingNote =
   "TODO(aniket): This page only repeats the homepage blurb. Write what you did, what shipped, and what a client should know.";
-
-const featuredImage = {
-  width: 1284,
-  height: 738
-};
 
 export const projects: Project[] = [
   {
@@ -44,16 +42,17 @@ export const projects: Project[] = [
     summary:
       "This project was made with the company ML6. My team and I had to look at how we could make their office 'Future Proof'.",
     labels: "Chart.js - Google Cloud - OpenCV - Flask",
-    image: {
-      src: "/assets/images/Office_Of_The_Future.webp",
-      alt: "Office of the Future project interface preview",
-      ...featuredImage
-    },
+    image: null,
     githubUrl: "https://github.com/StijnVandendriessche1/MCT-S4-Project-III",
     githubLabel: "View Office Of The Future project on GitHub",
     liveUrl: null,
     liveLabel: null,
-    placeholder: homepageBlurb,
+    question: null,
+    // draft: needs Aniket review
+    built:
+      "This project was made with the company ML6. My team and I had to look at how we could make their office 'Future Proof'.",
+    result: null,
+    pending: pendingNote,
     home: {
       group: "featured",
       layout: "Right",
@@ -66,16 +65,17 @@ export const projects: Project[] = [
     summary:
       "The classic snake game made as an exergame. Children between 6 to 12 years need to move the snake around by pushing buttons placed on the ground.",
     labels: "Flask - SocketIO - Python",
-    image: {
-      src: "/assets/images/Snek.webp",
-      alt: "Snek exergame interface preview",
-      ...featuredImage
-    },
+    image: null,
     githubUrl: null,
     githubLabel: null,
     liveUrl: null,
     liveLabel: null,
-    placeholder: homepageBlurb,
+    question: null,
+    // draft: needs Aniket review
+    built:
+      "The classic snake game made as an exergame. Children between 6 to 12 years need to move the snake around by pushing buttons placed on the ground.",
+    result: null,
+    pending: pendingNote,
     home: {
       group: "featured",
       layout: "Left",
@@ -88,16 +88,17 @@ export const projects: Project[] = [
     summary:
       "A Webapp & App that visualizes the most popular cryptocurrencies at the moment. The goal was to make both projects look similar.",
     labels: "Xamarin - Chart.js - Coinbase API - Micro-interactions",
-    image: {
-      src: "/assets/images/Krypto.webp",
-      alt: "Krypto cryptocurrency charting interface preview",
-      ...featuredImage
-    },
+    image: null,
     githubUrl: "https://github.com/AniketArora/Krypto-CreateIII",
     githubLabel: "View Krypto project on GitHub",
     liveUrl: null,
     liveLabel: null,
-    placeholder: homepageBlurb,
+    question: null,
+    // draft: needs Aniket review
+    built:
+      "A web app and an app that visualize the most popular cryptocurrencies at the moment. The goal was to make both projects look similar.",
+    result: null,
+    pending: pendingNote,
     home: {
       group: "featured",
       layout: "Right",
@@ -115,7 +116,12 @@ export const projects: Project[] = [
     githubLabel: "View Fitness AI Agent project on GitHub",
     liveUrl: null,
     liveLabel: null,
-    placeholder: homepageBlurb,
+    question: null,
+    // draft: needs Aniket review
+    built:
+      "A personalized fitness assistant, still in progress, using AI agents to suggest exercises and recipes based on user preferences.",
+    result: null,
+    pending: pendingNote,
     home: { group: "other" }
   },
   {
@@ -128,7 +134,11 @@ export const projects: Project[] = [
     githubLabel: "View Point project on GitHub",
     liveUrl: null,
     liveLabel: null,
-    placeholder: homepageBlurb,
+    question: null,
+    // draft: needs Aniket review
+    built: "A POS system where you can manage stock, make payments, and order.",
+    result: null,
+    pending: pendingNote,
     home: { group: "other" }
   },
   {
@@ -142,7 +152,12 @@ export const projects: Project[] = [
     githubLabel: "View Quiz project on GitHub",
     liveUrl: null,
     liveLabel: null,
-    placeholder: homepageBlurb,
+    question: null,
+    // draft: needs Aniket review
+    built:
+      "A .NET site where you can play a quiz with friends. It includes a full auto-generated controller and repo. The repo is my backend project, and the database diagram is in the Documentation folder.",
+    result: null,
+    pending: pendingNote,
     home: { group: "other" }
   },
   {
@@ -156,7 +171,11 @@ export const projects: Project[] = [
     githubLabel: "View Fake news database project on GitHub",
     liveUrl: null,
     liveLabel: null,
-    placeholder: homepageBlurb,
+    question: null,
+    // draft: needs Aniket review
+    built: "A Python server where you can connect clients and see data.",
+    result: null,
+    pending: pendingNote,
     home: { group: "other" }
   },
   {
@@ -169,7 +188,12 @@ export const projects: Project[] = [
     githubLabel: "View Stadsbouwers project on GitHub",
     liveUrl: null,
     liveLabel: null,
-    placeholder: homepageBlurb,
+    question: null,
+    // draft: needs Aniket review
+    built:
+      "A website that I designed for a local builder. The repo is that site, with pages for nieuwbouw, optoppen, staalframebouw, referenties, and contact.",
+    result: null,
+    pending: pendingNote,
     home: { group: "other" }
   },
   {
@@ -182,7 +206,11 @@ export const projects: Project[] = [
     githubLabel: "View Portfolio project on GitHub",
     liveUrl: null,
     liveLabel: null,
-    placeholder: homepageBlurb,
+    question: null,
+    // draft: needs Aniket review
+    built: "My portfolio website, the one you are on. It is a Next.js site built with React and TypeScript.",
+    result: null,
+    pending: pendingNote,
     home: { group: "other" }
   },
   {
@@ -195,21 +223,32 @@ export const projects: Project[] = [
     githubLabel: null,
     liveUrl: null,
     liveLabel: null,
-    placeholder: homepageBlurb,
+    question: null,
+    // draft: needs Aniket review
+    built: "An assignment that I got for my course on User Interaction.",
+    result: null,
+    pending: pendingNote,
     home: { group: "other" }
   },
   {
     slug: "pit-wall",
     title: "Pit Wall",
-    summary: "Pit Wall is Aniket Arora's Formula 1 site.",
-    labels: "",
+    summary: "Formula 1 decision dashboard.",
+    // draft: needs Aniket review
+    labels: "Vite 7, React 19, TypeScript, bun, Tailwind v4, shadcn/ui, Recharts, TanStack Query, Convex.",
     image: null,
     githubUrl: null,
     githubLabel: null,
     liveUrl: "https://f1.aniketarora.be",
     liveLabel: "Pit Wall, the Formula 1 site",
-    placeholder:
-      "TODO(aniket): Describe Pit Wall in your own words. The only source text is that it is your Formula 1 site.",
+    // draft: needs Aniket review
+    question: "Where do the season standings, the calendar, and the latest session results sit together?",
+    // draft: needs Aniket review
+    built:
+      "I built Pit Wall, a Formula 1 decision dashboard. A script refreshes the latest completed-race snapshots from the live APIs.",
+    // draft: needs Aniket review
+    result: "The site is live at f1.aniketarora.be.",
+    pending: null,
     home: null
   }
 ];
