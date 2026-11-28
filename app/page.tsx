@@ -158,7 +158,7 @@ export default function HomePage() {
       <ScrollNavbar />
       <nav className="c-header" id="top">
         <div className="c-header__logo">
-          <a href="#top">
+          <a href="#top" aria-label="A. Aniket Arora">
             <svg
               className="c-logo"
               xmlns="http://www.w3.org/2000/svg"
@@ -229,6 +229,7 @@ export default function HomePage() {
         </div>
       </nav>
 
+      <main>
       <header className="o-container">
         <div className="c-top">
           <div className="c-top__background-image">
@@ -282,7 +283,7 @@ export default function HomePage() {
                 <ul className="c-list c-list--grid">
                   {aboutHighlights.map((item) => (
                     <li key={item}>
-                      <h4>{item}</h4>
+                      <h3>{item}</h3>
                     </li>
                   ))}
                 </ul>
@@ -358,7 +359,7 @@ export default function HomePage() {
                 <ul className="c-list">
                   {educationItems.map((item) => (
                     <li key={item}>
-                      <h4>{item}</h4>
+                      <h3>{item}</h3>
                     </li>
                   ))}
                 </ul>
@@ -513,6 +514,7 @@ export default function HomePage() {
           </footer>
         </div>
       </div>
+      </main>
       <CookieBanner />
     </>
   );

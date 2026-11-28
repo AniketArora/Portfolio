@@ -201,6 +201,13 @@ h6 {
   margin: 0;
 }
 
+.c-about__list h3,
+.c-education__text .c-list h3 {
+  font-size: 16px;
+  line-height: inherit;
+  margin: 0;
+}
+
 p,
 ol,
 ul,
