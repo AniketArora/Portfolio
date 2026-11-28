@@ -57,7 +57,7 @@ export default async function ProjectPage({
               alt={project.image.alt}
               width={project.image.width}
               height={project.image.height}
-              sizes="(max-width: 991px) 100vw, 720px"
+              sizes="(max-width: 991px) 100vw, 1088px"
               priority
               fetchPriority="high"
             />
