@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Roboto } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { siteGraph } from "../lib/structured-data";
 import { homeDescription, homeTitle, siteName, siteUrl, twitterHandle } from "../lib/site";
 import "../css/normalize.css";
 import "../css/screen.css";
@@ -17,33 +18,7 @@ const roboto = Roboto({
   variable: "--font-roboto"
 });
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      name: "Aniket Arora",
-      url: "https://aniketarora.be",
-      image: "https://aniketarora.be/assets/images/Face_Blob_50.png",
-      jobTitle: "Senior Data Scientist",
-      worksFor: {
-        "@type": "Organization",
-        name: "IBM Consulting"
-      },
-      sameAs: [
-        "https://www.linkedin.com/in/aniket-arora/",
-        "https://github.com/AniketArora",
-        "https://x.com/AniketArora_1"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      name: "Aniket Arora",
-      url: "https://aniketarora.be",
-      inLanguage: "en"
-    }
-  ]
-};
+const structuredData = siteGraph();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
