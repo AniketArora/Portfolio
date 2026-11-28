@@ -159,6 +159,7 @@ Default markup for images to make them responsive
 
 img {
   max-width: 100%;
+  height: auto;
   vertical-align: top;
 }
 
@@ -539,13 +540,11 @@ li {
   left: 0;
   height: 75%;
   width: 100%;
-  background-image: url('/assets/images/Background_33.png');
-  background-image: image-set(
-    url('/assets/images/Background_33.webp') type('image/webp'),
-    url('/assets/images/Background_33.png') type('image/png')
-  );
-  background-size: cover;
-  background-position: center center;
+  overflow: hidden;
+}
+
+.c-top__background img {
+  object-fit: cover;
 }
 
 .c-top__overlay {
@@ -985,6 +984,14 @@ li {
   margin-bottom: 16px;
 }
 
+a.c-project__page,
+a.c-project__page:visited,
+a.c-project__page:hover,
+a.c-project__page:active {
+  color: inherit;
+  text-decoration: none;
+}
+
 .c-project__details {
   background-color: var(--global-beta);
   padding: 24px;
@@ -1306,6 +1313,12 @@ a.c-content__contact:active {
 
 .c-cookies__hidden {
   display: none;
+}
+
+.c-cookies__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .c-cookies-confirmed {
