@@ -156,7 +156,7 @@ export default function HomePage() {
               <Image
                 className="c-top__face"
                 src="/assets/images/Face_Blob_50.png"
-                alt="My face"
+                alt="Portrait of Aniket Arora"
                 width={1179}
                 height={1378}
                 sizes="(max-width: 991px) 70vw, 260px"
