@@ -1183,18 +1183,52 @@ a.c-project__page:active {
   fill: white;
 }
 
-.c-project__links:hover,
-.c-project__links:active {
-  fill: var(--global-black);
+.c-project__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.c-project__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--global-white);
+  text-decoration: none;
+}
+
+a.c-project__live:visited,
+a.c-project__live:focus {
+  color: var(--global-white);
+  text-decoration: none;
+}
+
+a.c-project__live:hover,
+a.c-project__live:active {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.c-project__live-arrow {
+  display: block;
+  flex: 0 0 auto;
 }
 
 .c-project__link {
   fill: white;
 }
 
+.c-project__icon:hover .c-project__link,
+.c-project__icon:active .c-project__link,
 .c-project__link:hover,
 .c-project__link:active {
-  fill: var(--global-black);
+  fill: rgba(255, 255, 255, 0.8);
 }
 
 

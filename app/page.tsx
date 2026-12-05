@@ -9,20 +9,6 @@ const GithubIcon = ({ size }: { size: number }) => (
   </svg>
 );
 
-const ExternalLinkIcon = ({ size }: { size: number }) => (
-  <svg className="c-project__link" xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24">
-    <mask id="c-project__live">
-      <circle cx="12" cy="12" r="12" fill="#ffffff" />
-      <path
-        fill="#000000"
-        transform="translate(12 12) scale(0.58) translate(-12 -12)"
-        d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"
-      />
-    </mask>
-    <circle cx="12" cy="12" r="12" mask="url(#c-project__live)" />
-  </svg>
-);
-
 const FolderIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -369,16 +355,29 @@ export default function HomePage() {
                     <div className="c-project__links">
                       {project.slug === "pit-wall" && project.liveUrl ? (
                         <a
+                          className="c-project__live"
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label="Open Pit Wall"
+                          aria-label="Visit Pit Wall live site"
                         >
-                          <ExternalLinkIcon size={40} />
+                          Live site
+                          <svg
+                            className="c-project__live-arrow"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            width="16"
+                            height="16"
+                            fill="currentColor"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10.5 2.5h11v11h-3v-5.88L4.62 21.5 2.5 19.38 16.38 5.5H10.5z" />
+                          </svg>
                         </a>
                       ) : null}
                       {project.githubUrl && project.githubLabel ? (
-                        <a href={project.githubUrl} aria-label={project.githubLabel}>
+                        <a className="c-project__icon" href={project.githubUrl} aria-label={project.githubLabel}>
                           <GithubIcon size={40} />
                         </a>
                       ) : null}
@@ -424,7 +423,7 @@ export default function HomePage() {
                     </div>
                     {project.githubUrl && project.githubLabel ? (
                       <div className="c-cube__github">
-                        <a href={project.githubUrl} aria-label={project.githubLabel}>
+                        <a className="c-project__icon" href={project.githubUrl} aria-label={project.githubLabel}>
                           <GithubIcon size={32} />
                         </a>
                       </div>
