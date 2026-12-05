@@ -1,6 +1,7 @@
 import Image from "next/image";
-import CookieBanner from "./components/CookieBanner";
+import NavToggle from "./components/NavToggle";
 import ScrollNavbar from "./components/ScrollNavbar";
+import { featuredProjects, otherProjects } from "../lib/projects";
 
 const GithubIcon = ({ size }: { size: number }) => (
   <svg className="c-project__link" xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24">
@@ -16,9 +17,8 @@ const FolderIcon = () => (
     height="40"
     viewBox="0 0 40 40"
   >
-    <g id="Mask_Group_2" data-name="Mask Group 2" transform="translate(-448 -3528)" clipPath="url(#clip-path)">
+    <g data-name="Mask Group 2" transform="translate(-448 -3528)" clipPath="url(#clip-path)">
       <path
-        id="folder"
         d="M36.667,6.667H19.517l-3.1-3.083a.833.833,0,0,0-.583-.25H3.333A3.333,3.333,0,0,0,0,6.667V33.333a3.333,3.333,0,0,0,3.333,3.333H36.667A3.333,3.333,0,0,0,40,33.333V10A3.333,3.333,0,0,0,36.667,6.667Z"
         transform="translate(448 3528)"
         fill="#1d3f4e"
@@ -56,106 +56,13 @@ const educationItems = [
   "Spes Nostra Heule - Handel · 2012 - 2016"
 ];
 
-const featuredProjects = [
-  {
-    title: "Office Of The Future - ML6",
-    description:
-      "This project was made with the company ML6. My team and I had to look at how we could make their office 'Future Proof'.",
-    labels: "Chart.js - Google Cloud - OpenCV - Flask",
-    imageSrc: "/assets/images/Office_Of_The_Future.webp",
-    imageAlt: "Office of the Future project interface preview",
-    imageClass: "c-project__img--ml6",
-    githubUrl: "https://github.com/StijnVandendriessche1/MCT-S4-Project-III",
-    githubLabel: "View Office Of The Future project on GitHub",
-    layout: "Right"
-  },
-  {
-    title: "Snek - Exergame",
-    description:
-      "The classic snake game made as an exergame. Children between 6 to 12 years need to move the snake around by pushing buttons placed on the ground.",
-    labels: "Flask - SocketIO - Python",
-    imageSrc: "/assets/images/Snek.webp",
-    imageAlt: "Snek exergame interface preview",
-    imageClass: "c-project__img--Snek",
-    githubUrl: null,
-    githubLabel: "View Snek Exergame on GitHub",
-    layout: "Left"
-  },
-  {
-    title: "Krypto - Cryptocurrency charts",
-    description:
-      "A Webapp & App that visualizes the most popular cryptocurrencies at the moment. The goal was to make both projects look similar.",
-    labels: "Xamarin - Chart.js - Coinbase API - Micro-interactions",
-    imageSrc: "/assets/images/Krypto.webp",
-    imageAlt: "Krypto cryptocurrency charting interface preview",
-    imageClass: "c-project__img--ml6",
-    githubUrl: "https://github.com/AniketArora/Krypto-CreateIII",
-    githubLabel: "View Krypto project on GitHub",
-    layout: "Right"
-  }
-];
-
-const otherProjects = [
-  {
-    title: "Apollo Fitness",
-    description: "A personalized fitness assistant (WIP) using AI agents to suggest exercises and recipes based on user preferences.",
-    labels: "Python - LangChain - PyTorch - OpenAI API",
-    githubUrl: "https://github.com/AniketArora",
-    githubLabel: "View Fitness AI Agent project on GitHub"
-  },
-  {
-    title: "Point",
-    description: "A POS system where you can manage stock, make payments, and order.",
-    labels: "Flutter - Work In Progress",
-    githubUrl: "https://github.com/AniketArora/Point",
-    githubLabel: "View Point project on GitHub"
-  },
-  {
-    title: "Quiz",
-    description: "A .NET site where you can play a quiz with friends. Includes a full auto-generated controller & repo.",
-    labels: "C# - .NET Core - Work In Progress",
-    githubUrl: "https://github.com/AniketArora/Project-Quiz-Backend",
-    githubLabel: "View Quiz project on GitHub"
-  },
-  {
-    title: "Fake News Database",
-    description: "A python server where you can connect clients to and see data.",
-    labels: "Python - Threading - NumPy",
-    githubUrl: "https://github.com/StijnVandendriessche1/project-2020-Aniket_Arora-Stijn_Vandendriessche",
-    githubLabel: "View Fake news database project on GitHub"
-  },
-  {
-    title: "Stadsbouwers",
-    description: "A website that I designed for a local builder.",
-    labels: "Adobe XD",
-    githubUrl: "https://github.com/Nobilus/Stadsbouwers",
-    githubLabel: "View Stadsbouwers project on GitHub"
-  },
-  {
-    title: "Portfolio",
-    description: "My portfolio website that you are currently on.",
-    labels: "Adobe XD - Web - Work In Progress",
-    githubUrl: "https://github.com/AniketArora/Portfolio",
-    githubLabel: "View Portfolio project on GitHub"
-  },
-  {
-    title: "Daylight app",
-    description: "An assignment that I got for my course on User Interaction.",
-    labels: "Web - Micro-interactions",
-    githubUrl: null,
-    githubLabel: "View Daylight app project on GitHub"
-  }
-];
-
-const projectImageDimensions = {
-  width: 1284,
-  height: 738
-};
-
 export default function HomePage() {
   return (
     <>
       <ScrollNavbar />
+      <a className="c-skip" href="#content">
+        Skip to content
+      </a>
       <nav className="c-header" id="top">
         <div className="c-header__logo">
           <a href="#top" aria-label="A. Aniket Arora">
@@ -175,7 +82,9 @@ export default function HomePage() {
           </a>
         </div>
 
-        <div className="c-header__nav">
+        <NavToggle />
+
+        <div className="c-header__nav" id="site-menu">
           <a className="c-nav__item" href="#About">
             About
           </a>
@@ -187,6 +96,15 @@ export default function HomePage() {
           </a>
           <a className="c-nav__item c-nav__item--button" href="/resume">
             Resume
+          </a>
+          <a className="c-nav__item c-nav__item--social" href="https://www.linkedin.com/in/aniket-arora/">
+            LinkedIn
+          </a>
+          <a className="c-nav__item c-nav__item--social" href="https://github.com/AniketArora">
+            GitHub
+          </a>
+          <a className="c-nav__item c-nav__item--social" href="https://x.com/AniketArora_1">
+            X
           </a>
           <div className="c-nav__line"></div>
         </div>
@@ -229,11 +147,20 @@ export default function HomePage() {
         </div>
       </nav>
 
-      <main>
+      <main id="content">
       <header className="o-container">
         <div className="c-top">
           <div className="c-top__background-image">
-            <div className="c-top__background"></div>
+            <div className="c-top__background">
+              <Image
+                src="/assets/images/Background_33.webp"
+                alt=""
+                fill
+                priority
+                fetchPriority="high"
+                sizes="100vw"
+              />
+            </div>
             <div className="c-top__overlay"></div>
           </div>
           <div
@@ -243,10 +170,10 @@ export default function HomePage() {
               <Image
                 className="c-top__face"
                 src="/assets/images/Face_Blob_50.png"
-                alt="My face"
+                alt="Portrait of Aniket Arora"
                 width={1179}
                 height={1378}
-                priority
+                loading="eager"
               />
             </div>
             <div className="c-top__right">
@@ -292,13 +219,12 @@ export default function HomePage() {
             <div
               className="c-content__right"
             >
-              <img
+              <Image
                 src="/assets/images/undraw_programming_2svr.svg"
                 alt="Programming illustration"
-                width="544"
-                height="289.503"
-                loading="lazy"
-                decoding="async"
+                width={544}
+                height={290}
+                unoptimized
               />
             </div>
           </section>
@@ -324,22 +250,31 @@ export default function HomePage() {
                   <div key={experience.company}>
                     <h3>{experience.company}</h3>
                     <ul className="c-list">
-                      {experience.roles.map((role) => (
-                        <li key={role}>
-                          <h4>{role}</h4>
-                        </li>
-                      ))}
+                      {experience.roles.map((role) => {
+                        const splitAt = role.indexOf(" - ");
+                        const title = splitAt === -1 ? role : role.slice(0, splitAt);
+                        const meta = splitAt === -1 ? "" : role.slice(splitAt + 3);
+                        return (
+                          <li key={role}>
+                            <h4>
+                              {title}
+                              {meta ? <span className="c-experience__meta">{meta}</span> : null}
+                            </h4>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 ))}
               </div>
               <div className="c-experience__art">
-                <img
+                <Image
                   className="c-experience__svg"
                   src="/assets/images/undraw_my-resume_etai.svg"
                   alt="Resume illustration"
-                  loading="lazy"
-                  decoding="async"
+                  width={492}
+                  height={800}
+                  unoptimized
                 />
               </div>
             </div>
@@ -365,12 +300,13 @@ export default function HomePage() {
                 </ul>
               </div>
               <div className="c-education__art">
-                <img
+                <Image
                   className="c-education__svg"
                   src="/assets/images/undraw_education_3vwh.svg"
                   alt="Education illustration"
-                  loading="lazy"
-                  decoding="async"
+                  width={744}
+                  height={539}
+                  unoptimized
                 />
               </div>
             </div>
@@ -392,38 +328,66 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            {featuredProjects.map((project) => {
-              const projectImage = (
+            {featuredProjects().map((project) => {
+              const projectImage = project.image ? (
                 <div className="c-project__img">
-                  <img
-                    className={project.imageClass}
-                    src={project.imageSrc}
-                    alt={project.imageAlt}
-                    width={projectImageDimensions.width}
-                    height={projectImageDimensions.height}
-                    loading="lazy"
-                    decoding="async"
+                  <Image
+                    className={project.home.imageClass}
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    width={project.image.width}
+                    height={project.image.height}
+                    sizes="(max-width: 991px) 100vw, 50vw"
                   />
                 </div>
-              );
+              ) : null;
               const projectContent = (
                 <div className="c-project__content">
                   <div className="c-project__label">Featured</div>
-                  <h3 className="c-project__name">{project.title}</h3>
-                  <p className="c-project__details">{project.description}</p>
+                  <h3 className="c-project__name">
+                    <a className="c-project__page" href={`/projects/${project.slug}`}>
+                      {project.title}
+                    </a>
+                  </h3>
+                  <p className="c-project__details">{project.summary}</p>
                   <p className="c-project__labels">{project.labels}</p>
-                  {project.githubUrl ? (
+                  {project.githubUrl || project.liveUrl ? (
                     <div className="c-project__links">
-                      <a href={project.githubUrl} aria-label={project.githubLabel}>
-                        <GithubIcon size={40} />
-                      </a>
+                      {project.slug === "pit-wall" && project.liveUrl ? (
+                        <a
+                          className="c-project__live"
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Visit Pit Wall live site"
+                        >
+                          Live site
+                          <svg
+                            className="c-project__live-arrow"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            width="16"
+                            height="16"
+                            fill="currentColor"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10.5 2.5h11v11h-3v-5.88L4.62 21.5 2.5 19.38 16.38 5.5H10.5z" />
+                          </svg>
+                        </a>
+                      ) : null}
+                      {project.githubUrl && project.githubLabel ? (
+                        <a className="c-project__icon" href={project.githubUrl} aria-label={project.githubLabel}>
+                          <GithubIcon size={40} />
+                        </a>
+                      ) : null}
                     </div>
                   ) : null}
                 </div>
               );
               return (
-                <article key={project.title} className={`c-content__project__${project.layout}`}>
-                  {project.layout === "Right" ? (
+                <article key={project.slug} className={`c-content__project__${project.home.layout}`}>
+                  {project.home.layout === "Right" ? (
                     <>
                       {projectImage}
                       {projectContent}
@@ -451,22 +415,26 @@ export default function HomePage() {
             </div>
 
             <div className="c-content__grid">
-              {otherProjects.map((project) => (
-                <article key={project.title} className="c-content__cube u-x-span-1-bp3">
+              {otherProjects().map((project) => (
+                <article key={project.slug} className="c-content__cube u-x-span-1-bp3">
                   <div className="c-cube__icons">
                     <div className="c-cube__folder">
                       <FolderIcon />
                     </div>
-                    {project.githubUrl ? (
+                    {project.githubUrl && project.githubLabel ? (
                       <div className="c-cube__github">
-                        <a href={project.githubUrl} aria-label={project.githubLabel}>
+                        <a className="c-project__icon" href={project.githubUrl} aria-label={project.githubLabel}>
                           <GithubIcon size={32} />
                         </a>
                       </div>
                     ) : null}
                   </div>
-                  <h3 className="c-cube__title">{project.title}</h3>
-                  <p className="c-cube__text">{project.description}</p>
+                  <h3 className="c-cube__title">
+                    <a className="c-project__page" href={`/projects/${project.slug}`}>
+                      {project.title}
+                    </a>
+                  </h3>
+                  <p className="c-cube__text">{project.summary}</p>
                   <p className="c-cube__labels">{project.labels}</p>
                 </article>
               ))}
@@ -515,7 +483,6 @@ export default function HomePage() {
         </div>
       </div>
       </main>
-      <CookieBanner />
     </>
   );
 }
