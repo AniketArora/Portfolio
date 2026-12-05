@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1
     },
     {
-      url: `${siteUrl}/resume`,
+      url: `${siteUrl}/resume.pdf`,
       lastModified: resumeLastModified,
       priority: 0.8
     },

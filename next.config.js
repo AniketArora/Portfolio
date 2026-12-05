@@ -1,4 +1,5 @@
 const resumeCache = "public, max-age=0, must-revalidate";
+const resumeCanonical = '<https://aniketarora.be/resume.pdf>; rel="canonical"';
 
 const nextConfig = {
   reactStrictMode: true,
@@ -7,7 +8,10 @@ const nextConfig = {
     return [
       {
         source: "/resume.pdf",
-        headers: [{ key: "Cache-Control", value: resumeCache }]
+        headers: [
+          { key: "Cache-Control", value: resumeCache },
+          { key: "Link", value: resumeCanonical }
+        ]
       },
       {
         source: "/resume",
@@ -15,11 +19,12 @@ const nextConfig = {
       }
     ];
   },
-  async rewrites() {
+  async redirects() {
     return [
       {
         source: "/resume",
-        destination: "/resume.pdf"
+        destination: "/resume.pdf",
+        permanent: true
       }
     ];
   }
