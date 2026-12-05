@@ -204,11 +204,7 @@ export default function HomePage() {
                 and business growth. My expertise in <span>machine learning</span>, <span>deep learning</span>, and{" "}
                 <span>statistical analysis</span> helps me build intelligent, data-driven solutions across industries.
                 I&apos;m committed to continuous learning and exploring new methods and applications in Generative AI to
-                unlock transformative potential.{" "}
-                {/* draft: needs Aniket review */}
-                Document extraction is 3–5× faster, from 60+ minutes to 10–15 minutes, across about 200
-                incidents a month for Energy &amp; Utilities clients. I placed 3rd in the 2025 Government Client
-                Hackathon.
+                unlock transformative potential.
               </p>
               <article className="c-about__list">
                 <ul className="c-list c-list--grid">
