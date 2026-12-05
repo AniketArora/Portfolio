@@ -9,6 +9,12 @@ const GithubIcon = ({ size }: { size: number }) => (
   </svg>
 );
 
+const ExternalLinkIcon = ({ size }: { size: number }) => (
+  <svg className="c-project__link" xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24">
+    <path d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z" />
+  </svg>
+);
+
 const FolderIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -351,11 +357,23 @@ export default function HomePage() {
                   </h3>
                   <p className="c-project__details">{project.summary}</p>
                   <p className="c-project__labels">{project.labels}</p>
-                  {project.githubUrl && project.githubLabel ? (
+                  {project.githubUrl || project.liveUrl ? (
                     <div className="c-project__links">
-                      <a href={project.githubUrl} aria-label={project.githubLabel}>
-                        <GithubIcon size={40} />
-                      </a>
+                      {project.slug === "pit-wall" && project.liveUrl ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Open Pit Wall"
+                        >
+                          <ExternalLinkIcon size={40} />
+                        </a>
+                      ) : null}
+                      {project.githubUrl && project.githubLabel ? (
+                        <a href={project.githubUrl} aria-label={project.githubLabel}>
+                          <GithubIcon size={40} />
+                        </a>
+                      ) : null}
                     </div>
                   ) : null}
                 </div>
@@ -439,10 +457,6 @@ export default function HomePage() {
             >
               Get In Touch.
             </h2>
-
-            <p className="c-content__text">
-              <a href="https://f1.aniketarora.be">Pit Wall, Aniket Arora&apos;s Formula 1 site</a>
-            </p>
 
             <p
               className="c-content__text"
