@@ -40,12 +40,6 @@
       ]
     }
   ],
-  "rewrites": [
-    {
-      "source": "/resume",
-      "destination": "/resume.pdf"
-    }
-  ],
   "redirects": [
     {
       "source": "/(.*)",
