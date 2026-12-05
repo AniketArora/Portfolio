@@ -11,7 +11,15 @@ const GithubIcon = ({ size }: { size: number }) => (
 
 const ExternalLinkIcon = ({ size }: { size: number }) => (
   <svg className="c-project__link" xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24">
-    <path d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z" />
+    <mask id="c-project__live">
+      <circle cx="12" cy="12" r="12" fill="#ffffff" />
+      <path
+        fill="#000000"
+        transform="translate(12 12) scale(0.58) translate(-12 -12)"
+        d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"
+      />
+    </mask>
+    <circle cx="12" cy="12" r="12" mask="url(#c-project__live)" />
   </svg>
 );
 
