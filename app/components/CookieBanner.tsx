@@ -13,7 +13,8 @@ export default function CookieBanner() {
       <div className="c-cookies__content">
         <h2 className="c-cookies__title">This site uses cookies</h2>
         <p>Analytics stay off until you accept.</p>
-        <p>TODO(aniket): Replace this sentence with the consent wording you want.</p>
+        {/* draft: needs Aniket review */}
+        <p>I load Google Analytics, Vercel Analytics, and Speed Insights only if you accept.</p>
         <div className="c-cookies__actions">
           <button
             type="button"

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import NavToggle from "./components/NavToggle";
 import ScrollNavbar from "./components/ScrollNavbar";
 import { featuredProjects, otherProjects } from "../lib/projects";
 
@@ -16,9 +17,8 @@ const FolderIcon = () => (
     height="40"
     viewBox="0 0 40 40"
   >
-    <g id="Mask_Group_2" data-name="Mask Group 2" transform="translate(-448 -3528)" clipPath="url(#clip-path)">
+    <g data-name="Mask Group 2" transform="translate(-448 -3528)" clipPath="url(#clip-path)">
       <path
-        id="folder"
         d="M36.667,6.667H19.517l-3.1-3.083a.833.833,0,0,0-.583-.25H3.333A3.333,3.333,0,0,0,0,6.667V33.333a3.333,3.333,0,0,0,3.333,3.333H36.667A3.333,3.333,0,0,0,40,33.333V10A3.333,3.333,0,0,0,36.667,6.667Z"
         transform="translate(448 3528)"
         fill="#1d3f4e"
@@ -60,6 +60,9 @@ export default function HomePage() {
   return (
     <>
       <ScrollNavbar />
+      <a className="c-skip" href="#content">
+        Skip to content
+      </a>
       <nav className="c-header" id="top">
         <div className="c-header__logo">
           <a href="#top" aria-label="A. Aniket Arora">
@@ -79,7 +82,9 @@ export default function HomePage() {
           </a>
         </div>
 
-        <div className="c-header__nav">
+        <NavToggle />
+
+        <div className="c-header__nav" id="site-menu">
           <a className="c-nav__item" href="#About">
             About
           </a>
@@ -91,6 +96,15 @@ export default function HomePage() {
           </a>
           <a className="c-nav__item c-nav__item--button" href="/resume">
             Resume
+          </a>
+          <a className="c-nav__item c-nav__item--social" href="https://www.linkedin.com/in/aniket-arora/">
+            LinkedIn
+          </a>
+          <a className="c-nav__item c-nav__item--social" href="https://github.com/AniketArora">
+            GitHub
+          </a>
+          <a className="c-nav__item c-nav__item--social" href="https://x.com/AniketArora_1">
+            X
           </a>
           <div className="c-nav__line"></div>
         </div>
@@ -133,7 +147,7 @@ export default function HomePage() {
         </div>
       </nav>
 
-      <main>
+      <main id="content">
       <header className="o-container">
         <div className="c-top">
           <div className="c-top__background-image">
@@ -159,7 +173,6 @@ export default function HomePage() {
                 alt="Portrait of Aniket Arora"
                 width={1179}
                 height={1378}
-                sizes="(max-width: 991px) 70vw, 260px"
                 loading="eager"
               />
             </div>
@@ -191,7 +204,11 @@ export default function HomePage() {
                 and business growth. My expertise in <span>machine learning</span>, <span>deep learning</span>, and{" "}
                 <span>statistical analysis</span> helps me build intelligent, data-driven solutions across industries.
                 I&apos;m committed to continuous learning and exploring new methods and applications in Generative AI to
-                unlock transformative potential.
+                unlock transformative potential.{" "}
+                {/* draft: needs Aniket review */}
+                Document extraction is 3–5× faster, from 60+ minutes to 10–15 minutes, across about 200
+                incidents a month for Energy &amp; Utilities clients. I placed 3rd in the 2025 Government Client
+                Hackathon.
               </p>
               <article className="c-about__list">
                 <ul className="c-list c-list--grid">
@@ -237,11 +254,19 @@ export default function HomePage() {
                   <div key={experience.company}>
                     <h3>{experience.company}</h3>
                     <ul className="c-list">
-                      {experience.roles.map((role) => (
-                        <li key={role}>
-                          <h4>{role}</h4>
-                        </li>
-                      ))}
+                      {experience.roles.map((role) => {
+                        const splitAt = role.indexOf(" - ");
+                        const title = splitAt === -1 ? role : role.slice(0, splitAt);
+                        const meta = splitAt === -1 ? "" : role.slice(splitAt + 3);
+                        return (
+                          <li key={role}>
+                            <h4>
+                              {title}
+                              {meta ? <span className="c-experience__meta">{meta}</span> : null}
+                            </h4>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 ))}
