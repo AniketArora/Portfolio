@@ -1,54 +1,30 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import Script from "next/script";
 import { Roboto } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import ConsentAnalytics from "./components/ConsentAnalytics";
+import CookieBanner from "./components/CookieBanner";
+import { siteGraph } from "../lib/structured-data";
+import { homeDescription, homeTitle, siteName, siteUrl, twitterHandle } from "../lib/site";
 import "../css/normalize.css";
 import "../css/screen.css";
-
-const GA_ID = "G-Y6R2ZEYDZ9";
 
 const roboto = Roboto({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   display: "swap",
+  adjustFontFallback: true,
   variable: "--font-roboto"
 });
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      name: "Aniket Arora",
-      url: "https://aniketarora.be",
-      image: "https://aniketarora.be/assets/images/Face_Blob_50.png",
-      jobTitle: "Senior Data Scientist",
-      worksFor: {
-        "@type": "Organization",
-        name: "IBM Consulting"
-      },
-      sameAs: [
-        "https://www.linkedin.com/in/aniket-arora/",
-        "https://github.com/AniketArora",
-        "https://x.com/AniketArora_1"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      name: "Aniket Arora",
-      url: "https://aniketarora.be",
-      inLanguage: "en"
-    }
-  ]
-};
+const structuredData = siteGraph();
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aniketarora.be"),
-  title: "Aniket Arora",
-  description:
-    "Portfolio of Aniket Arora, Senior Data Scientist at IBM Consulting.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: homeTitle,
+    template: `%s | ${siteName}`
+  },
+  description: homeDescription,
   manifest: "/site.webmanifest",
   icons: {
     icon: [
@@ -80,31 +56,19 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: "Portfolio Of Aniket Arora",
-    description:
-      "Senior Data Scientist @ IBM Consulting focused on Generative AI, machine learning, and LLMs.",
+    title: homeTitle,
+    description: homeDescription,
     url: "/",
     type: "website",
-    siteName: "Aniket Arora",
-    locale: "en_US",
-    images: [
-      {
-        url: "https://aniketarora.be/assets/images/Portfolio.png",
-        width: 2543,
-        height: 1269,
-        alt: "Image is a preview of my portfolio website",
-        type: "image/png"
-      }
-    ]
+    siteName,
+    locale: "en_US"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio Of Aniket Arora",
-    description:
-      "Senior Data Scientist @ IBM Consulting focused on Generative AI, machine learning, and LLMs.",
-    site: "@Anipoes",
-    creator: "@Anipoes",
-    images: ["https://aniketarora.be/assets/images/Portfolio.png"]
+    title: homeTitle,
+    description: homeDescription,
+    site: twitterHandle,
+    creator: twitterHandle
   }
 };
 
@@ -129,18 +93,8 @@ export default function RootLayout({
           }}
         />
         {children}
-        <Analytics />
-        <SpeedInsights />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
-        </Script>
+        <CookieBanner />
+        <ConsentAnalytics />
       </body>
     </html>
   );
