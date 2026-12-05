@@ -39,6 +39,31 @@ const featuredImage = {
 
 export const projects: Project[] = [
   {
+    slug: "pit-wall",
+    title: "Pit Wall",
+    // draft: needs Aniket review
+    summary:
+      "I built Pit Wall, a Formula 1 decision dashboard. A script refreshes the latest completed-race snapshots from the live APIs.",
+    // draft: needs Aniket review
+    labels: "Vite 7 - React 19 - TypeScript - bun - Tailwind v4 - shadcn/ui - Recharts - TanStack Query - Convex",
+    image: {
+      src: "/assets/images/Pit_Wall.webp",
+      alt: "Pit Wall, the Formula 1 dashboard",
+      ...featuredImage
+    },
+    githubUrl: null,
+    githubLabel: null,
+    liveUrl: "https://f1.aniketarora.be",
+    liveLabel: "Pit Wall, the Formula 1 site",
+    // draft: needs Aniket review
+    placeholder: "The site is live at f1.aniketarora.be.",
+    home: {
+      group: "featured",
+      layout: "Left",
+      imageClass: "c-project__img--pitwall"
+    }
+  },
+  {
     slug: "office-of-the-future",
     title: "Office Of The Future - ML6",
     summary:
@@ -108,11 +133,11 @@ export const projects: Project[] = [
     slug: "apollo-fitness",
     title: "Apollo Fitness",
     summary:
-      "A personalized fitness assistant (WIP) using AI agents to suggest exercises and recipes based on user preferences.",
+      "A personalized fitness assistant using AI agents to suggest exercises and recipes based on user preferences.",
     labels: "Python - LangChain - PyTorch - OpenAI API",
     image: null,
-    githubUrl: "https://github.com/AniketArora",
-    githubLabel: "View Fitness AI Agent project on GitHub",
+    githubUrl: null,
+    githubLabel: null,
     liveUrl: null,
     liveLabel: null,
     placeholder: homepageBlurb,
@@ -122,7 +147,7 @@ export const projects: Project[] = [
     slug: "point",
     title: "Point",
     summary: "A POS system where you can manage stock, make payments, and order.",
-    labels: "Flutter - Work In Progress",
+    labels: "Flutter",
     image: null,
     githubUrl: "https://github.com/AniketArora/Point",
     githubLabel: "View Point project on GitHub",
@@ -136,7 +161,7 @@ export const projects: Project[] = [
     title: "Quiz",
     summary:
       "A .NET site where you can play a quiz with friends. Includes a full auto-generated controller & repo.",
-    labels: "C# - .NET Core - Work In Progress",
+    labels: "C# - .NET Core",
     image: null,
     githubUrl: "https://github.com/AniketArora/Project-Quiz-Backend",
     githubLabel: "View Quiz project on GitHub",
@@ -176,7 +201,7 @@ export const projects: Project[] = [
     slug: "portfolio",
     title: "Portfolio",
     summary: "My portfolio website that you are currently on.",
-    labels: "Adobe XD - Web - Work In Progress",
+    labels: "Adobe XD - Web",
     image: null,
     githubUrl: "https://github.com/AniketArora/Portfolio",
     githubLabel: "View Portfolio project on GitHub",
@@ -198,20 +223,6 @@ export const projects: Project[] = [
     placeholder: homepageBlurb,
     home: { group: "other" }
   },
-  {
-    slug: "pit-wall",
-    title: "Pit Wall",
-    summary: "Pit Wall is Aniket Arora's Formula 1 site.",
-    labels: "",
-    image: null,
-    githubUrl: null,
-    githubLabel: null,
-    liveUrl: "https://f1.aniketarora.be",
-    liveLabel: "Pit Wall, the Formula 1 site",
-    placeholder:
-      "TODO(aniket): Describe Pit Wall in your own words. The only source text is that it is your Formula 1 site.",
-    home: null
-  }
 ];
 
 export function getProject(slug: string) {

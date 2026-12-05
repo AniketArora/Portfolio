@@ -1,4 +1,5 @@
 import Image from "next/image";
+import NavToggle from "./components/NavToggle";
 import ScrollNavbar from "./components/ScrollNavbar";
 import { featuredProjects, otherProjects } from "../lib/projects";
 
@@ -16,9 +17,8 @@ const FolderIcon = () => (
     height="40"
     viewBox="0 0 40 40"
   >
-    <g id="Mask_Group_2" data-name="Mask Group 2" transform="translate(-448 -3528)" clipPath="url(#clip-path)">
+    <g data-name="Mask Group 2" transform="translate(-448 -3528)" clipPath="url(#clip-path)">
       <path
-        id="folder"
         d="M36.667,6.667H19.517l-3.1-3.083a.833.833,0,0,0-.583-.25H3.333A3.333,3.333,0,0,0,0,6.667V33.333a3.333,3.333,0,0,0,3.333,3.333H36.667A3.333,3.333,0,0,0,40,33.333V10A3.333,3.333,0,0,0,36.667,6.667Z"
         transform="translate(448 3528)"
         fill="#1d3f4e"
@@ -60,6 +60,9 @@ export default function HomePage() {
   return (
     <>
       <ScrollNavbar />
+      <a className="c-skip" href="#content">
+        Skip to content
+      </a>
       <nav className="c-header" id="top">
         <div className="c-header__logo">
           <a href="#top" aria-label="A. Aniket Arora">
@@ -79,7 +82,9 @@ export default function HomePage() {
           </a>
         </div>
 
-        <div className="c-header__nav">
+        <NavToggle />
+
+        <div className="c-header__nav" id="site-menu">
           <a className="c-nav__item" href="#About">
             About
           </a>
@@ -91,6 +96,15 @@ export default function HomePage() {
           </a>
           <a className="c-nav__item c-nav__item--button" href="/resume">
             Resume
+          </a>
+          <a className="c-nav__item c-nav__item--social" href="https://www.linkedin.com/in/aniket-arora/">
+            LinkedIn
+          </a>
+          <a className="c-nav__item c-nav__item--social" href="https://github.com/AniketArora">
+            GitHub
+          </a>
+          <a className="c-nav__item c-nav__item--social" href="https://x.com/AniketArora_1">
+            X
           </a>
           <div className="c-nav__line"></div>
         </div>
@@ -133,7 +147,7 @@ export default function HomePage() {
         </div>
       </nav>
 
-      <main>
+      <main id="content">
       <header className="o-container">
         <div className="c-top">
           <div className="c-top__background-image">
@@ -159,7 +173,6 @@ export default function HomePage() {
                 alt="Portrait of Aniket Arora"
                 width={1179}
                 height={1378}
-                sizes="(max-width: 991px) 70vw, 260px"
                 loading="eager"
               />
             </div>
@@ -237,11 +250,19 @@ export default function HomePage() {
                   <div key={experience.company}>
                     <h3>{experience.company}</h3>
                     <ul className="c-list">
-                      {experience.roles.map((role) => (
-                        <li key={role}>
-                          <h4>{role}</h4>
-                        </li>
-                      ))}
+                      {experience.roles.map((role) => {
+                        const splitAt = role.indexOf(" - ");
+                        const title = splitAt === -1 ? role : role.slice(0, splitAt);
+                        const meta = splitAt === -1 ? "" : role.slice(splitAt + 3);
+                        return (
+                          <li key={role}>
+                            <h4>
+                              {title}
+                              {meta ? <span className="c-experience__meta">{meta}</span> : null}
+                            </h4>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 ))}
@@ -330,11 +351,36 @@ export default function HomePage() {
                   </h3>
                   <p className="c-project__details">{project.summary}</p>
                   <p className="c-project__labels">{project.labels}</p>
-                  {project.githubUrl && project.githubLabel ? (
+                  {project.githubUrl || project.liveUrl ? (
                     <div className="c-project__links">
-                      <a href={project.githubUrl} aria-label={project.githubLabel}>
-                        <GithubIcon size={40} />
-                      </a>
+                      {project.slug === "pit-wall" && project.liveUrl ? (
+                        <a
+                          className="c-project__live"
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Visit Pit Wall live site"
+                        >
+                          Live site
+                          <svg
+                            className="c-project__live-arrow"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            width="16"
+                            height="16"
+                            fill="currentColor"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M10.5 2.5h11v11h-3v-5.88L4.62 21.5 2.5 19.38 16.38 5.5H10.5z" />
+                          </svg>
+                        </a>
+                      ) : null}
+                      {project.githubUrl && project.githubLabel ? (
+                        <a className="c-project__icon" href={project.githubUrl} aria-label={project.githubLabel}>
+                          <GithubIcon size={40} />
+                        </a>
+                      ) : null}
                     </div>
                   ) : null}
                 </div>
@@ -377,7 +423,7 @@ export default function HomePage() {
                     </div>
                     {project.githubUrl && project.githubLabel ? (
                       <div className="c-cube__github">
-                        <a href={project.githubUrl} aria-label={project.githubLabel}>
+                        <a className="c-project__icon" href={project.githubUrl} aria-label={project.githubLabel}>
                           <GithubIcon size={32} />
                         </a>
                       </div>
@@ -418,10 +464,6 @@ export default function HomePage() {
             >
               Get In Touch.
             </h2>
-
-            <p className="c-content__text">
-              <a href="https://f1.aniketarora.be">Pit Wall, Aniket Arora&apos;s Formula 1 site</a>
-            </p>
 
             <p
               className="c-content__text"
