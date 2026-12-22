@@ -1890,3 +1890,38 @@ No media query since this is the default in mobile first design
     page-break-after: avoid;
   }
 }
+
+.c-cookies {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+.c-privacy-footer {
+  text-align: center;
+  padding: 16px;
+  background: var(--global-alpha);
+  color: var(--global-white);
+}
+
+.c-privacy-link {
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.c-privacy {
+  width: min(560px, calc(100vw - 32px));
+  padding: 24px;
+  border: none;
+  background: var(--global-white);
+  color: var(--global-alpha);
+  overflow-wrap: anywhere;
+}
+
+.c-privacy a {
+  color: inherit;
+}
+
+.c-privacy::backdrop {
+  background: var(--global-color-alpha-transparent);
+}

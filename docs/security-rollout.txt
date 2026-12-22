@@ -1,0 +1,32 @@
+Portfolio security rollout
+
+Portfolio preview (F-01, F-02, F-05, F-08, F-09)
+
+Run bun install --frozen-lockfile, bun audit, bun run lint and bun run build on dependency updates. Keep Next.js and eslint-config-next aligned.
+
+Vercel applies the common headers in vercel.json. Local Next.js alone does not. On an authorized HTTPS preview, disable the preview toolbar and check the following in a clean browser profile.
+
+1. Inspect response headers on home, a project, a missing path, the résumé PDF and a static image. Check COOP, CORP, both CSP headers and the existing security headers. Check the résumé redirect separately. Test social image fetches, PDF viewing, outbound links and any intended cross-site image embedding. Same-site CORP restricts cross-site no-CORS embedding.
+2. Watch DevTools for CSP violations across those pages before and after consent. Reporting is console-only. No remote collector receives visitor URLs. The enforced policy immediately limits framing, forms, objects and base URLs and upgrades insecure requests. The report-only policy tests resource origins. Verify actual Google and Vercel collection requests, including regional endpoints. Investigate violations and allow only required origins. After a clean trial, replace the enforced value with the tested report-only value plus upgrade-insecure-requests, then remove the report-only header. Revert to the two original headers if functionality breaks.
+3. Static Next.js bootstrapping still needs inline scripts. The proposed policy permits them and cannot prevent arbitrary inline script injection. Revisit build-specific hashes or dynamic rendering with nonces (https://nextjs.org/docs/app/guides/content-security-policy) before removing this allowance.
+4. Test desktop scrolling and mobile navigation. Check that fresh, declined, GPC and DNT visits make no analytics requests. Accept and verify both Vercel scripts and Google load. Inspect both Google cookies for Secure and SameSite=Lax per the Google configuration reference (https://developers.google.com/analytics/devguides/collection/ga4/reference/config). Withdraw via the footer and check open tabs reload, cookies disappear and tracking stays off. Test with storage disabled. Pit Wall has independent consent and can recreate the shared _ga cookie.
+5. Confirm the public contact mailbox is monitored. Verify security.txt (https://aniketarora.be/.well-known/security.txt) returns UTF-8 plain text and renew it before 1 December 2027 per RFC 9116 (https://www.rfc-editor.org/rfc/rfc9116). Review notice wording against actual retention and processing settings.
+
+Domain and Pit Wall (F-03, F-04, F-07)
+
+- Keep the existing two-year HSTS policy while reviewing preload. The token alone does not enroll the domain. Inventory apex, www, f1, internal hosts, preview aliases, wildcard dependencies and certificate renewal. Verify valid certificates, HTTP redirects to HTTPS on the same host before canonicalization, and HSTS on HTTPS redirects as well as final responses. Confirm all current and future subdomains can remain HTTPS-only. Review preload requirements and removal delays (https://hstspreload.org/) before an explicit owner decision. If declining preload, remove only the preload token after checking enrollment.
+- In the separate Pit Wall deployment, apply DENY framing, nosniff, strict-origin-when-cross-origin, the portfolio permissions restrictions and compatible COOP/CORP. Set two-year HSTS with includeSubDomains once descendants are ready. Test CSP in report-only mode with self-hosted scripts, actual analytics origins and required data sources (check api.jolpi.ca, api.openf1.org and livetiming.formula1.com). Exercise dashboards, standings, charts, calendar, deep links, errors and consent before enforcement. Cache only fingerprinted assets as immutable for a year. Keep HTML revalidatable. Check shared cookie flags and consent independently.
+- Record an owner and purpose for each DNS name and Vercel binding. Create explicit records for required hosts before removing an unused wildcard. Verify routing and certificate renewal, then check an unused name no longer resolves. If retained, monitor unclaimed mappings and remove stale DNS before releasing any hosting binding.
+
+Mail and account review (F-06, F-10)
+
+Confirm no inbound mail, forwarding, outbound services or subdomain senders depend on the domain. Only then publish the following non-sending domain protections (https://www.gov.uk/guidance/protect-domains-that-dont-send-email) and null MX (https://www.rfc-editor.org/rfc/rfc7505/).
+
+Name      Type    Value
+@         MX      0 .
+@         TXT     v=spf1 -all
+_dmarc    TXT     v=DMARC1; p=reject; sp=reject
+
+Null MX must be the sole MX. Avoid duplicate SPF and DMARC policies. Check authoritative answers and public resolvers after TTL expiry. SPF and MX do not inherit, so review each subdomain separately. Preserve CAA and verification records. If mail is needed, configure the provider's MX, SPF and DKIM and verify alignment before enforcing rejection. Check DNSSEC support with the DNS host and registrar. Publish a matching DS only after validating the signed zone.
+
+Google measurement IDs, public verification challenges, deployment identifiers and social links are public by design. Review Search Console owners before removing stale tokens, GA access, retention, ad links and sharing, Vercel project access and preview protection, and the intended public contact and résumé details. Keep private credentials out of client code. No identifier rotation is required solely for public visibility.

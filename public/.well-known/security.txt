@@ -1,0 +1,4 @@
+Contact: mailto:arora.aniket@hotmail.com
+Expires: 2027-12-01T00:00:00Z
+Canonical: https://aniketarora.be/.well-known/security.txt
+Preferred-Languages: en
