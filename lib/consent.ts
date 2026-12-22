@@ -2,56 +2,92 @@
 
 import { useSyncExternalStore } from "react";
 
-export type Consent = "accepted" | "declined" | "unknown";
+export const GA_ID = "G-Y6R2ZEYDZ9";
+type Choice = "accepted" | "declined";
+type Consent = Choice | "unknown" | "blocked";
 
+let sessionChoice: Choice | undefined;
 const listeners = new Set<() => void>();
-let sessionChoice: Consent | null = null;
-const unknownOnServer: Consent = "unknown";
 
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
-
-function emit() {
-  listeners.forEach((listener) => listener());
-}
-
-function readStored(): Consent {
+function getSnapshot(): Consent {
+  const browser = navigator as Navigator & { globalPrivacyControl?: boolean; msDoNotTrack?: string };
+  const legacy = window as Window & { doNotTrack?: string };
+  if (browser.globalPrivacyControl ||
+      [browser.doNotTrack, legacy.doNotTrack, browser.msDoNotTrack].some(
+        (signal) => signal === "1" || signal === "yes"
+      )) {
+    return "blocked";
+  }
+  if (sessionChoice) {
+    return sessionChoice;
+  }
   try {
-    const value = window.localStorage.getItem("cookies");
+    const value = localStorage.getItem("cookies");
     if (value === "accepted" || value === "true") {
       return "accepted";
     }
-    if (value === "declined") {
-      return "declined";
-    }
-    return "unknown";
+    return value === "declined" ? "declined" : "unknown";
   } catch {
     return "unknown";
   }
 }
 
-function getSnapshot(): Consent {
-  return sessionChoice ?? readStored();
+function stopAnalytics() {
+  Object.assign(window, { [`ga-disable-${GA_ID}`]: true });
+  try {
+    for (const name of ["_ga", `_ga_${GA_ID.slice(2)}`]) {
+      const expired = `${name}=; Max-Age=0; Path=/; SameSite=Lax; Secure`;
+      document.cookie = expired;
+      document.cookie = `${expired}; Domain=aniketarora.be`;
+    }
+  } catch {
+    // Browsers that block storage can also deny cookie access.
+  }
+  // Unmounting the components leaves third-party event listeners running.
+  window.location.reload();
 }
 
-function getServerSnapshot(): Consent {
-  return unknownOnServer;
+function syncConsent(event: StorageEvent | PageTransitionEvent) {
+  if ("key" in event && event.key !== null && event.key !== "cookies") {
+    return;
+  }
+  if ("key" in event) {
+    sessionChoice = undefined;
+  }
+  if (getSnapshot() !== "accepted" && document.getElementById("gtag-init")) {
+    stopAnalytics();
+  }
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  window.addEventListener("storage", syncConsent);
+  window.addEventListener("pageshow", syncConsent);
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) {
+      window.removeEventListener("storage", syncConsent);
+      window.removeEventListener("pageshow", syncConsent);
+    }
+  };
 }
 
 export function useConsent() {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return useSyncExternalStore(subscribe, getSnapshot, (): Consent => "unknown");
 }
 
-export function setConsent(choice: Exclude<Consent, "unknown">) {
+export function setConsent(choice: Choice) {
+  const previous = getSnapshot();
   sessionChoice = choice;
   try {
-    window.localStorage.setItem("cookies", choice);
+    localStorage.setItem("cookies", choice);
+    sessionChoice = undefined;
   } catch {
-    sessionChoice = choice;
+    // Keep the choice in memory when persistent storage is unavailable.
   }
-  emit();
+  if (choice === "declined" && previous === "accepted") {
+    stopAnalytics();
+  }
+  listeners.forEach((listener) => listener());
 }

@@ -3,9 +3,7 @@
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { useConsent } from "../../lib/consent";
-
-const GA_ID = "G-Y6R2ZEYDZ9";
+import { GA_ID, useConsent } from "../../lib/consent";
 
 export default function ConsentAnalytics() {
   const consent = useConsent();
@@ -25,7 +23,11 @@ export default function ConsentAnalytics() {
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
+gtag('config', '${GA_ID}', {
+  cookie_flags: 'SameSite=Lax;Secure',
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false
+});`}
       </Script>
     </>
   );
