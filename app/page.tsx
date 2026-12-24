@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import NavToggle from "./components/NavToggle";
 import ScrollNavbar from "./components/ScrollNavbar";
 import { featuredProjects, otherProjects } from "../lib/projects";
+import { indexableRobots } from "../lib/site";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/"
+  },
+  robots: indexableRobots
+};
 
 const GithubIcon = ({ size }: { size: number }) => (
   <svg className="c-project__link" xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24">
@@ -94,7 +103,7 @@ export default function HomePage() {
           <a className="c-nav__item" href="#Contact">
             Contact
           </a>
-          <a className="c-nav__item c-nav__item--button" href="/resume">
+          <a className="c-nav__item c-nav__item--button" href="/resume.pdf">
             Resume
           </a>
           <a className="c-nav__item c-nav__item--social" href="https://www.linkedin.com/in/aniket-arora/">

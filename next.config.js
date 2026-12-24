@@ -15,7 +15,17 @@ const nextConfig = {
       },
       {
         source: "/resume",
-        headers: [{ key: "Cache-Control", value: resumeCache }]
+        headers: [
+          { key: "Cache-Control", value: resumeCache },
+          { key: "Link", value: resumeCanonical }
+        ]
+      },
+      {
+        source: "/resume/",
+        headers: [
+          { key: "Cache-Control", value: resumeCache },
+          { key: "Link", value: resumeCanonical }
+        ]
       }
     ];
   },
@@ -23,6 +33,11 @@ const nextConfig = {
     return [
       {
         source: "/resume",
+        destination: "/resume.pdf",
+        permanent: true
+      },
+      {
+        source: "/resume/",
         destination: "/resume.pdf",
         permanent: true
       }
