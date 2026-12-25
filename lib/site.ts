@@ -1,5 +1,17 @@
 import type { Metadata } from "next";
 
+export const indexableRobots: Metadata["robots"] = {
+  index: true,
+  follow: true,
+  googleBot: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1
+  }
+};
+
 export const siteUrl = "https://aniketarora.be";
 export const siteName = "Aniket Arora";
 export const jobTitle = "Senior Data Scientist";
@@ -36,6 +48,7 @@ export function projectMetadata(project: PageCopy): Metadata {
     alternates: {
       canonical: path
     },
+    robots: indexableRobots,
     openGraph: {
       title: project.title,
       description: project.summary,
