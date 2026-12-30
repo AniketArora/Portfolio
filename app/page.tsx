@@ -213,7 +213,10 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
               <div className="row">
                 <h3>Pit Wall</h3>
                 <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
-                  <path d="M3 3v18h18M8 16v-5m5 5V5m5 11V9" />
+                  <path d="M3 3v18h18" />
+                  <path d="M8 16v-5" />
+                  <path d="M13 16V5" />
+                  <path d="M18 16V9" />
                 </svg>
               </div>
             </a>
@@ -227,11 +230,13 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
                 </svg>
                 Behind the dashboard
               </summary>
-              <p>
-                I built a script that refreshes snapshots after each completed
-                race. The dashboard uses React and Recharts to turn those
-                snapshots into interactive comparisons.
-              </p>
+              <div className="disclosure-body">
+                <p>
+                  I built a script that refreshes snapshots after each completed
+                  race. The dashboard uses React and Recharts to turn those
+                  snapshots into interactive comparisons.
+                </p>
+              </div>
             </details>
           </div>
           <div>
@@ -282,11 +287,13 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
                 </svg>
                 Behind the prototype
               </summary>
-              <p>
-                I used Python and LangChain to build agents that use preferences
-                to suggest exercises and recipes. I demoed the private prototype
-                to a small group of testers.
-              </p>
+              <div className="disclosure-body">
+                <p>
+                  I used Python and LangChain to build agents that use
+                  preferences to suggest exercises and recipes. I demoed the
+                  private prototype to a small group of testers.
+                </p>
+              </div>
             </details>
           </div>
         </div>
@@ -305,38 +312,46 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
             <summary>
               <small>Jan 2025 – present</small>Senior Data Scientist
             </summary>
-            <p>
-              I build Python data pipelines and work on forecasting and scenario
-              analysis with Prophet, Snowflake and Azure.
-            </p>
+            <div className="disclosure-body">
+              <p>
+                I build Python data pipelines and work on forecasting and
+                scenario analysis with Prophet, Snowflake and Azure.
+              </p>
+            </div>
           </details>
           <details>
             <summary>
               <small>Apr 2022 – Dec 2024</small>Data Scientist
             </summary>
-            <p>
-              I mapped network issues with Plotly and built investigation
-              notebooks adopted by a team of six to seven people.
-            </p>
+            <div className="disclosure-body">
+              <p>
+                I mapped network issues with Plotly and built investigation
+                notebooks adopted by a team of six to seven people.
+              </p>
+            </div>
           </details>
           <details>
             <summary>
               <small>Sep 2021 – Apr 2022</small>Junior DevOps Engineer
             </summary>
-            <p>
-              I improved a client’s GitLab setup and built an Angular prototype
-              to demonstrate development guidelines.
-            </p>
+            <div className="disclosure-body">
+              <p>
+                I improved a client’s GitLab setup and built an Angular
+                prototype to demonstrate development guidelines.
+              </p>
+            </div>
           </details>
           <details>
             <summary>
               <small>Feb – Sep 2021</small>Automation Intern
             </summary>
-            <p>
-              I automated internal processes, evaluated robotic process
-              automation tools and wrote training material for teams adopting
-              them.
-            </p>
+            <div className="disclosure-body">
+              <p>
+                I automated internal processes, evaluated robotic process
+                automation tools and wrote training material for teams adopting
+                them.
+              </p>
+            </div>
           </details>
         </div>
       </section>

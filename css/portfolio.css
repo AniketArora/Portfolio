@@ -1017,26 +1017,60 @@
       font-size: 16px;
     }
   }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.32s ease,
+        opacity 0.26s ease,
+        content-visibility 0.32s allow-discrete;
+    }
+    details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    details .disclosure-body {
+      min-height: 0;
+      overflow: hidden;
+    }
+    details[open] summary .icon,
+    #history details[open] summary::after {
+      color: var(--blue);
+    }
+    a[href$="resume.pdf"]:is(:hover, :focus-visible) .icon path {
+      stroke-dasharray: 100;
+      animation: draw-document 0.72s ease-out;
+    }
+    .caption a:is(:hover, :focus-visible) .icon {
+      transform-origin: 17% 90%;
+      animation: wave-flag 0.68s ease-in-out;
+    }
+    .work a:is(:hover, :focus-visible) .row path:not(:first-child) {
+      transform-origin: 50% 67%;
+      animation: rise 0.48s var(--delay, 0s) both;
+    }
+    .row path:nth-child(3) {
+      --delay: 0.08s;
+    }
+    .row path:nth-child(4) {
+      --delay: 0.16s;
+    }
+    .mint:is(:hover, :focus-visible) .plan .icon {
+      animation: lift-weight 0.65s ease-in-out;
+    }
+    footer a:is(:hover, :focus-visible) .icon {
+      animation: social-pop 0.46s ease-out;
+    }
+  }
   #beyond .notes svg {
     width: 28px;
     height: 28px;
     transform-origin: center;
   }
   @media (prefers-reduced-motion: no-preference) {
-    #history details::details-content {
-      interpolate-size: allow-keywords;
-      height: 0;
-      overflow: clip;
-      opacity: 0;
-      transition:
-        height 0.32s ease,
-        opacity 0.26s ease,
-        content-visibility 0.32s allow-discrete;
-    }
-    #history details[open]::details-content {
-      height: auto;
-      opacity: 1;
-    }
     #beyond li:first-child {
       --motion: cap-toss;
     }
@@ -1097,5 +1131,40 @@
   from {
     opacity: 0.3;
     transform: translateY(8px);
+  }
+}
+@keyframes draw-document {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wave-flag {
+  25% {
+    rotate: -16deg;
+  }
+  55% {
+    rotate: 12deg;
+  }
+  80% {
+    rotate: -6deg;
+  }
+}
+@keyframes lift-weight {
+  30%,
+  60% {
+    translate: 0 -4px;
+    rotate: -12deg;
+  }
+}
+@keyframes social-pop {
+  40% {
+    translate: 0 -4px;
+    scale: 1.12;
+  }
+  75% {
+    translate: 0 1px;
   }
 }
