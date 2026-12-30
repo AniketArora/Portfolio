@@ -7,6 +7,7 @@ import { siteGraph } from "../lib/structured-data";
 import { homeDescription, homeTitle, siteName, siteUrl, twitterHandle } from "../lib/site";
 import "../css/normalize.css";
 import "../css/screen.css";
+import "../css/consent.css";
 
 const roboto = Roboto({
   subsets: ["latin"],
