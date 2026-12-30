@@ -1,3 +1,4 @@
+import { brandBlue, monogramPath } from "../lib/brand";
 import Impact from "./components/Impact";
 import Image from "next/image";
 import PortfolioMotion from "./components/PortfolioMotion";
@@ -10,8 +11,8 @@ export default function HomePage() {
         Skip to content
       </a>
       <nav>
-        <svg viewBox="0 0 54 34" fill="#254fff" aria-label="AA">
-          <path d="M0 32 16 2h9L9 32zm15 0L31 2h9l14 30H44L35 12 24 32zm16 0 5-10 5 10z" />
+        <svg viewBox="0 0 54 34" fill={brandBlue} aria-label="AA">
+          <path d={monogramPath} />
         </svg>
         <a href="#about">About</a>
         <a href="#work">Work</a>

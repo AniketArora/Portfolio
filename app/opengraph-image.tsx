@@ -1,10 +1,10 @@
 import { cardImage, ogContentType, ogSize } from "../lib/og";
-import { homeDescription, homeTitle, locality } from "../lib/site";
+import { homeTitle, locality, siteName } from "../lib/site";
 
 export const alt = homeTitle;
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return cardImage(`Senior Data Scientist, ${locality}`, "Aniket Arora", homeDescription);
+  return cardImage(`Senior Data Scientist, ${locality}`, siteName, "AI products, financial forecasting and interactive race analytics.");
 }

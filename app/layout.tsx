@@ -1,3 +1,4 @@
+import { brandBlue } from "../lib/brand";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Roboto } from "next/font/google";
@@ -26,21 +27,22 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`
   },
   description: homeDescription,
-  manifest: "/site.webmanifest",
+  manifest: "/site.webmanifest?v=2",
   icons: {
     icon: [
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" }
+      { url: "/favicon-16x16.png?v=2", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/assets/images/Favicon.svg?v=2", sizes: "any", type: "image/svg+xml" }
     ],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }
+      { url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" }
     ],
     other: [
-      { rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#1d3f4e" }
+      { rel: "mask-icon", url: "/safari-pinned-tab.svg?v=2", color: brandBlue }
     ]
   },
   other: {
-    "msapplication-TileColor": "#1d3f4e"
+    "msapplication-TileColor": brandBlue
   },
   openGraph: {
     title: homeTitle,
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1d3f4e"
+  themeColor: brandBlue
 };
 
 export default function RootLayout({

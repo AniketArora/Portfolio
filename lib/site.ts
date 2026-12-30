@@ -30,7 +30,7 @@ export const sameAs = [
   "https://x.com/AniketArora_1"
 ];
 
-export const contentDate = "2026-11-28";
+export const contentDate = "2026-12-30";
 export const resumeLastModified = "2026-08-23T23:29:59+02:00";
 
 type PageCopy = {
