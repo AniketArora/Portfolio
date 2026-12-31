@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 const plans = [
   ["Upper body", "45 min · 6 exercises"],
@@ -44,6 +45,7 @@ export default function WorkoutPreview() {
           </svg>
         </div>
       </div>
+      <Link href="/projects/apollo-fitness" aria-label="View Apollo Fitness" />
       <button
         type="button"
         onClick={() => setIndex((index + 1) % plans.length)}

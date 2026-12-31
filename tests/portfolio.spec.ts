@@ -216,3 +216,46 @@ test("motion and contact feedback", async ({ page, context }) => {
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toBe("arora.aniket@hotmail.com");
 });
+
+test("impact rotates while visible and pauses on selection", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: "Decline" }).click();
+  const progress = page.locator(".impact-progress");
+  await expect(progress).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(progress).toHaveCSS("animation-play-state", "paused");
+  await page
+    .locator("#impact")
+    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  const panel = page.locator(".impact .split");
+  const height = (await panel.boundingBox())!.height;
+  for (const label of [
+    "Reporting",
+    "Maintenance",
+    "Incidents",
+    "Data extraction",
+  ]) {
+    await expect(progress).toHaveCSS("animation-play-state", "running");
+    await progress.evaluate((el) => el.getAnimations()[0].finish());
+    await expect(page.locator("#choices [aria-pressed=true]")).toHaveText(
+      label,
+    );
+    expect((await panel.boundingBox())!.height).toBe(height);
+  }
+  await page.getByRole("button", { name: "Reporting", exact: true }).click();
+  await expect(progress).toHaveCSS("animation-play-state", "paused");
+  await page.getByRole("button", { name: "Resume impact rotation" }).click();
+  await expect(progress).toHaveCSS("animation-play-state", "running");
+  await page.getByRole("button", { name: "Pause impact rotation" }).click();
+  await expect(progress).toHaveCSS("animation-play-state", "paused");
+});
+test("featured previews open project details", async ({ page }) => {
+  await page.getByRole("button", { name: "Decline" }).click();
+  await expect(page.locator("#work details")).toHaveCount(0);
+  for (const [index, slug] of ["pit-wall", "apollo-fitness"].entries()) {
+    await page.locator("#work .art").nth(index).click();
+    await expect(page).toHaveURL(new RegExp("/projects/" + slug + "$"));
+    await page.goBack();
+  }
+});

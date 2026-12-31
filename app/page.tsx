@@ -100,7 +100,7 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
         </div>
         <div className="grid">
           <div>
-            <a href="https://f1.aniketarora.be">
+            <Link href="/projects/pit-wall">
               <div className="art">
                 <Image
                   src="/assets/images/Pit_Wall.webp"
@@ -120,25 +120,10 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
                   <path d="M18 16V9" />
                 </svg>
               </div>
-            </a>
+            </Link>
             <p>
               A Formula 1 dashboard for exploring race results and strategy.
             </p>
-            <details>
-              <summary>
-                <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5v14" />
-                </svg>
-                Behind the dashboard
-              </summary>
-              <div className="disclosure-body">
-                <p>
-                  I built a script that refreshes snapshots after each completed
-                  race. The dashboard uses React and Recharts to turn those
-                  snapshots into interactive comparisons.
-                </p>
-              </div>
-            </details>
             <Link className="case-link" href="/projects/pit-wall">
               Explore Pit Wall
             </Link>
@@ -155,21 +140,6 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
               An AI fitness assistant that adapts workouts and meals to personal
               preferences.
             </p>
-            <details>
-              <summary>
-                <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5v14" />
-                </svg>
-                Behind the prototype
-              </summary>
-              <div className="disclosure-body">
-                <p>
-                  I used Python and LangChain to build agents that use
-                  preferences to suggest exercises and recipes. I demoed the
-                  private prototype to a small group of testers.
-                </p>
-              </div>
-            </details>
             <Link className="case-link" href="/projects/apollo-fitness">
               Explore Apollo Fitness
             </Link>

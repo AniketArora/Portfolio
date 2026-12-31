@@ -130,9 +130,7 @@
     line-height: 1.8;
     white-space: nowrap;
   }
-  .mint {
-    cursor: pointer;
-  }
+
   .art {
     transform: perspective(900px) rotateX(var(--rx, 0deg))
       rotateY(var(--ry, 0deg));
@@ -224,8 +222,10 @@
   .mint button:hover {
     background: #263b37;
   }
-  .mint {
-    cursor: default;
+  .mint a {
+    position: absolute;
+    inset: 0;
+    outline-offset: -4px;
   }
   .mint:focus-within .icon {
     animation: none;

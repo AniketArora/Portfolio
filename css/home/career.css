@@ -16,9 +16,6 @@
   summary::-webkit-details-marker {
     display: none;
   }
-  details[open] summary svg {
-    transform: rotate(45deg);
-  }
   .notes {
     margin: 0;
     padding: 0;

@@ -9,10 +9,7 @@
   .impact em {
     color: #7b9cff;
   }
-  .impact h2 {
-    line-height: 1.12;
-    margin-top: 16px;
-  }
+
   figure {
     margin: 0;
   }
@@ -50,7 +47,7 @@
   }
   .impact .split {
     width: 100%;
-    min-height: 290px;
+    min-height: 300px;
     padding: 32px 0 48px;
   }
   #choices {
@@ -101,7 +98,7 @@
       grid-template-columns: 1fr 1fr;
     }
     .impact .split {
-      min-height: 378px;
+      min-height: 410px;
     }
     #choices button {
       padding: 9px 3px;
@@ -132,5 +129,65 @@
 @media (max-width: 900px) {
   .c-portfolio .fieldwork h3 {
     width: 100%;
+  }
+}
+.c-portfolio {
+  @media (max-width: 380px) {
+    .impact .split {
+      min-height: 440px;
+    }
+  }
+  .impact-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .impact-heading h2 {
+    line-height: 1.12;
+    margin: 0;
+  }
+  .impact-heading button {
+    display: none;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    color: white;
+    background: transparent;
+    border: 1px solid #53617b;
+    border-radius: 50%;
+    font-size: 19px;
+  }
+  .impact-heading button:hover {
+    background: #354970;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .impact-heading button {
+      display: grid;
+    }
+    #choices button {
+      position: relative;
+      overflow: hidden;
+      transition:
+        background-color 0.25s,
+        color 0.25s;
+    }
+    .impact-progress {
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      background: #709aff;
+      transform-origin: left;
+      animation: impact-progress 8s linear both;
+    }
+  }
+}
+@keyframes impact-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

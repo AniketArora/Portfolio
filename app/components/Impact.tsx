@@ -108,13 +108,16 @@ const outcomes = [
 ];
 export default function Impact() {
   const graphicRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("shown");
-        observer.disconnect();
-      }
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) entry.target.classList.add("shown");
+        setVisible(entry.intersectionRatio >= 0.5);
+      },
+      { threshold: [0, 0.5] },
+    );
     observer.observe(graphicRef.current!);
     return () => observer.disconnect();
   }, []);
@@ -123,22 +126,51 @@ export default function Impact() {
   return (
     <div className="impact" id="impact">
       <section>
-        <h2>
-          Professional impact<em>.</em>
-        </h2>
-        <div id="choices" role="group" aria-label="Choose a project">
+        <div className="impact-heading">
+          <h2>
+            Professional impact<em>.</em>
+          </h2>
+          <button
+            type="button"
+            aria-label={
+              paused ? "Resume impact rotation" : "Pause impact rotation"
+            }
+            onClick={() => setPaused(!paused)}
+          >
+            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={paused ? "M7 4L20 12 7 20Z" : "M8 5V19M16 5V19"} />
+            </svg>
+          </button>
+        </div>
+        <div id="choices" role="group" aria-label="Choose an impact metric">
           {outcomes.map(({ label }, index) => (
             <button
               key={label}
               aria-pressed={selected === index}
-              onClick={() => setSelected(index)}
+              onClick={() => {
+                setSelected(index);
+                setPaused(true);
+              }}
             >
               {label}
+              {selected === index && (
+                <span
+                  className="impact-progress"
+                  aria-hidden="true"
+                  style={{
+                    animationPlayState:
+                      visible && !paused ? "running" : "paused",
+                  }}
+                  onAnimationEnd={() =>
+                    setSelected((index + 1) % outcomes.length)
+                  }
+                />
+              )}
             </button>
           ))}
         </div>
-        <div className="split" aria-live="polite">
-          <div>
+        <div className="split" aria-live={paused ? "polite" : "off"}>
+          <div className="impact-copy" key={selected}>
             <h3 id="result">{result}</h3>
             <p id="story">{story}</p>
           </div>

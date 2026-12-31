@@ -189,7 +189,6 @@
   @media (prefers-reduced-motion: no-preference) {
     .art img,
     .phone,
-    summary svg,
     a .icon {
       transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
@@ -222,7 +221,6 @@
     #bars.active path {
       animation-name: rise;
     }
-    details[open] summary .icon,
     #history details[open] summary::after {
       color: var(--blue);
     }
@@ -291,6 +289,7 @@
   outline-color: white;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .c-portfolio .impact-copy,
   .c-portfolio #graphic.shown > div {
     animation: impact-change 0.32s ease;
   }
