@@ -116,8 +116,9 @@
     z-index: 2;
   }
   .flag {
-    width: 22px;
-    height: 18px;
+    width: 28px;
+    height: 23px;
+    overflow: visible;
   }
   h1 span,
   h1 em,
@@ -151,13 +152,16 @@
     #portrait:hover {
       transform: perspective(800px) rotateY(3deg);
     }
-    .stripe {
-      animation: ripple 0.8s 0.25s ease both;
+    .flag {
+      transform-origin: left center;
+      transition: scale 0.25s ease;
     }
-    .location:is(:hover, :focus-visible) .stripe,
-    .location[aria-expanded="true"] .stripe {
-      animation-name: wave;
-      animation-delay: 0s;
+    .stripe {
+      transform-origin: left center;
+      animation: wave 2.2s linear infinite;
+    }
+    .location[aria-expanded="true"] .flag {
+      scale: 1.14;
     }
   }
 }
@@ -178,16 +182,22 @@
   }
 }
 @keyframes wave {
-  28% {
-    d: path("M0 4 C12 -5 24 12 36 4 V26 C24 34 12 17 0 26 Z");
+  0%,
+  100% {
+    d: path("M0 5 C12 -5 24 15 36 5 V25 C24 35 12 15 0 25 Z");
+    transform: skewY(-2deg);
   }
-  67% {
-    d: path("M0 4 C12 11 24 -3 36 4 V26 C24 19 12 33 0 26 Z");
+  25% {
+    d: path("M0 5 C12 0 24 0 36 9 V29 C24 20 12 20 0 25 Z");
+    transform: skewY(2deg);
   }
-}
-@keyframes ripple {
-  45% {
-    d: path("M0 4 C12 -3 24 11 36 4 V26 C24 33 12 19 0 26 Z");
+  50% {
+    d: path("M0 5 C12 15 24 -5 36 5 V25 C24 15 12 35 0 25 Z");
+    transform: skewY(5deg);
+  }
+  75% {
+    d: path("M0 5 C12 10 24 10 36 1 V21 C24 30 12 30 0 25 Z");
+    transform: skewY(0deg);
   }
 }
 @media (min-width: 621px) {

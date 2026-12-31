@@ -37,24 +37,19 @@ export default function Location() {
       <svg viewBox="0 0 36 30" className="flag" aria-hidden="true">
         <defs>
           <linearGradient id="fabric">
-            <stop stopOpacity="0" />
-            <stop offset=".35" stopColor="white" stopOpacity=".22" />
-            <stop offset=".74" stopOpacity=".16" />
-            <stop offset="1" stopOpacity="0" />
+            <stop stopColor="#16171c" />
+            <stop offset=".3333" stopColor="#16171c" />
+            <stop offset=".3333" stopColor="#ffda32" />
+            <stop offset=".6667" stopColor="#ffda32" />
+            <stop offset=".6667" stopColor="#ef3643" />
+            <stop offset="1" stopColor="#ef3643" />
           </linearGradient>
-          <clipPath id="flag-shape">
-            <path
-              className="stripe"
-              d="M0 4 C12 4 24 4 36 4 V26 C24 26 12 26 0 26 Z"
-            />
-          </clipPath>
         </defs>
-        <g clipPath="url(#flag-shape)">
-          <rect width="12" height="30" fill="#16171c" />
-          <rect x="12" width="12" height="30" fill="#ffda32" />
-          <rect x="24" width="12" height="30" fill="#ef3643" />
-          <rect width="36" height="30" fill="url(#fabric)" />
-        </g>
+        <path
+          className="stripe"
+          fill="url(#fabric)"
+          d="M0 5 C12 5 24 5 36 5 V25 C24 25 12 25 0 25 Z"
+        />
       </svg>
       Brussels, Belgium
       {active && <span role="tooltip">Local time · {time}</span>}

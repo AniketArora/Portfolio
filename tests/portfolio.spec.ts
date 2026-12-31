@@ -134,6 +134,28 @@ test("visual baseline", async ({ page }) => {
   await expect(page).toHaveScreenshot("portfolio.png", { fullPage: true });
 });
 
+test("navigation alignment and flag motion", async ({ page, isMobile }) => {
+  await page.getByRole("button", { name: "Decline" }).click();
+  await page.evaluate(() => document.fonts.ready);
+  const alignment = await page.locator("nav").evaluate((nav, mobile) => {
+    const bar = nav.getBoundingClientRect();
+    const item = nav
+      .querySelector(mobile ? ".menu-toggle svg" : "#sections")!
+      .getBoundingClientRect();
+    return mobile
+      ? item.y + item.height / 2 - (bar.y + bar.height / 2)
+      : item.x + item.width / 2 - innerWidth / 2;
+  }, isMobile);
+  expect(Math.abs(alignment)).toBeLessThan(1);
+  const flag = page.locator(".stripe");
+  await expect(flag).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(flag).toHaveCSS("animation-iteration-count", "infinite");
+  const frame = await page.locator(".flag").screenshot();
+  await expect
+    .poll(async () => (await page.locator(".flag").screenshot()).equals(frame))
+    .toBe(false);
+});
 test("motion and contact feedback", async ({ page, context }) => {
   await page.getByRole("button", { name: "Decline" }).click();
   await page.emulateMedia({ reducedMotion: "no-preference" });
