@@ -22,10 +22,10 @@
     line-height: 1.55;
     letter-spacing: -0.035em;
     max-width: 20em;
-    color: #475367;
+    color: var(--muted);
   }
   article p b {
-    color: #111b2b;
+    color: var(--ink);
     font-weight: 750;
   }
   #portrait .portrait-blob {
@@ -34,7 +34,7 @@
     width: 90%;
     height: 100%;
     margin: auto;
-    fill: var(--blue);
+    fill: var(--blue-fill);
     pointer-events: none;
   }
   #portrait {
@@ -44,7 +44,7 @@
     justify-self: center;
     position: relative;
     width: min(78%, 320px);
-    background: white;
+    background: var(--bg);
   }
   #portrait img {
     display: block;
@@ -99,7 +99,7 @@
     align-items: center;
     gap: 8px;
     font: 650 13px Manrope;
-    color: #566175;
+    color: var(--muted);
     border: 0;
     background: none;
     padding: 6px 0;
@@ -109,8 +109,8 @@
     bottom: 100%;
     left: 0;
     border-radius: 8px;
-    background: var(--ink);
-    color: white;
+    background: var(--inverse);
+    color: var(--on-inverse);
     white-space: nowrap;
     padding: 6px 10px;
     font-size: 12px;
@@ -120,6 +120,10 @@
     width: 28px;
     height: 23px;
     overflow: visible;
+  }
+  .stripe {
+    stroke: var(--hairline);
+    stroke-width: 1.4px;
   }
   h1 span,
   h1 em,
@@ -188,12 +192,13 @@
   margin-top: 20px;
   padding: 12px 22px;
   border-radius: 30px;
-  background: var(--blue);
-  color: white;
+  background: var(--blue-fill);
+  color: var(--on-fill);
   font-weight: 750;
 }
 .c-portfolio .hero .work-cta:hover {
-  background: var(--ink);
+  background: var(--inverse);
+  color: var(--on-inverse);
 }
 @media (prefers-reduced-motion: no-preference) {
   .c-portfolio .hero .work-cta {
@@ -235,7 +240,7 @@
   #portrait span {
     display: grid;
     place-items: center;
-    background: white;
+    background: var(--surface);
     border-radius: 50%;
     position: absolute;
     color: var(--blue);
@@ -244,7 +249,7 @@
     width: 32px;
     height: 32px;
     transform: translateX(-50%);
-    box-shadow: 0 2px 14px #10182730;
+    box-shadow: 0 2px 14px var(--shadow);
     pointer-events: none;
   }
   .keyword {
@@ -265,9 +270,10 @@
     width: 176px;
     bottom: 110%;
     left: 0;
-    background: #101d39;
+    background: var(--deep);
     color: white;
     padding: 12px;
+    box-shadow: inset 0 0 0 1px var(--hairline);
     border-radius: 14px;
     font-size: 12px;
     text-align: center;

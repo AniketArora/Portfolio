@@ -2,7 +2,7 @@
 import { ToolButtons } from "./SiteTools";
 import { emailLink } from "../../lib/site";
 import { useEffect, useRef, useState } from "react";
-import { brandBlue, monogramParts } from "../../lib/brand";
+import { monogramParts } from "../../lib/brand";
 
 const sections = ["About", "Work", "Impact", "Experience", "Beyond"];
 export default function Navigation() {
@@ -167,7 +167,7 @@ export default function Navigation() {
           }
         }}
       >
-        <svg viewBox="0 0 54 34" fill={brandBlue} aria-hidden="true">
+        <svg viewBox="0 0 54 34" className="c-logo" aria-hidden="true">
           {monogramParts.map((path) => (
             <path key={path} d={path} />
           ))}

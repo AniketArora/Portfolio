@@ -1,6 +1,9 @@
 .c-portfolio {
   .impact {
-    background: #101d39;
+    background: var(--deep);
+    box-shadow:
+      inset 0 1px var(--hairline),
+      inset 0 -1px var(--hairline);
     color: white;
   }
   .impact p {
@@ -379,7 +382,7 @@
       top: 0;
       left: 0;
       border-radius: 12px;
-      background: #e2ebff;
+      background: var(--deep-chip);
       transform-origin: 0 0;
       pointer-events: none;
     }

@@ -83,9 +83,9 @@
     top: 4px;
     width: 10px;
     height: 10px;
-    border: 2px solid white;
-    box-shadow: 0 0 0 2px var(--dot, #c9d2ea);
-    background: var(--dot, #c9d2ea);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--dot, var(--rail));
+    background: var(--dot, var(--rail));
     border-radius: 50%;
   }
   #history summary:after {
@@ -149,7 +149,7 @@
     border-radius: 24px;
     font-size: 13px;
     color: var(--ink);
-    background: white;
+    background: var(--surface);
     font-weight: 700;
     padding: 10px 14px;
     min-height: 44px;
@@ -158,8 +158,8 @@
     border-color: var(--blue);
   }
   .skills button[aria-pressed="true"] {
-    background: var(--blue);
-    color: white;
+    background: var(--blue-fill);
+    color: var(--on-fill);
   }
   #history .current summary,
   #history details[open] summary {

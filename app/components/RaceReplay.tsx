@@ -24,7 +24,7 @@ export default function RaceReplay({ liveUrl }: { liveUrl: string }) {
           id="terrain"
           mask="url(#mask)"
           fill="none"
-          stroke="#99b8ff"
+          stroke="var(--track-contour)"
           strokeWidth=".8"
         ></g>
       </svg>
@@ -41,21 +41,21 @@ export default function RaceReplay({ liveUrl }: { liveUrl: string }) {
         </defs>
         <use
           href="#track"
-          stroke="#d7e3ff"
+          stroke="var(--track-edge)"
           strokeWidth="19"
           fill="none"
           strokeLinejoin="round"
         />
         <use
           href="#track"
-          stroke="white"
+          stroke="var(--track-paper)"
           strokeWidth="13"
           fill="none"
           strokeLinejoin="round"
         />
         <use
           href="#track"
-          stroke="#254fff"
+          stroke="var(--track-line)"
           strokeWidth="7"
           strokeLinejoin="round"
           fill="none"

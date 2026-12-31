@@ -3,6 +3,7 @@ import SiteTools from "./components/SiteTools";
 import { projects } from "../lib/projects";
 import "../css/tools.css";
 import { brandBlue } from "../lib/brand";
+import { themeColors, themeScript } from "../lib/theme";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import ConsentAnalytics from "./components/ConsentAnalytics";
@@ -60,7 +61,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: brandBlue
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: themeColors.light },
+    { media: "(prefers-color-scheme: dark)", color: themeColors.dark }
+  ]
 };
 
 export default function RootLayout({
@@ -69,7 +74,10 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <script
           type="application/ld+json"

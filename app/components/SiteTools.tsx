@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { playCue, enableSound, soundEnabled } from "./sound";
+import ThemeToggle from "./ThemeToggle";
 
 const Tools = createContext({
   enabled: false,
@@ -22,8 +23,10 @@ export function ToolButtons() {
   const { enabled, toggle, open } = useContext(Tools);
   return (
     <div className="site-tools">
+      <ThemeToggle />
       <button
         type="button"
+        className="c-sound"
         onClick={toggle}
         aria-pressed={enabled}
         aria-label="Sound effects"

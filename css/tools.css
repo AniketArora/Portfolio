@@ -30,17 +30,17 @@
   stroke-width: 2;
   stroke-linecap: round;
 }
-.site-tools path {
+.c-sound path {
   transform-origin: center;
 }
-.site-tools path:nth-child(even) {
+.c-sound path:nth-child(even) {
   animation-delay: -0.3s;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .site-tools [aria-pressed="true"] path {
+  .c-sound[aria-pressed="true"] path {
     animation: meter 0.72s ease-in-out infinite alternate;
   }
-  .site-tools [aria-pressed="true"] path:nth-child(even) {
+  .c-sound[aria-pressed="true"] path:nth-child(even) {
     animation-delay: -0.45s;
   }
   ::view-transition-group(*) {
@@ -79,8 +79,8 @@
   position: fixed;
   inset: 0 auto auto 0;
   pointer-events: none;
-  background: var(--blue);
-  color: white;
+  background: var(--blue-fill);
+  color: var(--on-fill);
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -94,10 +94,13 @@
   border-radius: 20px;
   padding: 0;
   color: var(--ink);
-  box-shadow: 0 20px 80px #10182730;
+  background: var(--surface);
+  box-shadow:
+    0 20px 80px var(--shadow),
+    inset 0 0 0 1px var(--hairline);
 }
 .palette::backdrop {
-  background: #0e1b385c;
+  background: color-mix(in srgb, var(--scrim) 72%, transparent);
   backdrop-filter: blur(5px);
 }
 .palette header {
@@ -111,6 +114,8 @@
   min-width: 0;
   border: 0;
   padding: 6px;
+  color: inherit;
+  background: transparent;
 }
 .palette button {
   background: none;
@@ -135,7 +140,7 @@
   text-decoration: none;
 }
 .palette a:is([aria-selected="true"], :hover, :focus) {
-  background: #edf3ff;
+  background: var(--tint);
   color: var(--blue);
 }
 @media (max-width: 1100px) {
@@ -168,7 +173,14 @@
     padding: 6px;
   }
   .site-tools button {
-    width: 29px;
+    width: 26px;
+  }
+  .c-portfolio .c-header .mail,
+  .c-projects .c-projects__nav a {
+    white-space: nowrap;
+  }
+  .c-projects .c-projects__nav svg[width] {
+    width: 30px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -203,8 +215,8 @@
   translate: -50% 0;
   padding: 5px 9px;
   border-radius: 6px;
-  background: var(--ink);
-  color: white;
+  background: var(--inverse);
+  color: var(--on-inverse);
   font:
     700 12px/1.3 Manrope,
     sans-serif;
@@ -233,5 +245,52 @@
   }
   [data-tip]:is(:hover, :focus-visible)::after {
     transition-delay: 0.12s;
+  }
+}
+/* Theme toggle: the sun turns away and the moon rises in its place. */
+.site-tools .c-theme[aria-pressed="true"]:not(:hover) {
+  color: var(--ink);
+}
+.c-theme :is(.c-theme__sun, .c-theme__moon) {
+  transform-box: view-box;
+  transform-origin: center;
+}
+.c-theme[aria-pressed="true"] .c-theme__sun,
+.c-theme[aria-pressed="false"] .c-theme__moon {
+  opacity: 0;
+  rotate: -90deg;
+  scale: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .c-theme :is(.c-theme__sun, .c-theme__moon) {
+    transition:
+      opacity 0.2s var(--ease-change),
+      rotate 0.42s var(--spring),
+      scale 0.42s var(--spring);
+  }
+  .c-theme:active svg {
+    scale: 0.88;
+    transition: scale 0.1s var(--ease-press);
+  }
+  .c-theme svg {
+    transition: scale 0.16s var(--ease-press);
+  }
+  /* Only the page as a whole takes part in the theme reveal. */
+  .is-theming * {
+    view-transition-name: none !important;
+  }
+  .is-theming::view-transition-old(root) {
+    animation: none;
+  }
+  .is-theming::view-transition-new(root) {
+    animation: theme-reveal 0.52s var(--ease-change);
+  }
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y));
   }
 }

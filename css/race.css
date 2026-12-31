@@ -4,8 +4,8 @@
     font:
       650 13px Manrope,
       sans-serif;
-    fill: #506183;
-    stroke: white;
+    fill: var(--track-label);
+    stroke: var(--track-halo);
     stroke-width: 4px;
     paint-order: stroke;
     pointer-events: none;
@@ -31,7 +31,7 @@
   }
   .driver:is(:hover, :focus-visible, [aria-pressed="true"]) span {
     box-shadow:
-      0 0 0 2px white,
+      0 0 0 2px var(--track-halo),
       0 0 0 4px var(--paint);
   }
   .telemetry {
@@ -39,6 +39,7 @@
     left: 0;
     bottom: calc(100% + 10px);
     background: #101b32;
+    box-shadow: inset 0 0 0 1px var(--hairline);
     border-radius: 9px;
     padding: 10px 13px;
     color: white;
@@ -128,7 +129,7 @@
     border-radius: 50%;
     padding: 8px;
     color: var(--ink);
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--line);
     cursor: pointer;
   }
@@ -159,8 +160,8 @@
     border-color: var(--blue);
   }
   .night-mode[aria-pressed="true"] {
-    background: var(--blue);
-    color: white;
+    background: var(--blue-fill);
+    color: var(--on-fill);
   }
   .scrubber {
     width: clamp(110px, 20cqw, 190px);
@@ -179,7 +180,7 @@
   }
   .caption option {
     color: var(--ink);
-    background: white;
+    background: var(--surface);
   }
   .lights {
     position: absolute;
@@ -192,6 +193,7 @@
     font-size: 13px;
     border: 0;
     background: #101827;
+    box-shadow: inset 0 0 0 1px var(--hairline);
     color: white;
     border-radius: 18px;
   }

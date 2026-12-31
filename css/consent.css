@@ -5,8 +5,8 @@
   font:
     500 14px/1.55 Manrope,
     sans-serif;
-  color: #475367;
-  background: white;
+  color: var(--muted);
+  background: var(--bg);
   button {
     background: transparent;
     border: 0;
@@ -67,12 +67,12 @@
   .c-cookies,
   .c-privacy {
     color: inherit;
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--edge);
     border-radius: 20px;
     box-shadow:
-      0 12px 48px #101d3921,
-      0 2px 6px #101d390a;
+      0 12px 48px color-mix(in srgb, var(--shadow) 69%, transparent),
+      0 2px 6px color-mix(in srgb, var(--shadow) 21%, transparent);
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -116,15 +116,15 @@
     min-height: 44px;
     padding: 10px 22px;
     border-radius: 28px;
-    background: #edf2ff;
-    color: #173bd7;
+    background: var(--tint);
+    color: var(--tint-ink);
     font-weight: 750;
     flex: 1;
     white-space: nowrap;
   }
   .c-consent__actions button:is(:hover, :focus-visible) {
-    background: var(--accent);
-    color: white;
+    background: var(--blue-fill);
+    color: var(--on-fill);
   }
   .c-privacy-footer {
     display: flex;
@@ -136,7 +136,7 @@
   .c-privacy-footer button {
     min-height: 32px;
     gap: 6px;
-    color: #566175;
+    color: var(--muted);
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
@@ -154,7 +154,7 @@
     overflow-wrap: anywhere;
   }
   .c-privacy::backdrop {
-    background: #0d183280;
+    background: var(--scrim);
   }
   header {
     justify-content: space-between;
@@ -165,7 +165,7 @@
     min-width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #f3f6fb;
+    background: var(--surface-2);
     color: var(--ink);
   }
   header button:hover {
@@ -192,7 +192,7 @@
       padding: 12px 16px max(12px, env(safe-area-inset-bottom));
       border-width: 1px 0 0;
       border-radius: 16px 16px 0 0;
-      box-shadow: 0 -6px 24px #101d3914;
+      box-shadow: 0 -6px 24px color-mix(in srgb, var(--shadow) 42%, transparent);
     }
     .c-cookies .c-consent__intro {
       display: contents;

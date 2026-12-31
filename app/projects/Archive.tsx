@@ -27,7 +27,7 @@ type Entry = Pick<
 >;
 
 // Flat motifs on a 320x160 canvas. Classes map to three tones (see archive.css):
-// p = pale blue, b = brand blue, w = white; l* = stroked lines in that tone.
+// p = pale blue, b = brand blue, w = paper; l* = stroked lines in that tone.
 const motifs: Record<string, ReactNode> = {
   "apollo-fitness": (
     <>
@@ -318,9 +318,12 @@ function Network({ items }: { items: Entry[] }) {
           {lines.map((line) => (
             <path
               key={line.key}
-              className={"network-line " + (dim(line.lit) ?? "")}
+              className={
+                "network-line" +
+                (skill === line.tag ? " network-line--field" : "") +
+                (dim(line.lit) ? " is-dim" : "")
+              }
               d={line.d}
-              stroke={skill === line.tag ? "#254fff" : "#b9caf3"}
             />
           ))}
           {lines.map((line) => (

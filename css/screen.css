@@ -5,10 +5,57 @@
   font-weight: 200 800;
 }
 :root {
+  color-scheme: light dark;
+  /* Surfaces */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f3f6fb;
+  --tint: #e9efff;
+  --tint-ink: #173bd7;
+  --deep: #101d39;
+  /* Text and rules */
   --ink: #101827;
-  --blue: #254fff;
   --muted: #475367;
   --line: #dfe4ed;
+  --line-strong: #cdd4df;
+  /* Brand: --blue for text, strokes and small marks; --blue-fill behind white text */
+  --blue: #254fff;
+  --blue-fill: #254fff;
+  --on-fill: #ffffff;
+  /* Solid ink-colored chips, tooltips and hover states */
+  --inverse: #101827;
+  --on-inverse: #ffffff;
+  --shadow: #10182730;
+  --scrim: #0d183280;
+  /* Hairline that separates dark marks and navy panels from a dark page */
+  --hairline: transparent;
+  /* Hero race circuit */
+  --track-contour: #99b8ff;
+  --track-edge: #d7e3ff;
+  --track-paper: #ffffff;
+  --track-line: #254fff;
+  --track-label: #506183;
+  --track-halo: #ffffff;
+  /* Home sections: quieter text, timeline marks, status tags, card artwork */
+  --subtle: #647084;
+  --rail: #c9d2ea;
+  --success: #0e6b4f;
+  --success-tint: #effbf6;
+  --success-line: #b7e8d4;
+  --deep-chip: #e2ebff;
+  --art-pit: linear-gradient(135deg, #102149, #346bfa 70%, #89caff);
+  --art-mint: linear-gradient(140deg, #d9fa95, #9dd8a9 64%, #64b89f);
+  --art-dim: none;
+  --cover-label: #101827;
+  --cover-label-ink: #ffffff;
+  --car-ver: #142a86;
+  --car-lec: #e53445;
+  --car-nor: #ff7918;
+  /* Project archive: flat cover art and graph connectors */
+  --art-bg: #e8edfa;
+  --art-paper: #ffffff;
+  --art-mark: #c4d2f8;
+  --graph-line: #b9caf3;
   --ease-press: cubic-bezier(0.2, 0, 0, 1);
   --ease-change: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: linear(
@@ -38,7 +85,7 @@
     500 16px/1.5 Manrope,
     Arial,
     sans-serif;
-  background: white;
+  background: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
@@ -58,6 +105,10 @@ button {
 }
 a {
   color: inherit;
+}
+/* Brand monogram: brand blue in light, the lifted brand blue in dark */
+.c-logo {
+  fill: var(--blue);
 }
 img {
   max-width: 100%;
@@ -85,8 +136,57 @@ img {
   height: auto;
   clip-path: none;
   z-index: 20;
-  color: white;
-  background: var(--ink);
+  color: var(--on-inverse);
+  background: var(--inverse);
+}
+/* The theme script in app/layout.tsx sets data-theme before first paint:
+   the stored choice, else the system setting. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #121a2c;
+  --surface-2: #172138;
+  --tint: #1a2852;
+  --tint-ink: #c4d3ff;
+  --deep: #111d3b;
+  --ink: #e8edf6;
+  --muted: #a1acc0;
+  --line: #243049;
+  --line-strong: #34415c;
+  --blue: #8fa8ff;
+  --blue-fill: #3159ff;
+  --inverse: #e8edf6;
+  --on-inverse: #0b1120;
+  --shadow: #00000070;
+  --scrim: #02050cb8;
+  --hairline: #c4d3ff40;
+  --track-contour: #2c4483;
+  --track-edge: #1e3166;
+  --track-paper: #0d1730;
+  --track-line: #7895ff;
+  --track-label: #b3bfd6;
+  --track-halo: #0b1120;
+  --subtle: #8592a9;
+  --rail: #56648a;
+  --success: #7fe0b8;
+  --success-tint: #0f2a22;
+  --success-line: #1f5a47;
+  --deep-chip: #c3d1f7;
+  --art-pit: linear-gradient(135deg, #0c1a3d, #2b58d8 70%, #5f97de);
+  --art-mint: linear-gradient(140deg, #a6cb6c, #72b185 64%, #3f8a78);
+  --art-dim: brightness(0.9);
+  --cover-label: #0b1120;
+  --cover-label-ink: #e8edf6;
+  --car-ver: #6d8cff;
+  --car-lec: #ff5c69;
+  --car-nor: #ff8a33;
+  --art-bg: #1a2852;
+  --art-paper: #233463;
+  --art-mark: #3b5294;
+  --graph-line: #34477a;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {

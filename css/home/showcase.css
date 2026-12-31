@@ -20,7 +20,7 @@
     border-radius: 16px;
     display: grid;
     place-items: center;
-    background: linear-gradient(135deg, #102149, #346bfa 70%, #89caff);
+    background: var(--art-pit);
     isolation: isolate;
   }
   .art img {
@@ -31,9 +31,10 @@
     border-radius: 8px;
     box-shadow: 0 12px 30px #00133e66;
     transform: rotate(-5deg) scale(1.05);
+    filter: var(--art-dim);
   }
   .mint {
-    background: linear-gradient(140deg, #d9fa95, #9dd8a9 64%, #64b89f);
+    background: var(--art-mint);
     touch-action: pan-y pinch-zoom;
   }
   .mint:before {
@@ -187,9 +188,9 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    border-color: #b7e8d4;
-    background: #effbf6;
-    color: #0e6b4f;
+    border-color: var(--success-line);
+    background: var(--success-tint);
+    color: var(--success);
   }
   .row .c-tag--live::before {
     content: "";

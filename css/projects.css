@@ -162,6 +162,7 @@
   height: auto;
   border: 1px solid var(--line);
   border-radius: 14px;
+  filter: var(--art-dim);
   -webkit-mask-image: linear-gradient(#000 68%, transparent 98%);
   mask-image: linear-gradient(#000 68%, transparent 98%);
 }
@@ -250,7 +251,7 @@
   padding: 11px 6px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: white;
+  background: var(--surface);
   font: inherit;
   font-size: 14px;
   font-weight: 750;
@@ -271,8 +272,8 @@
 }
 
 .c-flow .c-flow__step--lit {
-  color: white;
-  background: var(--blue);
+  color: var(--on-fill);
+  background: var(--blue-fill);
 }
 
 .c-flow button:hover {
@@ -289,8 +290,8 @@
   height: 10px;
   margin: -5px 0 0 -5px;
   border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 0 0 0 3px white;
+  background: var(--blue-fill);
+  box-shadow: 0 0 0 3px var(--bg);
   opacity: 0;
   pointer-events: none;
 }
@@ -309,7 +310,8 @@
 }
 
 .c-preview {
-  background: #101d39;
+  background: var(--deep);
+  box-shadow: inset 0 0 0 1px var(--hairline);
   color: white;
   padding: clamp(20px, 3vw, 44px);
   border-radius: 22px;
@@ -356,7 +358,8 @@
   flex: 1;
   gap: 2px;
   position: relative;
-  color: var(--ink);
+  /* Tyre labels sit on the fixed yellow and pale-blue stint bars. */
+  color: #101827;
   font-size: 12px;
   font-weight: 800;
   text-align: center;
@@ -376,7 +379,7 @@
   position: absolute;
   inset-block: -5px;
   width: 3px;
-  background: var(--blue);
+  background: var(--blue-fill);
   box-shadow: 0 0 0 1px white;
 }
 
@@ -415,7 +418,8 @@
   padding: 10px;
   border: 0;
   border-radius: 6px;
-  background: white;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--hairline);
   color: var(--ink);
   cursor: pointer;
   font: inherit;

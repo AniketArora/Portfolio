@@ -47,7 +47,7 @@
     background: var(--paint);
     width: clamp(8px, 1vw, 14px);
     aspect-ratio: 1;
-    border: 2px solid white;
+    border: 2px solid var(--track-halo);
     box-shadow: 0 1px 5px #14296245;
   }
   .driver span,
@@ -56,6 +56,7 @@
     transform: translate(-50%, calc(-100% - 13px));
     color: white;
     background: #101b32;
+    box-shadow: inset 0 0 0 1px var(--hairline);
     padding: 3px 7px;
     border-radius: 5px;
     font: 800 clamp(12px, 1vw, 13px) Manrope;
@@ -71,7 +72,7 @@
     background: var(--paint);
   }
   #probe {
-    --paint: white;
+    --paint: var(--surface);
     z-index: 3;
   }
   #probe:before {
@@ -79,7 +80,8 @@
     box-shadow: 0 0 0 7px #254fff24;
   }
   #probe span {
-    background: var(--blue);
+    color: var(--on-fill);
+    background: var(--blue-fill);
     transform: translate(-50%, 15px);
   }
   .c-replay {
@@ -91,9 +93,9 @@
     gap: 8px;
   }
   #play {
-    border: 1px solid #dfe5f1;
-    color: #17233a;
-    background: #fffffff5;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
     border-radius: 50%;
     width: 36px;
     height: 36px;
@@ -105,8 +107,8 @@
       color 0.2s;
   }
   #play:hover {
-    background: var(--blue);
-    color: white;
+    background: var(--blue-fill);
+    color: var(--on-fill);
   }
   #play svg {
     width: 16px;
@@ -171,5 +173,14 @@
       left: 11%;
       bottom: 0;
     }
+  }
+}
+[data-theme="dark"] {
+  /* Light ring so dark car paints stay visible on the night track */
+  .c-portfolio .driver:before {
+    border-color: var(--ink);
+  }
+  .c-portfolio .stage:not(.night) .map use:nth-of-type(3) {
+    filter: drop-shadow(0 0 5px #3159ffb3);
   }
 }

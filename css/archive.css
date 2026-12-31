@@ -12,7 +12,7 @@
   font: inherit;
   font-weight: 700;
   color: var(--ink);
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 24px;
 }
@@ -20,8 +20,8 @@
   border-color: var(--blue);
 }
 .archive button[aria-pressed="true"] {
-  background: var(--blue);
-  color: white;
+  background: var(--blue-fill);
+  color: var(--on-fill);
 }
 .archive-hover {
   position: fixed;
@@ -40,7 +40,7 @@
   margin-bottom: 16px;
 }
 .archive-cover--art {
-  background: #e8edfa;
+  background: var(--art-bg);
 }
 .archive-art {
   display: block;
@@ -51,18 +51,18 @@
   stroke-linejoin: round;
 }
 .archive-art .p {
-  fill: #c4d2f8;
+  fill: var(--art-mark);
 }
 .archive-art .b {
   fill: var(--blue);
 }
 .archive-art .w {
-  fill: white;
+  fill: var(--art-paper);
 }
 .archive-art .lp,
 .archive-art .lb {
   fill: none;
-  stroke: #c4d2f8;
+  stroke: var(--art-mark);
 }
 .archive-art .lb {
   stroke: var(--blue);
@@ -74,8 +74,8 @@
   position: absolute;
   left: 12px;
   bottom: 12px;
-  color: white;
-  background: #101827;
+  color: var(--cover-label-ink);
+  background: var(--cover-label);
   padding: 4px 10px;
   border-radius: 8px;
   font-size: 13px;
@@ -170,6 +170,12 @@
 }
 .network-title {
   display: inline-block;
+}
+.network-line {
+  stroke: var(--graph-line);
+}
+.network-line--field {
+  stroke: var(--blue);
 }
 .network-trace {
   stroke: var(--blue);

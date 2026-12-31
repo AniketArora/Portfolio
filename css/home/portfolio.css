@@ -57,7 +57,7 @@
   }
   small {
     display: block;
-    color: #647084;
+    color: var(--subtle);
     font-size: 13px;
     margin-top: 3px;
   }
@@ -72,7 +72,7 @@
   }
   .grid p,
   details p {
-    color: #4b586a;
+    color: var(--muted);
     line-height: 1.65;
   }
   footer {
@@ -128,7 +128,7 @@
   .split p,
   .contact p {
     line-height: 1.65;
-    color: #4b586a;
+    color: var(--muted);
     max-width: 48ch;
     margin-top: 12px;
   }
@@ -172,7 +172,7 @@
   }
   #choices button[aria-pressed="true"],
   #choices button:hover {
-    background: #e2ebff;
+    background: var(--deep-chip);
     color: #122754;
   }
   .flap {
@@ -279,8 +279,8 @@
     max-width: min(15rem, 80vw);
     padding: 6px 10px;
     border-radius: 8px;
-    background: var(--ink);
-    color: white;
+    background: var(--inverse);
+    color: var(--on-inverse);
     font-size: 12px;
     font-weight: 700;
     line-height: 1.35;
@@ -385,7 +385,7 @@
   outline-offset: 4px;
 }
 .c-portfolio .c-skip {
-  color: white;
+  color: var(--on-inverse);
 }
 .c-portfolio .impact :focus-visible {
   outline-color: white;

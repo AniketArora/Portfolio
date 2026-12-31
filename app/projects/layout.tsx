@@ -2,7 +2,7 @@ import { ToolButtons } from "../components/SiteTools";
 import Link from "next/link";
 import ProjectIcon from "./ProjectIcon";
 import type { ReactNode } from "react";
-import { brandBlue, monogramPath } from "../../lib/brand";
+import { monogramPath } from "../../lib/brand";
 import { emailLink, siteName } from "../../lib/site";
 import "../../css/projects.css";
 
@@ -14,7 +14,7 @@ export default function ProjectsLayout({ children }: { children: ReactNode }) {
       </a>
       <nav className="c-projects__nav" aria-label="Portfolio">
         <Link href="/" aria-label={`${siteName} home`}>
-          <svg width="48" viewBox="0 0 54 34" fill={brandBlue} aria-hidden="true">
+          <svg width="48" viewBox="0 0 54 34" className="c-logo" aria-hidden="true">
             <path d={monogramPath} />
           </svg>
           <span>{siteName}</span>

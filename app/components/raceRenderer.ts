@@ -3,7 +3,8 @@ import { locate } from "../../lib/telemetry";
 
 import { createTelemetry } from "./raceTelemetry";
 
-export const paints = ["#142a86", "#e53445", "#ff7918"];
+// Car colors live in css/screen.css (--car-*) so dark mode can lift them.
+export const paints = ["var(--car-ver)", "var(--car-lec)", "var(--car-nor)"];
 
 export function createRenderer(
   stage: HTMLElement,
@@ -19,6 +20,17 @@ export function createRenderer(
     .querySelector<HTMLCanvasElement>("#trails")!
     .getContext("2d")!;
   ctx.setTransform(2, 0, 0, 2, 0, 0);
+  let colors: string[] = [];
+  let colorTheme: string | undefined;
+  // Re-read the car paints whenever the theme toggle flips data-theme.
+  const readColors = () => {
+    const theme = document.documentElement.dataset.theme;
+    if (theme === colorTheme && colors.length) return;
+    colorTheme = theme;
+    colors = cars.map((car) =>
+      getComputedStyle(car).getPropertyValue("--paint").trim(),
+    );
+  };
   const terrain = contours.querySelector("#terrain")!;
   terrain.replaceChildren();
   const lines: { path: SVGPathElement; heights: number[]; d: string }[] = [];
@@ -87,6 +99,7 @@ export function createRenderer(
   function draw(time: number) {
     telemetry.update(time);
     ctx.clearRect(0, 0, 700, 490);
+    readColors();
     cars.forEach((car, i) => {
       const { result } = locate(race.cars[i].samples, 0, time);
       const start = place(car, result / 100000);
@@ -96,7 +109,7 @@ export function createRenderer(
           hit.setAttribute("aria-valuenow", value);
       }
       if (reduced.matches) return;
-      ctx.strokeStyle = paints[i];
+      ctx.strokeStyle = colors[i];
       ctx.lineWidth = 6;
       for (let n = 0; n < 36; n++) {
         const a = points[(start + count - n) % count],
