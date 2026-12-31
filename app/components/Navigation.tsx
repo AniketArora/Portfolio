@@ -21,6 +21,46 @@ export default function Navigation() {
     const contact = portfolio.querySelector("#contact")!;
     let previous: HTMLAnchorElement | null = null;
     let frame = 0;
+    // A clicked link owns the indicator until its smooth scroll settles, so the
+    // underline travels once instead of stepping through every section passed.
+    let clicked: HTMLAnchorElement | null = null;
+    let travel: Animation | null = null;
+    let unpin = 0;
+    function release() {
+      if (!clicked) return;
+      clicked = null;
+      clearTimeout(unpin);
+      schedule();
+    }
+    function pin(event: MouseEvent) {
+      clicked = event.currentTarget as HTMLAnchorElement;
+      clearTimeout(unpin);
+      unpin = window.setTimeout(release, 1500);
+      schedule();
+    }
+    function place(width: number, left: number) {
+      indicator.style.width = width + "px";
+      indicator.style.transform = "translateX(" + left + "px)";
+    }
+    function slide(width: number, left: number) {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Start from wherever the indicator is drawn right now, mid-flight or not.
+      const box = indicator.getBoundingClientRect();
+      const from = box.left - root.getBoundingClientRect().left;
+      travel?.cancel();
+      place(width, left);
+      if (reduced || !box.width || !width) return;
+      travel = indicator.animate(
+        [
+          {
+            transform:
+              "translateX(" + from + "px) scaleX(" + box.width / width + ")",
+          },
+          { transform: "translateX(" + left + "px) scaleX(1)" },
+        ],
+        { duration: 260, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+      );
+    }
     function update() {
       frame = 0;
       const threshold = Math.min(innerHeight * 0.4, 240);
@@ -35,31 +75,28 @@ export default function Navigation() {
         location.hash === "#" + lastSection.id &&
         lastSection.getBoundingClientRect().top >= 0;
       let current: HTMLAnchorElement | null = links[index] ?? null;
-      if (anchoredAtEnd) current = links[links.length - 1];
+      if (clicked) current = clicked;
+      else if (anchoredAtEnd) current = links[links.length - 1];
       else if (atBottom || contact.getBoundingClientRect().top <= threshold)
         current = null;
       const width = current?.offsetWidth ?? 0;
       const left = current?.offsetLeft ?? 0;
       if (current !== previous) {
-        if (
-          previous &&
-          current &&
-          width &&
-          !matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
-          indicator.animate(
-            [{ scale: "1 1" }, { scale: "1.45 1" }, { scale: "1 1" }],
-            { duration: 320 },
-          );
+        if (current && previous && indicator.hasAttribute("data-active"))
+          slide(width, left);
+        else if (current) {
+          travel?.cancel();
+          place(width, left);
         }
+        indicator.toggleAttribute("data-active", Boolean(current));
         previous = current;
         links.forEach((a) => {
           if (a === current) a.setAttribute("aria-current", "location");
           else a.removeAttribute("aria-current");
         });
+      } else if (current && travel?.playState !== "running") {
+        place(width, left);
       }
-      indicator.style.width = width + "px";
-      indicator.style.transform = "translateX(" + left + "px)";
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -69,11 +106,20 @@ export default function Navigation() {
     window.addEventListener("hashchange", schedule);
     observer.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scrollend", release);
+    for (const type of ["wheel", "touchstart"])
+      window.addEventListener(type, release, { passive: true });
+    links.forEach((link) => link.addEventListener("click", pin));
     return () => {
       observer.disconnect();
       window.removeEventListener("hashchange", schedule);
       window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scrollend", release);
+      for (const type of ["wheel", "touchstart"])
+        window.removeEventListener(type, release);
+      links.forEach((link) => link.removeEventListener("click", pin));
       cancelAnimationFrame(frame);
+      clearTimeout(unpin);
     };
   }, []);
   useEffect(() => {

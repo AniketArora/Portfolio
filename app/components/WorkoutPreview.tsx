@@ -1,6 +1,13 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState, ViewTransition } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  ViewTransition,
+  type FocusEvent,
+  type PointerEvent,
+} from "react";
 
 const plans = [
   {
@@ -33,7 +40,10 @@ export default function WorkoutPreview() {
   const [index, setIndex] = useState(0);
   const [quick, setQuick] = useState(false);
   const [counts, setCounts] = useState(() => plans.map(() => 0));
+  const [stepped, setStepped] = useState(false);
+  const [pressed, setPressed] = useState(false);
   const touch = useRef({ x: 0, y: 0, swiped: false });
+  const demo = useRef(0);
   const { name, minutes, moves } = plans[index];
   const total = quick ? 2 : moves.length;
   const done = Math.min(counts[index], total);
@@ -43,7 +53,10 @@ export default function WorkoutPreview() {
     setIndex((index + direction + plans.length) % plans.length);
   }
 
+  useEffect(() => () => clearTimeout(demo.current), []);
+
   function advance() {
+    setStepped(true);
     setCounts(
       counts.map((count, i) =>
         i === index ? (complete ? 0 : count + 1) : count,
@@ -56,10 +69,50 @@ export default function WorkoutPreview() {
     }
   }
 
+  // Hovering (mouse) or keyboard-focusing the card plays the next step once:
+  // the button presses itself and the next exercise is ticked off. It never
+  // completes the plan; that stays a deliberate click.
+  function preview() {
+    if (
+      demo.current ||
+      done + 1 >= total ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    setPressed(true);
+    demo.current = window.setTimeout(() => {
+      setPressed(false);
+      setStepped(true);
+      setCounts((current) =>
+        current.map((count, i) => (i === index ? count + 1 : count)),
+      );
+      demo.current = window.setTimeout(() => (demo.current = 0), 400);
+    }, 160);
+  }
+
+  function settle() {
+    if (!pressed) return;
+    // Left before the step committed: release the press and skip the step.
+    clearTimeout(demo.current);
+    demo.current = 0;
+    setPressed(false);
+  }
+
   return (
     <ViewTransition name="art-apollo-fitness">
       <div
         className="art mint"
+        onPointerEnter={(event: PointerEvent) => {
+          if (event.pointerType === "mouse") preview();
+        }}
+        onPointerLeave={settle}
+        onFocus={(event: FocusEvent<HTMLDivElement>) => {
+          if (
+            !event.currentTarget.contains(event.relatedTarget) &&
+            event.target.matches(":focus-visible")
+          )
+            preview();
+        }}
         onTouchStart={({ touches }) => {
           touch.current = {
             x: touches[0].clientX,
@@ -117,12 +170,22 @@ export default function WorkoutPreview() {
               <span className="sr-only"> exercises completed</span>
             </div>
           </div>
-          <button type="button" className="exercise" onClick={advance}>
-            {complete ? (
-              "Plan complete · Restart"
-            ) : (
-              <>✓ Complete {moves[done]}</>
-            )}
+          <button
+            type="button"
+            className="exercise"
+            data-pressed={pressed || undefined}
+            onClick={advance}
+          >
+            <span
+              key={index + ":" + done}
+              className={stepped ? "step" : undefined}
+            >
+              {complete ? (
+                "Plan complete · Restart"
+              ) : (
+                <>✓ Complete {moves[done]}</>
+              )}
+            </span>
           </button>
         </div>
         <div className="plan-controls">

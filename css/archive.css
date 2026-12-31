@@ -163,6 +163,25 @@
     grid-row: 3;
   }
 }
+/* Shared-element targets: hug the text so a title morphs without stretching. */
+.archive h2,
+.archive .c-projects__entry h3 {
+  width: fit-content;
+}
+.network-title {
+  display: inline-block;
+}
+.network-trace {
+  stroke: var(--blue);
+  stroke-dasharray: var(--length, 2000px);
+  stroke-dashoffset: var(--length, 2000px);
+}
+.network-trace--lit {
+  stroke-dashoffset: 0;
+}
+.network .is-dim {
+  opacity: 0.25;
+}
 @media (prefers-reduced-motion: no-preference) {
   .archive-cover {
     transition: transform 0.28s;
@@ -170,8 +189,82 @@
   a:hover .archive-cover {
     transform: translateY(-5px);
   }
-  .network path {
-    animation: connect 0.45s ease-out;
+  .archive button {
+    transition:
+      border-color 0.12s cubic-bezier(0.2, 0, 0, 1),
+      opacity 0.13s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .network a,
+  .network-line {
+    transition: opacity 0.13s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .network .is-dim {
+    transition-duration: 0.12s, 0.2s;
+  }
+  .network a.is-dim,
+  .network-line.is-dim {
+    transition-duration: 0.2s;
+  }
+  .network-line {
+    animation: connect 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* Lines draw from the field toward the project and retract on leave. */
+  .network-trace {
+    transition: stroke-dashoffset 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .network-trace--lit {
+    transition-duration: 0.42s;
+    transition-delay: var(--delay, 0ms);
+  }
+
+  /* List / Grid / Graph switch (React view transition, type archive-view). */
+  :root:active-view-transition-type(archive-view)::view-transition-group(*) {
+    animation-duration: 0.36s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* Titles travel above the covers fading in or out around them. */
+  :root:active-view-transition-type(archive-view)::view-transition-group(.archive-title) {
+    z-index: 1;
+  }
+  /* The project box travels; its summary and meta cross-fade at natural
+     size instead of being squashed between row and card proportions. */
+  :root:active-view-transition-type(archive-view)::view-transition-old(.archive-entry),
+  :root:active-view-transition-type(archive-view)::view-transition-new(.archive-entry) {
+    height: 100%;
+    object-fit: none;
+    object-position: left top;
+  }
+  :root:active-view-transition-type(archive-view)::view-transition-image-pair(.archive-entry) {
+    overflow: clip;
+  }
+  :root:active-view-transition-type(archive-view)::view-transition-old(.archive-entry) {
+    animation-duration: 0.2s;
+  }
+  :root:active-view-transition-type(archive-view)::view-transition-new(.archive-entry) {
+    animation-delay: 0.08s;
+    animation-duration: 0.28s;
+    animation-fill-mode: both;
+  }
+  /* The tabs only change their pressed state: show it at once. */
+  :root:active-view-transition-type(archive-view) .archive-tabs {
+    view-transition-name: archive-tabs;
+  }
+  :root:active-view-transition-type(archive-view)::view-transition-old(archive-tabs) {
+    display: none;
+  }
+  :root:active-view-transition-type(archive-view)::view-transition-new(archive-tabs) {
+    animation: none;
+  }
+  /* Exits (old-only snapshots: covers, meta, graph) leave in 2/3 the time. */
+  :root:active-view-transition-type(archive-view)::view-transition-old(*):only-child {
+    animation-duration: 0.24s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:active-view-transition-type(archive-view)::view-transition-group(*),
+  :root:active-view-transition-type(archive-view)::view-transition-old(*),
+  :root:active-view-transition-type(archive-view)::view-transition-new(*) {
+    animation: none;
   }
 }
 @keyframes connect {

@@ -34,13 +34,9 @@ export function Portrait({ children }: { children: ReactNode }) {
           rect = el.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width,
           y = (event.clientY - rect.top) / rect.height;
-        el.style.transform = `perspective(850px) rotateY(${(x - 0.5) * 12}deg) rotateX(${(0.5 - y) * 10}deg)`;
         paint(x * 320, y * 374);
       }}
-      onPointerLeave={(event) => {
-        event.currentTarget.style.transform = "";
-        paint();
-      }}
+      onPointerLeave={() => paint()}
     >
       <canvas
         width="320"

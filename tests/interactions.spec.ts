@@ -46,6 +46,7 @@ test("explore project grid and graph", async ({ page }) => {
   await expect(page.locator(".archive-cover").first()).toBeVisible();
   await page.getByRole("button", { name: "Graph" }).click();
   const links = page.locator(".network a");
+  await expect(links.first()).toBeVisible();
   const count = await links.count();
   await page.getByRole("button", { name: "Python" }).click();
   await expect(links.filter({ hasText: "Apollo" })).toHaveCount(1);

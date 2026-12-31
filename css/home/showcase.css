@@ -252,10 +252,6 @@
     display: flex;
     justify-content: space-between;
   }
-  .art {
-    transform: perspective(900px) rotateX(var(--rx, 0deg))
-      rotateY(var(--ry, 0deg));
-  }
   @media (max-width: 850px) {
     .work {
       padding: 46px 0;
@@ -274,14 +270,26 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .art:hover img {
-      transform: rotate(-2deg) scale(1.09) translateY(-4%);
-    }
-    .art:hover .phone {
-      transform: rotate(2deg);
-    }
     .progress-ring circle {
-      transition: stroke-dashoffset 0.4s;
+      transition: stroke-dashoffset 0.4s var(--ease-change);
+    }
+    .mint .exercise {
+      transition:
+        scale 0.4s var(--spring),
+        background 0.16s var(--ease-press);
+    }
+    .mint .exercise:is(:active, [data-pressed]) {
+      scale: 0.96;
+      transition:
+        scale 0.1s var(--ease-press),
+        background 0.16s var(--ease-press);
+    }
+    .mint .exercise[data-pressed] {
+      background: #465e53;
+    }
+    .exercise .step {
+      display: inline-block;
+      animation: step-in 0.26s var(--ease-change);
     }
     .progress-ring[data-finished="true"] {
       animation: plan-finished 0.55s ease-out;
@@ -345,5 +353,11 @@
   }
   .c-portfolio .race-display {
     margin: 0.35em 0;
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0.35;
+    translate: 0 0.35em;
   }
 }

@@ -135,6 +135,21 @@
     height: 100%;
     pointer-events: none;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    #play {
+      transition:
+        background 0.2s,
+        color 0.2s,
+        scale 0.4s var(--spring);
+    }
+    #play:active {
+      scale: 0.96;
+      transition:
+        background 0.2s,
+        color 0.2s,
+        scale 0.1s var(--ease-press);
+    }
+  }
   @media (max-width: 850px) {
     .stage {
       width: 74%;

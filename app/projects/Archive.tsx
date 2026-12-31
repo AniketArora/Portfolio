@@ -1,5 +1,17 @@
 "use client";
-import { useState, useRef, ViewTransition, type ReactNode } from "react";
+import {
+  addTransitionType,
+  startTransition,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  ViewTransition,
+  type CSSProperties,
+  type FocusEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 import {
   projectGroups,
@@ -215,39 +227,118 @@ function Cover({ item }: { item: Entry }) {
   );
 }
 
+// A hovered or keyboard-focused field ("field:Web") or project ("project:quiz").
+type Trace = `field:${ProjectField}` | `project:${string}` | null;
+
 function Network({ items }: { items: Entry[] }) {
   const [skill, setSkill] = useState<ProjectField | "">("");
+  const [hovered, setHovered] = useState<Trace>(null);
+  const [focused, setFocused] = useState<Trace>(null);
   const matches = items.filter((item) => !skill || item.fields.includes(skill));
   const order = skill
     ? [skill, ...projectFields.filter((s) => s !== skill)]
     : projectFields;
+  const chart = useRef<SVGSVGElement>(null);
+  // The lines use a non-scaling stroke on a stretched viewBox, so dashes are
+  // measured in screen pixels: give each trace its on-screen length.
+  useLayoutEffect(() => {
+    const svg = chart.current;
+    if (!svg) return;
+    const measure = () => {
+      const box = svg.getBoundingClientRect();
+      const [sx, sy] = [box.width / 100, box.height / 100];
+      for (const path of svg.querySelectorAll<SVGPathElement>(
+        ".network-trace",
+      )) {
+        const total = path.getTotalLength();
+        let length = 0;
+        let last = path.getPointAtLength(0);
+        for (let i = 1; i <= 24; i++) {
+          const point = path.getPointAtLength((total * i) / 24);
+          length += Math.hypot((point.x - last.x) * sx, (point.y - last.y) * sy);
+          last = point;
+        }
+        // Re-measuring must not animate the dash offset to the new length.
+        path.style.transition = "none";
+        path.style.setProperty("--length", Math.ceil(length + 2) + "px");
+        void getComputedStyle(path).strokeDashoffset;
+        path.style.transition = "";
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, [skill]);
+  const trace = hovered ?? focused;
+  const field = trace?.startsWith("field:") ? trace.slice(6) : "";
+  const project = trace?.startsWith("project:") ? trace.slice(8) : "";
+  const traced = matches.find((item) => item.slug === project);
+  const lines = matches.flatMap((item, i) =>
+    item.fields.map((tag) => {
+      const y = ((order.indexOf(tag) + 0.5) * 100) / order.length;
+      const end = ((i + 0.5) * 100) / matches.length;
+      return {
+        key: tag + item.slug,
+        tag,
+        lit: tag === field || item.slug === project,
+        d: `M0 ${y} C50 ${y} 50 ${end} 100 ${end}`,
+      };
+    }),
+  );
+  const lit = lines.filter((line) => line.lit);
+  // Stagger each drawn line by at most 40ms and the whole set by 300ms.
+  const step = lit.length > 1 ? Math.min(40, 300 / (lit.length - 1)) : 0;
+  const dim = (related: boolean) => (trace && !related ? "is-dim" : undefined);
+  const handlers = (key: Trace) => ({
+    onPointerEnter: (event: PointerEvent) => {
+      if (event.pointerType !== "touch") setHovered(key);
+    },
+    onPointerLeave: () => setHovered((now) => (now === key ? null : now)),
+    onFocus: (event: FocusEvent<HTMLElement>) => {
+      if (event.currentTarget.matches(":focus-visible")) setFocused(key);
+    },
+    onBlur: () => setFocused((now) => (now === key ? null : now)),
+  });
   return (
     <>
       <p role="status">
         {matches.length} projects · Select a field to explore connections.
       </p>
       <div
-        className="network"
+        className={"network" + (trace ? " network--tracing" : "")}
         style={{ height: Math.max(matches.length, order.length) * 62 }}
       >
         <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           aria-hidden="true"
+          ref={chart}
         >
-          {matches.flatMap((item, i) =>
-            item.fields.map((tag) => {
-              const y = ((order.indexOf(tag) + 0.5) * 100) / order.length;
-              const end = ((i + 0.5) * 100) / matches.length;
-              return (
-                <path
-                  key={tag + item.slug}
-                  d={`M0 ${y} C50 ${y} 50 ${end} 100 ${end}`}
-                  stroke={skill === tag ? "#254fff" : "#b9caf3"}
-                />
-              );
-            }),
-          )}
+          {lines.map((line) => (
+            <path
+              key={line.key}
+              className={"network-line " + (dim(line.lit) ?? "")}
+              d={line.d}
+              stroke={skill === line.tag ? "#254fff" : "#b9caf3"}
+            />
+          ))}
+          {lines.map((line) => (
+            <path
+              key={"trace" + line.key}
+              className={
+                "network-trace" + (line.lit ? " network-trace--lit" : "")
+              }
+              d={line.d}
+              style={
+                line.lit
+                  ? ({
+                      "--delay": lit.indexOf(line) * step + "ms",
+                    } as CSSProperties)
+                  : undefined
+              }
+            />
+          ))}
         </svg>
         <div>
           {order.map((tag) => (
@@ -255,7 +346,9 @@ function Network({ items }: { items: Entry[] }) {
               key={tag}
               type="button"
               aria-pressed={skill === tag}
+              className={dim(tag === field || !!traced?.fields.includes(tag))}
               onClick={() => setSkill(skill === tag ? "" : tag)}
+              {...handlers(`field:${tag}`)}
             >
               {tag}
             </button>
@@ -263,8 +356,21 @@ function Network({ items }: { items: Entry[] }) {
         </div>
         <div>
           {matches.map((item) => (
-            <Link key={item.slug} href={"/projects/" + item.slug}>
-              {item.title}
+            <Link
+              key={item.slug}
+              href={"/projects/" + item.slug}
+              className={dim(
+                item.slug === project ||
+                  (!!field && item.fields.includes(field as ProjectField)),
+              )}
+              {...handlers(`project:${item.slug}`)}
+            >
+              <ViewTransition
+                name={"title-" + item.slug}
+                default="archive-title"
+              >
+                <span className="network-title">{item.title}</span>
+              </ViewTransition>
             </Link>
           ))}
         </div>
@@ -278,12 +384,61 @@ function Network({ items }: { items: Entry[] }) {
   );
 }
 
+type ActiveTransition = {
+  skipTransition: () => void;
+  types?: { has: (type: string) => boolean };
+};
+
+// A second view switch while one is still animating would otherwise wait for
+// the first to finish (React queues it). Finish the running one so the new
+// switch starts right away from the latest layout.
+function finishArchiveTransition() {
+  const running = (
+    document as Document & { activeViewTransition?: ActiveTransition | null }
+  ).activeViewTransition;
+  if (running) {
+    if (running.types?.has("archive-view") ?? true) running.skipTransition();
+    return;
+  }
+  for (const animation of document.documentElement.getAnimations({
+    subtree: true,
+  })) {
+    const effect = animation.effect as KeyframeEffect | null;
+    if (effect?.pseudoElement?.startsWith("::view-transition")) {
+      animation.finish();
+    }
+  }
+}
+
 export default function Archive({ items }: { items: Entry[] }) {
   const [view, setView] = useState("List");
   const [preview, setPreview] = useState<Entry>();
   const floating = useRef<HTMLDivElement>(null);
+  const archive = useRef<HTMLDivElement>(null);
+  // While a view transition plays, the browser targets clicks at <html>.
+  // Pass them on to the tab or project under the pointer so the animation
+  // never swallows a click.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.target !== document.documentElement || !archive.current) return;
+      const hit = [
+        ...archive.current.querySelectorAll<HTMLElement>("a, button"),
+      ].findLast((element) => {
+        const box = element.getBoundingClientRect();
+        return (
+          event.clientX >= box.left &&
+          event.clientX <= box.right &&
+          event.clientY >= box.top &&
+          event.clientY <= box.bottom
+        );
+      });
+      hit?.click();
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   return (
-    <div className="archive" data-view={view}>
+    <div className="archive" data-view={view} ref={archive}>
       <div role="group" aria-label="Project view" className="archive-tabs">
         {["List", "Grid", "Graph"].map((name) => (
           <button
@@ -291,7 +446,14 @@ export default function Archive({ items }: { items: Entry[] }) {
             aria-pressed={view === name}
             onClick={() => {
               setPreview(undefined);
-              setView(name);
+              if (name === view) return;
+              finishArchiveTransition();
+              // Inside a transition so React runs a view transition: each
+              // project travels from its old position to its new one.
+              startTransition(() => {
+                addTransitionType("archive-view");
+                setView(name);
+              });
             }}
           >
             {name}
@@ -301,50 +463,66 @@ export default function Archive({ items }: { items: Entry[] }) {
       {view === "Graph" ? (
         <Network items={items} />
       ) : (
-        projectGroups.map((group) => (
+        projectGroups.map((group, index) => (
           <section className="c-projects__row" key={group}>
-            <h2>{group}</h2>
+            <ViewTransition
+              name={"archive-group-" + index}
+              default="archive-title"
+            >
+              <h2>{group}</h2>
+            </ViewTransition>
             <div>
               {items
                 .filter((item) => item.group === group)
                 .map((item) => (
-                  <Link
+                  <ViewTransition
                     key={item.slug}
-                    href={"/projects/" + item.slug}
-                    className="c-projects__entry"
-                    onPointerMove={(event) => {
-                      if (
-                        view !== "List" ||
-                        event.pointerType !== "mouse" ||
-                        matchMedia("(prefers-reduced-motion: reduce)").matches
-                      )
-                        return;
-                      setPreview(item);
-                      const x =
-                        event.clientX + 285 > innerWidth
-                          ? event.clientX - 276
-                          : event.clientX + 16;
-                      floating.current!.style.transform = `translate(${x}px,${Math.max(4, Math.min(innerHeight - 140, event.clientY - 65))}px)`;
-                    }}
-                    onPointerLeave={() => setPreview(undefined)}
-                    onClick={() => setPreview(undefined)}
+                    name={"project-" + item.slug}
+                    default="archive-entry"
                   >
-                    {view === "Grid" && (
-                      <ViewTransition name={"art-" + item.slug}>
-                        <Cover item={item} />
+                    <Link
+                      href={"/projects/" + item.slug}
+                      className="c-projects__entry"
+                      onPointerMove={(event) => {
+                        if (
+                          view !== "List" ||
+                          event.pointerType !== "mouse" ||
+                          matchMedia("(prefers-reduced-motion: reduce)").matches
+                        )
+                          return;
+                        setPreview(item);
+                        const x =
+                          event.clientX + 285 > innerWidth
+                            ? event.clientX - 276
+                            : event.clientX + 16;
+                        floating.current!.style.transform = `translate(${x}px,${Math.max(4, Math.min(innerHeight - 140, event.clientY - 65))}px)`;
+                      }}
+                      onPointerLeave={() => setPreview(undefined)}
+                      onClick={() => setPreview(undefined)}
+                    >
+                      {view === "Grid" && (
+                        <ViewTransition
+                          name={"art-" + item.slug}
+                          default="archive-cover"
+                        >
+                          <Cover item={item} />
+                        </ViewTransition>
+                      )}
+                      <ViewTransition
+                        name={"title-" + item.slug}
+                        default="archive-title"
+                      >
+                        <h3>{item.title}</h3>
                       </ViewTransition>
-                    )}
-                    <ViewTransition name={"title-" + item.slug}>
-                      <h3>{item.title}</h3>
-                    </ViewTransition>
-                    <p>{item.summary}</p>
-                    {view === "List" && (
-                      <span className="archive-meta">
-                        {item.year && <span>{item.year}</span>}
-                        <span>{item.labels.split(",")[0]}</span>
-                      </span>
-                    )}
-                  </Link>
+                      <p>{item.summary}</p>
+                      {view === "List" && (
+                        <span className="archive-meta">
+                          {item.year && <span>{item.year}</span>}
+                          <span>{item.labels.split(",")[0]}</span>
+                        </span>
+                      )}
+                    </Link>
+                  </ViewTransition>
                 ))}
             </div>
           </section>

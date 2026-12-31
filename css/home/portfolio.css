@@ -213,21 +213,128 @@
       margin-block: -12px;
     }
   }
+  /* Quiet underline shared by role project links and footer social links. */
+  #history a,
+  footer a:not(.top) {
+    position: relative;
+  }
+  #history a:after,
+  footer a:not(.top):after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% + 0.62em);
+    height: 2px;
+    border-radius: 1px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+  footer a:not(.top):after {
+    left: calc(1em + 6px);
+  }
+  #history a:focus-visible:after,
+  footer a:not(.top):focus-visible:after {
+    transform: none;
+  }
+  @media (hover: hover) {
+    #history a:hover:after,
+    footer a:not(.top):hover:after {
+      transform: none;
+    }
+  }
+  /* Copy email: the icon becomes a check and a note rises from the button. */
+  .copy {
+    position: relative;
+  }
+  .copy[data-state="copied"] {
+    color: var(--blue);
+  }
+  .copy .icon path {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .c-copy__check {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .copy[data-state="copied"] {
+    .c-copy__sheets {
+      opacity: 0;
+      scale: 0.8;
+    }
+    .c-copy__check {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+  .c-copy__note {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    width: max-content;
+    max-width: min(15rem, 80vw);
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-align: left;
+    pointer-events: none;
+    transform-origin: calc(100% - 21px) 100%;
+    opacity: 0;
+    scale: 0.9;
+  }
+  .copy:not([data-state="idle"]) .c-copy__note {
+    opacity: 1;
+    scale: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .c-copy__note {
+      transition:
+        opacity 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+        scale 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .copy:not([data-state="idle"]) .c-copy__note {
+      transition-duration: 0.2s;
+    }
+    .c-copy__sheets {
+      transition:
+        opacity 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.04s,
+        scale 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.04s;
+    }
+    .c-copy__check {
+      /* Fade the check out, then reset its stroke while invisible. */
+      transition:
+        opacity 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+        stroke-dashoffset 0s 0.1s;
+    }
+    .copy[data-state="copied"] {
+      .c-copy__sheets {
+        transition-duration: 0.12s;
+        transition-delay: 0s;
+      }
+      .c-copy__check {
+        transition:
+          opacity 0.06s linear,
+          stroke-dashoffset 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) 0.04s;
+      }
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .art img,
-    .phone,
-    a .icon {
+    .phone {
       transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    a:hover .icon {
-      transform: scale(1.12);
-    }
-
     .art,
     .mini,
     #portrait img + img,
-    #history summary:after,
-    .flap,
     .contact a,
     #order b {
       transition:
@@ -235,11 +342,24 @@
         width 0.3s,
         clip-path 0.22s;
     }
+    /* The one icon detail kept: the envelope flap opens on hover. */
+    .flap {
+      transition: transform 0.1s cubic-bezier(0.2, 0, 0, 1);
+    }
     a:hover .flap {
       transform: scaleY(-0.8);
+      transition-duration: 0.16s;
     }
     .contact a:hover {
       text-decoration: none;
+    }
+    #history a:after,
+    footer a:not(.top):after {
+      transition: transform 0.11s cubic-bezier(0.2, 0, 0, 1);
+    }
+    #history a:is(:hover, :focus-visible):after,
+    footer a:not(.top):is(:hover, :focus-visible):after {
+      transition-duration: 0.16s;
     }
     #graphic.shown .bar,
     #bars.active path {
@@ -247,23 +367,6 @@
     }
     #bars.active path {
       animation-name: rise;
-    }
-    #history details[open] summary::after {
-      color: var(--blue);
-    }
-    a[href$="resume.pdf"]:is(:hover, :focus-visible) .icon path {
-      stroke-dasharray: 100;
-      animation: draw-document 0.72s ease-out;
-    }
-    .caption a:is(:hover, :focus-visible) .icon {
-      transform-origin: 17% 90%;
-      animation: wave-flag 0.68s ease-in-out;
-    }
-    .mint button:is(:hover, :focus-visible) .icon {
-      animation: lift-weight 0.65s ease-in-out;
-    }
-    footer a:is(:hover, :focus-visible) .icon {
-      animation: social-pop 0.46s ease-out;
     }
   }
 }
@@ -277,25 +380,6 @@
     transform: scaleY(0.08);
   }
 }
-@keyframes cap-toss {
-  35% {
-    transform: translateY(-10px) rotate(-17deg);
-  }
-  65% {
-    transform: translateY(-4px) rotate(9deg);
-  }
-}
-@keyframes trophy-lift {
-  30% {
-    transform: translateY(-6px) scale(1.18);
-  }
-  55% {
-    transform: rotate(12deg);
-  }
-  75% {
-    transform: rotate(-8deg);
-  }
-}
 .c-portfolio :focus-visible {
   outline: 3px solid #3374ff;
   outline-offset: 4px;
@@ -306,54 +390,6 @@
 .c-portfolio .impact :focus-visible {
   outline-color: white;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .c-portfolio .impact-copy,
-  .c-portfolio #graphic.shown > div {
-    animation: impact-change 0.32s ease;
-  }
-}
-@keyframes impact-change {
-  from {
-    opacity: 0.3;
-    transform: translateY(8px);
-  }
-}
-@keyframes draw-document {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes wave-flag {
-  25% {
-    rotate: -16deg;
-  }
-  55% {
-    rotate: 12deg;
-  }
-  80% {
-    rotate: -6deg;
-  }
-}
-@keyframes lift-weight {
-  30%,
-  60% {
-    translate: 0 -4px;
-    rotate: -12deg;
-  }
-}
-@keyframes social-pop {
-  40% {
-    translate: 0 -4px;
-    scale: 1.12;
-  }
-  75% {
-    translate: 0 1px;
-  }
-}
-
 .c-portfolio section:has(> .legacy-anchor) {
   position: relative;
 }

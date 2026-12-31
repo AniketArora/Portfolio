@@ -242,6 +242,7 @@
   display: flex;
   gap: 32px;
   margin-bottom: 20px;
+  position: relative;
 }
 
 .c-flow button {
@@ -269,13 +270,42 @@
   pointer-events: none;
 }
 
-.c-flow button[aria-pressed="true"] {
+.c-flow .c-flow__step--lit {
   color: white;
   background: var(--blue);
 }
 
 .c-flow button:hover {
   border-color: var(--blue);
+}
+
+/* Carries the selection along the connector to the next step. */
+.c-flow__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px white;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .c-flow button {
+    transition:
+      border-color 0.12s cubic-bezier(0.2, 0, 0, 1),
+      background-color 0.1s cubic-bezier(0.2, 0, 0, 1),
+      color 0.1s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .c-flow .c-flow__step--lit {
+    transition-duration: 0.12s, 0.06s, 0.06s;
+  }
 }
 
 .c-preview {

@@ -246,8 +246,15 @@
       transparent 5px 7px
     );
   }
-  .c-track__lane--done .c-track__fill {
-    background: #87efd3;
+  .c-track .c-track__done {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    transform-origin: left;
+    opacity: 0;
+  }
+  .c-track .c-track__lane--done .c-track__done {
+    opacity: 1;
   }
   .c-track .c-track__saved {
     height: auto;
@@ -259,6 +266,12 @@
     font-weight: 700;
     line-height: 1;
     white-space: nowrap;
+  }
+  .c-track .c-track__saved {
+    opacity: 0;
+  }
+  .c-track .c-track__lane--done + .c-track__saved {
+    opacity: 1;
   }
   #graphic input {
     width: 100%;
@@ -337,6 +350,105 @@
     }
     #graphic > div > :nth-child(2) .c-query .is-running {
       animation-duration: 0.1s;
+    }
+  }
+}
+
+/* Motion: sliding tab highlight, in-place story changes, extraction landing. */
+.c-portfolio {
+  .c-choices__indicator {
+    display: none;
+  }
+  #graphic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #graphic > figcaption {
+    grid-area: 1 / 1;
+  }
+  #graphic > div {
+    grid-area: 2 / 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #choices.c-choices--slide {
+      position: relative;
+    }
+    #choices.c-choices--slide .c-choices__indicator {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 12px;
+      background: #e2ebff;
+      transform-origin: 0 0;
+      pointer-events: none;
+    }
+    #choices.c-choices--slide button {
+      transition:
+        color 0.2s var(--ease-change),
+        background-color 0.14s var(--ease-press);
+    }
+    #choices.c-choices--slide button[aria-pressed="true"] {
+      background: transparent;
+    }
+    #choices.c-choices--slide button:hover:not([aria-pressed="true"]) {
+      background: #ffffff14;
+      color: #dfe7ff;
+    }
+
+    /* Replaces the generic impact-change fade-up (css/home/portfolio.css):
+       the outgoing panel leaves in 120ms while the incoming one arrives in
+       200ms, overlapping in the same grid cell. */
+    .impact-copy,
+    #graphic.shown > div,
+    #graphic > div {
+      animation: none;
+      transition:
+        opacity 0.2s var(--ease-change),
+        transform 0.2s var(--ease-change);
+    }
+    .impact-copy[aria-hidden="true"],
+    #graphic > div.c-chart--out {
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity 0.12s var(--ease-change),
+        transform 0.12s var(--ease-change),
+        visibility 0.12s;
+    }
+    .impact-copy--before[aria-hidden="true"],
+    #graphic[data-direction="forward"] > .c-chart--out {
+      transform: translateY(-6px);
+    }
+
+    .c-track .c-track__done {
+      transition: opacity 0.1s var(--ease-change);
+    }
+    .c-track .c-track__lane--done .c-track__done {
+      transition: none;
+    }
+    .c-track .c-track__saved {
+      transform: translateX(-6px);
+      transition:
+        opacity 0.1s var(--ease-change),
+        transform 0.1s var(--ease-change);
+    }
+    .c-track .c-track__lane--done + .c-track__saved {
+      transform: none;
+      transition:
+        opacity 0.16s var(--ease-change),
+        transform 0.5s var(--spring);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .c-portfolio #graphic > .c-chart--in {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .c-portfolio #graphic[data-direction="back"] > .c-chart--in {
+      transform: translateY(-6px);
     }
   }
 }

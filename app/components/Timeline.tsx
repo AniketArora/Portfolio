@@ -26,14 +26,31 @@ export function useTimeline(root: RefObject<HTMLElement | null>) {
           roles.forEach((role) => {
             role.open = !collapse && matches.includes(role);
           });
-          if (!collapse) matches[0].scrollIntoView({ block: "nearest" });
+          if (collapse) return;
+          matches[0].scrollIntoView({ block: "nearest" });
+          if (reduced.matches) return;
+          roles.forEach((role) => role.classList.remove("pulse"));
+          // Restart the ring even when the same chip is clicked again quickly.
+          history.getBoundingClientRect();
+          matches.forEach((role, i) => {
+            role.style.setProperty("--pulse-delay", i * 60 + "ms");
+            role.classList.add("pulse");
+          });
         },
         { signal },
       ),
     );
-    roles.forEach((role) =>
-      role.addEventListener("toggle", schedule, { signal }),
-    );
+    roles.forEach((role) => {
+      role.addEventListener("toggle", schedule, { signal });
+      role.addEventListener(
+        "animationend",
+        (event) => {
+          if (event.animationName === "role-pulse")
+            role.classList.remove("pulse");
+        },
+        { signal },
+      );
+    });
     let frame = 0;
     function update() {
       frame = 0;
@@ -71,32 +88,10 @@ export function useTimeline(root: RefObject<HTMLElement | null>) {
     const resize = new ResizeObserver(schedule);
     resize.observe(history);
     reduced.addEventListener("change", schedule);
-    const reveal = new IntersectionObserver((entries) => {
-      for (const entry of entries)
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          reveal.unobserve(entry.target);
-        }
-    });
-    portfolio.querySelectorAll("#beyond li").forEach((note) => {
-      reveal.observe(note);
-      note.addEventListener(
-        "pointerenter",
-        () => {
-          if (!reduced.matches) {
-            note.classList.remove("in-view");
-            note.getBoundingClientRect();
-            note.classList.add("in-view");
-          }
-        },
-        { signal: controller.signal },
-      );
-    });
     return () => {
       controller.abort();
       observe.disconnect();
       resize.disconnect();
-      reveal.disconnect();
       reduced.removeEventListener("change", schedule);
       window.removeEventListener("scroll", schedule);
       cancelAnimationFrame(frame);

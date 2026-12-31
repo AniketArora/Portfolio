@@ -205,10 +205,31 @@
     aspect-ratio: 1;
     border-radius: 50%;
     background: #344259;
+    position: relative;
   }
-  .lights .lit {
+  .lights i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
     background: #ff343f;
     box-shadow: 0 0 15px #fd303890;
+    opacity: 0;
+  }
+  .lights .lit::after {
+    opacity: 1;
+  }
+  .lights[data-mode="auto"] {
+    pointer-events: none;
+    width: min(50%, 210px);
+    padding: 12px 14px;
+    border-radius: 14px;
+    span {
+      margin-bottom: 0;
+    }
+    b {
+      display: none;
+    }
   }
   &.night {
     background: radial-gradient(
@@ -239,6 +260,26 @@
       filter: drop-shadow(0 0 5px #254fff);
     }
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .lights:not([hidden]) {
+      animation: lights-in 0.26s var(--ease-change);
+    }
+    .lights i::after {
+      transition: opacity 0.08s var(--ease-press);
+    }
+    .lights .lit::after {
+      transition-duration: 0.12s;
+    }
+    .start-line,
+    .night-mode {
+      transition: scale 0.4s var(--spring);
+    }
+    .start-line:active,
+    .night-mode:active {
+      scale: 0.96;
+      transition: scale 0.1s var(--ease-press);
+    }
+  }
   @container (max-width:530px) {
     .night-mode,
     .start-line,
@@ -261,5 +302,11 @@
     .scrubber {
       width: 60px;
     }
+  }
+}
+@keyframes lights-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
   }
 }

@@ -53,6 +53,10 @@ body:has(.c-portfolio) {
     bottom: 10px;
     border-radius: 4px;
     left: 0;
+    transform-origin: 0 50%;
+  }
+  #indicator:not([data-active]) {
+    opacity: 0;
   }
   .email-row,
   .copy,
@@ -91,16 +95,6 @@ body:has(.c-portfolio) {
   .top:hover {
     color: var(--blue);
     border-color: currentColor;
-  }
-  .copy span {
-    font-size: 13px;
-  }
-  .copy span:empty {
-    display: none;
-  }
-  .copy:has(span:not(:empty)) {
-    padding: 0 12px;
-    color: var(--blue);
   }
   .top .icon {
     transition: translate 0.24s;
@@ -181,9 +175,17 @@ body:has(.c-portfolio) {
       translate: 3px;
     }
     #indicator {
-      transition:
-        transform 0.32s ease,
-        width 0.38s cubic-bezier(0.15, 1.8, 0.4, 1);
+      transition: opacity 0.17s var(--ease-press);
+    }
+    #indicator[data-active] {
+      transition: opacity 0.26s var(--ease-change);
+    }
+    .mail {
+      transition: scale 0.4s var(--spring);
+    }
+    .mail:active {
+      scale: 0.96;
+      transition: scale 0.1s var(--ease-press);
     }
     #sections[data-expanded="true"] {
       animation: menu-in 0.22s ease-out;
@@ -193,9 +195,6 @@ body:has(.c-portfolio) {
     .contact a {
       translate: var(--dx, 0px) var(--dy, 0px);
       transition: translate 0.2s;
-    }
-    .copy:has(span:not(:empty)) .icon {
-      animation: confirm 0.35s ease;
     }
     .top:hover .icon {
       translate: 0 -3px;

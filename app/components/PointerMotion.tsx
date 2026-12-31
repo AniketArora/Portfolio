@@ -8,11 +8,11 @@ export function usePointerMotion(root: RefObject<HTMLElement | null>) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     portfolio
       .querySelectorAll<HTMLElement>(
-        ".art, nav .mail, nav a[href$='.pdf'], .contact a",
+        "nav .mail, nav a[href$='.pdf'], .contact a",
       )
       .forEach((el) => {
         function reset() {
-          for (const key of ["--x", "--y", "--rx", "--ry", "--dx", "--dy"])
+          for (const key of ["--dx", "--dy"])
             el.style.removeProperty(key);
         }
         el.addEventListener(
@@ -22,13 +22,8 @@ export function usePointerMotion(root: RefObject<HTMLElement | null>) {
             const rect = el.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width;
             const y = (e.clientY - rect.top) / rect.height;
-            if (el.classList.contains("art")) {
-              el.style.setProperty("--rx", (0.5 - y) * 10 + "deg");
-              el.style.setProperty("--ry", (x - 0.5) * 10 + "deg");
-            } else {
-              el.style.setProperty("--dx", (x - 0.5) * 9 + "px");
-              el.style.setProperty("--dy", (y - 0.5) * 7 + "px");
-            }
+            el.style.setProperty("--dx", (x - 0.5) * 9 + "px");
+            el.style.setProperty("--dy", (y - 0.5) * 7 + "px");
           },
           { signal: controller.signal },
         );

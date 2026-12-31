@@ -2,7 +2,7 @@ import race from "../../lib/spa.json";
 import { locate } from "../../lib/telemetry";
 import { createRenderer } from "./raceRenderer";
 
-import { setupStart, sound } from "./raceStart";
+import { autoStart, autoStartPending, setupStart, sound } from "./raceStart";
 
 export const corners = [
   { at: 0.035, name: "La Source", x: 139, y: 207 },
@@ -35,7 +35,9 @@ export function setupReplay(stage: HTMLElement) {
     frame = 0;
   let dragging = false,
     visible = true,
+    holding = false,
     running = !reduced.matches;
+  let launched = 0;
   let pinned: number[] = [];
   let activeCorner: SVGTextElement | null = null;
 
@@ -51,9 +53,13 @@ export function setupReplay(stage: HTMLElement) {
     }
   }
   function tick(now: number) {
+    // After lights out the cars pull away over 0.8s instead of jumping to speed.
+    const pull = launched ? Math.min(1, (now - launched) / 800) : 1;
+    if (pull === 1) launched = 0;
     if (last)
       time =
-        (time + Math.min(now - last, 80) * Number(speed.value)) % race.duration;
+        (time + Math.min(now - last, 80) * Number(speed.value) * pull) %
+        race.duration;
     last = now;
     draw();
     frame = requestAnimationFrame(tick);
@@ -61,7 +67,7 @@ export function setupReplay(stage: HTMLElement) {
   function sync() {
     cancelAnimationFrame(frame);
     last = 0;
-    if (running && visible && !document.hidden && !dragging)
+    if (running && visible && !document.hidden && !dragging && !holding)
       frame = requestAnimationFrame(tick);
     const action = running ? "Pause replay" : "Play replay";
     play.dataset.tip = action;
@@ -73,10 +79,12 @@ export function setupReplay(stage: HTMLElement) {
         running ? "M5 4h5v16H5zM14 4h5v16h-5z" : "M6 3l15 9-15 9z",
       );
   }
+  let skipAuto = () => {};
   const cancelStart = setupStart(
     stage,
     signal,
     () => {
+      skipAuto();
       dismiss();
       time = 0;
       running = false;
@@ -85,9 +93,29 @@ export function setupReplay(stage: HTMLElement) {
     },
     () => {
       running = true;
+      launched = reduced.matches ? 0 : performance.now();
       sync();
     },
   );
+  if (!reduced.matches && autoStartPending()) {
+    // Cars wait on the grid (shown as running) until the lights go out.
+    holding = true;
+    time = 0;
+    skipAuto = autoStart(
+      stage,
+      signal,
+      () => {
+        holding = false;
+        launched = performance.now();
+        sync();
+      },
+      () => {
+        holding = false;
+        launched = 0;
+        sync();
+      },
+    );
+  }
   night.addEventListener(
     "click",
     () => {
@@ -234,6 +262,7 @@ export function setupReplay(stage: HTMLElement) {
   reduced.addEventListener(
     "change",
     () => {
+      skipAuto();
       running = !reduced.matches;
       cancelStart();
       bend();
