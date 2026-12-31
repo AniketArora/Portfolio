@@ -16,7 +16,9 @@ export default function HomePage() {
       <a className="c-skip" href="#content">
         Skip to content
       </a>
-      <Navigation />
+      <header className="c-header">
+        <Navigation />
+      </header>
       <section id="content" className="hero">
         <article>
           <Location />

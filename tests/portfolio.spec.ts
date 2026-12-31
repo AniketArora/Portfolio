@@ -156,6 +156,33 @@ test("navigation alignment and flag motion", async ({ page, isMobile }) => {
     .poll(async () => (await page.locator(".flag").screenshot()).equals(frame))
     .toBe(false);
 });
+test("navigation stays flush with the viewport over project cards", async ({
+  page,
+  isMobile,
+}) => {
+  await page.getByRole("button", { name: "Decline" }).click();
+  if (isMobile) await page.setViewportSize({ width: 952, height: 630 });
+  const nav = page.locator("nav");
+  for (const id of ["work", "impact", "work"]) {
+    await page.locator("#" + id).evaluate((section) => {
+      window.scrollTo(
+        0,
+        window.scrollY + section.getBoundingClientRect().top + 180,
+      );
+    });
+    expect((await nav.boundingBox())!.y).toBe(0);
+  }
+  await page
+    .locator(".art")
+    .first()
+    .evaluate((card) => {
+      window.scrollBy(0, card.getBoundingClientRect().bottom - 145);
+    });
+  await expect(page).toHaveScreenshot("scrolled-header.png", {
+    clip: { x: 0, y: 0, width: page.viewportSize()!.width, height: 200 },
+  });
+});
+
 test("motion and contact feedback", async ({ page, context }) => {
   await page.getByRole("button", { name: "Decline" }).click();
   await page.emulateMedia({ reducedMotion: "no-preference" });
