@@ -1,0 +1,169 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { projects } from "../lib/projects";
+
+test.beforeEach(async ({ page }) => {
+  await page.route("https://**/*", (route) => route.abort());
+  await page.goto("/");
+  await expect(page.locator(".driver").first()).toBeVisible();
+});
+test("consent, mobile clearance, persistence and withdrawal", async ({
+  page,
+}) => {
+  const banner = page.locator(".c-cookies");
+  const caption = page.locator(".caption");
+  const a = (await banner.boundingBox())!,
+    b = (await caption.boundingBox())!;
+  expect(a.y >= b.y + b.height || a.y + a.height <= b.y).toBeTruthy();
+  const analytics = page.locator("#gtag-init");
+  await expect(analytics).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Cookie settings", exact: true })
+    .click();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Decline" }).click();
+  await page.reload();
+  await expect(banner).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Privacy and cookie settings" })
+    .click();
+  await page.getByRole("button", { name: "Accept" }).click();
+  await expect(analytics).toHaveCount(1);
+  await page
+    .getByRole("button", { name: "Privacy and cookie settings" })
+    .click();
+  await page.getByRole("button", { name: "Withdraw consent" }).click();
+  await expect(analytics).toHaveCount(0);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.cookies))
+    .toBe("declined");
+});
+test("keyboard and touch controls", async ({ page, isMobile }) => {
+  await page.getByRole("button", { name: "Decline" }).click();
+  await page.locator(".location").focus();
+  await expect(page.getByRole("tooltip")).toContainText("Local time");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#play")).toHaveAccessibleName("Play replay");
+  await page.locator("#hit").press("Home");
+  await expect(page.locator("#hit")).toHaveAttribute("aria-valuenow", "0");
+  await page.locator("#hit").press("ArrowRight");
+  await page.locator(".driver").first().focus();
+  await expect(page.locator("#telemetry")).toContainText("km/h");
+  await page.keyboard.press("Escape");
+  if (isMobile) await page.getByRole("button", { name: "Menu" }).tap();
+  await page.getByRole("link", { name: "Work", exact: true }).click();
+  await expect(page).toHaveURL(/#work$/);
+  await page.getByRole("button", { name: "Next plan" }).press("Enter");
+  await expect(page.locator(".plan")).toContainText("Leg day");
+  for (const detail of await page.locator("details").all()) {
+    await detail.locator("summary").press("Enter");
+    await expect(detail.locator("p")).toBeVisible();
+    await detail.locator("summary").press("Enter");
+    await expect(detail.locator("p")).toBeHidden();
+  }
+  await page.getByRole("button", { name: "Reporting", exact: true }).click();
+  await expect(page.locator("#graphic")).toContainText("3 minutes");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator("nav [aria-current]")).toHaveCount(0);
+  await page.getByRole("link", { name: "Back to top", exact: true }).click();
+  await expect(page.locator("h1")).toBeInViewport();
+});
+test("all project routes and interactive case studies", async ({ page }) => {
+  await page.getByRole("button", { name: "Decline" }).click();
+  await page.getByRole("link", { name: "All projects" }).click();
+  await expect(page.locator("main a[href^='/projects/']")).toHaveCount(
+    projects.length,
+  );
+  for (const project of projects) {
+    const response = await page.goto("/projects/" + project.slug);
+    expect(response?.ok()).toBe(true);
+    await expect(page.locator("main")).not.toContainText("TODO");
+    await expect(page.locator("h1")).toContainText(project.title);
+    expect(
+      await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+    ).toBe(true);
+    if (["pit-wall", "apollo-fitness"].includes(project.slug)) {
+      const steps = page.locator(".c-flow button");
+      await steps.last().click();
+      await expect(steps.last()).toHaveAttribute("aria-pressed", "true");
+      const control = page
+        .locator(".c-preview input,.c-preview select")
+        .first();
+      const prev = await page.locator(".c-preview").innerText();
+      await control.press(
+        project.slug === "pit-wall" ? "ArrowLeft" : "ArrowDown",
+      );
+      await expect
+        .poll(() => page.locator(".c-preview").innerText())
+        .not.toBe(prev);
+    }
+  }
+});
+test("homepage and projects have accessible controls", async ({ page }) => {
+  await page.getByRole("button", { name: "Decline" }).click();
+  for (const path of [
+    "/",
+    "/projects",
+    "/projects/apollo-fitness",
+    "/projects/pit-wall",
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(".c-cookies")).toHaveCount(0);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect
+      .soft(
+        violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+        path,
+      )
+      .toEqual([]);
+  }
+});
+test("visual baseline", async ({ page }) => {
+  await page.getByRole("button", { name: "Decline" }).click();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(
+      [...document.images].map((img) => {
+        img.loading = "eager";
+        return img.decode();
+      }),
+    );
+  });
+  await expect(page).toHaveScreenshot("portfolio.png", { fullPage: true });
+});
+
+test("motion and contact feedback", async ({ page, context }) => {
+  await page.getByRole("button", { name: "Decline" }).click();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const pause = page.getByRole("button", { name: "Pause replay" });
+  await expect(pause).toBeVisible();
+  const driver = page.locator(".driver").first();
+  const position = await driver.getAttribute("style");
+  await expect.poll(() => driver.getAttribute("style")).not.toBe(position);
+  await pause.click();
+  await page.locator(".location").focus();
+  await expect(page.locator(".stripe")).toHaveCSS("animation-name", "wave");
+  await page.keyboard.press("Escape");
+  const history = page.locator("#history details").first();
+  for (const open of [true, false]) {
+    const height = await history.evaluate(async (el) => {
+      const heights = [el.clientHeight];
+      el.querySelector("summary")!.click();
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      heights.push(el.clientHeight);
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return [...heights, el.clientHeight];
+    });
+    if (!open) height.reverse();
+    expect(height[0]).toBeLessThan(height[1]);
+    expect(height[1]).toBeLessThan(height[2]);
+  }
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.getByRole("button", { name: "Copy email address" }).click();
+  await expect(page.locator(".copy")).toContainText("Copied");
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe("arora.aniket@hotmail.com");
+});

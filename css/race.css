@@ -1,0 +1,90 @@
+.c-portfolio .stage {
+  container-type: inline-size;
+  .corners {
+    font:
+      650 13px Manrope,
+      sans-serif;
+    fill: #506183;
+    stroke: white;
+    stroke-width: 4px;
+    paint-order: stroke;
+    pointer-events: none;
+  }
+  .driver {
+    pointer-events: auto;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    width: 36px;
+    height: 42px;
+    top: -32px;
+    left: -18px;
+    background: transparent;
+  }
+  .driver:before,
+  .driver span {
+    top: 32px;
+    left: 18px;
+  }
+  .driver:focus-visible {
+    outline: none;
+  }
+  .driver:is(:hover, :focus-visible, [aria-pressed="true"]) span {
+    box-shadow:
+      0 0 0 2px white,
+      0 0 0 4px var(--paint);
+  }
+  .telemetry {
+    position: absolute;
+    left: 16%;
+    bottom: max(26%, calc(12% + 68px));
+    background: #101b32;
+    border-radius: 9px;
+    padding: 10px 13px;
+    color: white;
+    font-size: 13px;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+    span,
+    small {
+      display: block;
+      font-size: 12px;
+      color: #e6ecff;
+    }
+  }
+  .caption small a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @media (max-width: 620px) {
+    .telemetry {
+      left: 11%;
+      bottom: max(26%, calc(8% + 63px));
+    }
+  }
+  @container (max-width: 530px) {
+    .telemetry {
+      padding: 6px 9px;
+      font-size: 11px;
+      span,
+      small {
+        font-size: 10px;
+      }
+    }
+    .caption small {
+      font-size: 10px;
+    }
+    .corners {
+      font-size: 17px;
+    }
+    #play {
+      top: 3%;
+      width: 34px;
+      height: 34px;
+    }
+    .corners text:nth-child(3),
+    .corners text:nth-child(7) {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,136 @@
+.c-portfolio {
+  .impact {
+    background: #101d39;
+    color: white;
+  }
+  .impact p {
+    color: #c6d1e8;
+  }
+  .impact em {
+    color: #7b9cff;
+  }
+  .impact h2 {
+    line-height: 1.12;
+    margin-top: 16px;
+  }
+  figure {
+    margin: 0;
+  }
+  figcaption {
+    font-size: 14px;
+    color: #c6d1e8;
+    margin-bottom: 24px;
+  }
+  .measure {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 18px 0 9px;
+    font-size: 14px;
+  }
+  .measure b {
+    font-size: clamp(19px, 2vw, 28px);
+    letter-spacing: -0.04em;
+  }
+  .bar {
+    height: 25px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      #8595b4 0 4px,
+      transparent 4px 7px
+    );
+  }
+  .bar.after {
+    background: linear-gradient(90deg, #739bff 66.667%, #739bff66 66.667%);
+    width: 25%;
+  }
+  .impact {
+    padding-top: 46px;
+  }
+  .impact .split {
+    width: 100%;
+    min-height: 290px;
+    padding: 32px 0 48px;
+  }
+  #choices {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  #choices button {
+    color: #dfe7ff;
+    border: 1px solid #53617b;
+    background: none;
+    padding: 9px 16px;
+    font: 650 13px Manrope;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+  #graphic {
+    font-variant-numeric: tabular-nums;
+  }
+  #graphic strong {
+    display: block;
+    color: #a6c1ff;
+    font-size: clamp(38px, 5vw, 68px);
+    letter-spacing: -0.06em;
+  }
+  #graphic svg {
+    width: 100%;
+    max-height: 102px;
+    margin-top: 12px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      transform-origin: left;
+    }
+  }
+  @media (max-width: 850px) {
+    .impact .split {
+      min-height: 320px;
+    }
+    #choices button {
+      padding: 9px 12px;
+    }
+  }
+  @media (max-width: 620px) {
+    #choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .impact .split {
+      min-height: 378px;
+    }
+    #choices button {
+      padding: 9px 3px;
+    }
+  }
+}
+.c-portfolio .fieldwork {
+  display: flex;
+  gap: 8px 28px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 24px 0 42px;
+  border-top: 1px solid #354970;
+}
+.c-portfolio .fieldwork h3 {
+  margin-right: auto;
+  font-size: 19px;
+}
+.c-portfolio .fieldwork a {
+  color: #c6d9ff;
+  font-weight: 650;
+  padding: 8px 0;
+}
+.c-portfolio .fieldwork a:hover {
+  color: white;
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .c-portfolio .fieldwork h3 {
+    width: 100%;
+  }
+}

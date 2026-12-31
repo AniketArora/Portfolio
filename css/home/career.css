@@ -1,0 +1,172 @@
+.c-portfolio {
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 14px;
+  }
+  details p {
+    margin-top: 12px;
+  }
+  details summary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary svg {
+    transform: rotate(45deg);
+  }
+  .notes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .notes li {
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  .notes li + li {
+    border-top: 1px solid var(--line);
+  }
+  .notes svg {
+    flex: none;
+    color: var(--blue);
+    margin-top: 3px;
+  }
+  .notes h3 {
+    font-size: 18px;
+    letter-spacing: -0.035em;
+  }
+  .notes p {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  #history {
+    position: relative;
+    --progress: 0%;
+  }
+  #history:before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    bottom: 0;
+    left: 6px;
+    width: 2px;
+    background: linear-gradient(
+      var(--blue) var(--progress),
+      var(--line) var(--progress)
+    );
+  }
+  #history details {
+    position: relative;
+    padding: 0 0 26px 34px;
+  }
+  #history details:last-child {
+    padding-bottom: 0;
+  }
+  #history summary {
+    margin: 0;
+    display: block;
+    font-size: clamp(16px, 1.65vw, 22px);
+    letter-spacing: -0.035em;
+    padding-right: 25px;
+  }
+  #history small {
+    letter-spacing: 0;
+    margin: 0 0 4px;
+  }
+  #history summary:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--dot, #c9d2ea);
+    background: var(--dot, #c9d2ea);
+    border-radius: 50%;
+  }
+  #history summary:after {
+    content: "";
+    position: absolute;
+    right: 2px;
+    top: 21px;
+    width: 14px;
+    height: 14px;
+    background:
+      linear-gradient(currentColor, currentColor) center/100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center/2px 100% no-repeat;
+  }
+  #history [open] summary:after {
+    transform: rotate(45deg);
+  }
+  #beyond .notes svg {
+    width: 28px;
+    height: 28px;
+    transform-origin: center;
+  }
+  @media (max-width: 850px) {
+    .notes li {
+      gap: 10px;
+    }
+    .notes h3 {
+      font-size: 16px;
+    }
+    .notes p {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 620px) {
+    .notes li:last-child {
+      padding-bottom: 0;
+    }
+    #beyond {
+      gap: 6px;
+    }
+    #history {
+      margin-left: 3px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.32s ease,
+        opacity 0.26s ease,
+        content-visibility 0.32s allow-discrete;
+    }
+    details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    details .disclosure-body {
+      min-height: 0;
+      overflow: hidden;
+    }
+    #beyond li:first-child {
+      --motion: cap-toss;
+    }
+    #beyond li:last-child {
+      --motion: trophy-lift;
+    }
+    #beyond li.in-view svg {
+      animation: var(--motion) 0.78s ease-in-out;
+    }
+  }
+}
+.c-portfolio #history .reached {
+  --dot: var(--blue);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .c-portfolio #history .reached summary::before {
+    animation: confirm 0.42s ease;
+  }
+}

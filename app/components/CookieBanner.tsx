@@ -58,9 +58,7 @@ export default function CookieBanner() {
               Allow analytics?
             </h2>
             <p>
-              I use Google Analytics, Vercel Analytics and Speed Insights to
-              understand visits and site performance. They stay off until you
-              accept.{" "}
+              Google Analytics, Vercel Analytics and Speed Insights stay off until you accept.{" "}
               <button
                 type="button"
                 className="c-consent__link"

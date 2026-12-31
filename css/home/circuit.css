@@ -1,0 +1,157 @@
+.c-portfolio {
+  .stage {
+    position: absolute;
+    width: 72%;
+    right: -10%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .stage {
+    pointer-events: auto;
+    aspect-ratio: 700/490;
+  }
+  .map,
+  .contours {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .contours {
+    transition: transform 0.65s ease-out;
+    pointer-events: none;
+  }
+  #hit {
+    cursor: crosshair;
+    touch-action: none;
+    pointer-events: stroke;
+  }
+  #hit:focus-visible {
+    outline: none;
+    stroke: #254fff33;
+  }
+  .driver,
+  #probe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .driver:before,
+  #probe:before {
+    content: "";
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--paint);
+    width: clamp(8px, 1vw, 14px);
+    aspect-ratio: 1;
+    border: 2px solid white;
+    box-shadow: 0 1px 5px #14296245;
+  }
+  .driver span,
+  #probe span {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 13px));
+    color: white;
+    background: #101b32;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font: 800 clamp(10px, 1vw, 13px) Manrope;
+    white-space: nowrap;
+  }
+  .driver span:after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 9px;
+    width: 2px;
+    background: var(--paint);
+  }
+  #probe {
+    --paint: white;
+    z-index: 3;
+  }
+  #probe:before {
+    border: 3px solid var(--blue);
+    box-shadow: 0 0 0 7px #254fff24;
+  }
+  #probe span {
+    background: var(--blue);
+    transform: translate(-50%, 15px);
+  }
+  #play {
+    position: absolute;
+    right: 15%;
+    top: 5%;
+    border: 1px solid #dfe5f1;
+    color: #17233a;
+    background: #fffffff5;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  #play:hover {
+    background: var(--blue);
+    color: white;
+  }
+  #play svg {
+    width: 18px;
+    fill: currentColor;
+  }
+  .caption {
+    position: absolute;
+    bottom: 12%;
+    left: 16%;
+    font-size: clamp(12px, 1.1vw, 15px);
+    letter-spacing: -0.025em;
+  }
+  .caption small {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .caption .icon {
+    color: var(--blue);
+  }
+  #trails {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  @media (max-width: 850px) {
+    .stage {
+      width: 74%;
+    }
+  }
+  @media (max-width: 620px) {
+    .stage {
+      position: relative;
+      width: 124%;
+      right: 12%;
+      transform: none;
+      display: block;
+      margin: -6% 0 -4%;
+    }
+    .stage {
+      margin-bottom: 0;
+    }
+    .caption {
+      bottom: 8%;
+      left: 11%;
+    }
+    #play {
+      right: 11%;
+      top: 8%;
+    }
+  }
+}

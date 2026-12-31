@@ -1,5 +1,40 @@
 "use client";
-import { useState } from "react";
+import Link from "next/link";
+import { useState, useRef, useEffect } from "react";
+
+function Count({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const node = ref.current!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced.matches) return;
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      function tick(now: number) {
+        const t = Math.max(0, Math.min((now - start) / 750, 1));
+        node.textContent = String(Math.round(value * (1 - (1 - t) ** 3)));
+        if (t < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+  return (
+    <>
+      <span ref={ref} aria-hidden="true">
+        {value}
+      </span>
+      <span className="sr-only">{value}</span>
+    </>
+  );
+}
 
 const outcomes = [
   {
@@ -11,11 +46,17 @@ const outcomes = [
       <>
         <p>Time per data extraction</p>
         <div className="measure">
-          Before <b>60+ min</b>
+          Before{" "}
+          <b>
+            <Count value={60} />+ min
+          </b>
         </div>
         <div className="bar"></div>
         <div className="measure">
-          After <b>10–15 min</b>
+          After{" "}
+          <b>
+            <Count value={10} />–<Count value={15} /> min
+          </b>
         </div>
         <div className="bar after"></div>
       </>
@@ -28,7 +69,10 @@ const outcomes = [
       "Reports used to take hours. I introduced materialized views in TimescaleDB so the team could query precomputed results in seconds.",
     graphic: (
       <>
-        <strong>~3 minutes</strong>Reporting latency after optimization
+        <strong>
+          ~<Count value={3} /> minutes
+        </strong>
+        Reporting latency after optimization
       </>
     ),
   },
@@ -39,7 +83,10 @@ const outcomes = [
       "I used XGBoost to prioritize maintenance across millions of devices. In a separate investigation, I identified a vendor issue and helped roll out a patch.",
     graphic: (
       <>
-        <strong>~99%</strong>of affected devices fixed by the patch
+        <strong>
+          ~<Count value={99} />%
+        </strong>
+        of affected devices fixed by the patch
         <div className="bar" style={{ width: "99%", marginTop: 16 }}></div>
       </>
     ),
@@ -51,12 +98,26 @@ const outcomes = [
       "I led a small team that investigated incidents and worked with clients and partners to turn the findings into practical fixes.",
     graphic: (
       <>
-        <strong>~200</strong>incidents resolved per month
+        <strong>
+          ~<Count value={200} />
+        </strong>
+        incidents resolved per month
       </>
     ),
   },
 ];
 export default function Impact() {
+  const graphicRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("shown");
+        observer.disconnect();
+      }
+    });
+    observer.observe(graphicRef.current!);
+    return () => observer.disconnect();
+  }, []);
   const [selected, setSelected] = useState(0);
   const { result, story, graphic } = outcomes[selected];
   return (
@@ -81,9 +142,18 @@ export default function Impact() {
             <h3 id="result">{result}</h3>
             <p id="story">{story}</p>
           </div>
-          <figure id="graphic">
+          <figure id="graphic" ref={graphicRef}>
             <div key={selected}>{graphic}</div>
           </figure>
+        </div>
+        <div className="fieldwork">
+          <h3>Inside the projects</h3>
+          <Link href="/projects/financial-forecasting">Forecasting</Link>
+          <Link href="/projects/predictive-maintenance">
+            Predictive maintenance
+          </Link>
+          <Link href="/projects/geospatial-analysis">Geospatial analysis</Link>
+          <Link href="/projects/data-pipelines">Data pipelines</Link>
         </div>
       </section>
     </div>

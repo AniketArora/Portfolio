@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: resumeLastModified,
       priority: 0.8
     },
+    { url: `${siteUrl}/projects`, lastModified: contentDate, priority: 0.9 },
     ...projects.map((project) => ({
       url: `${siteUrl}/projects/${project.slug}`,
       lastModified: contentDate,

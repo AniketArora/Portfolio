@@ -1,0 +1,249 @@
+.c-portfolio {
+  .work {
+    padding: 68px 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .art {
+    aspect-ratio: 1.46;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #102149, #346bfa 70%, #89caff);
+    isolation: isolate;
+  }
+  .art img {
+    position: absolute;
+    width: 88%;
+    top: 17%;
+    left: 10%;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px #00133e66;
+    transform: rotate(-5deg) scale(1.05);
+  }
+  .mint {
+    background: linear-gradient(140deg, #d9fa95, #9dd8a9 64%, #64b89f);
+    font-size: min(1vw, 14px);
+  }
+  .mint:before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 90%;
+    border: 1px solid #ffffff99;
+    transform: rotate(-34deg);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 16px #ffffff21,
+      0 0 0 32px #ffffff21,
+      0 0 0 48px #ffffff21,
+      0 0 0 64px #ffffff21;
+  }
+  .phone {
+    background: #152321;
+    color: white;
+    width: 48%;
+    border: 0.52em solid #080f11;
+    box-shadow:
+      0 0 0 2px #637571,
+      0 1.6em 3em #234a3b88;
+    border-radius: 3em;
+    height: 145%;
+    position: absolute;
+    top: 10%;
+    transform: rotate(9deg);
+    padding: 1em 1.2em;
+  }
+  .phone:before {
+    content: "";
+    display: block;
+    width: 40%;
+    height: 1.2em;
+    background: #070909;
+    margin: auto auto 1.7em;
+    border-radius: 2em;
+  }
+  .phone b {
+    font-size: 1.3em;
+    letter-spacing: -0.04em;
+  }
+  .phone h3 {
+    margin: 1em 0 0.45em;
+    font-size: 1.75em;
+  }
+  .plan {
+    background: #cdff83;
+    color: #10271f;
+    border-radius: 1.4em;
+    padding: 1.15em;
+    line-height: 2;
+  }
+  .plan #bars {
+    display: block;
+    margin: 1em 0;
+    width: 100%;
+  }
+  .row {
+    justify-content: space-between;
+    margin: 18px 0 6px;
+  }
+  .work {
+    border-top: 1px solid var(--line);
+    padding-top: 40px;
+  }
+  .row .icon {
+    font-size: 21px;
+    color: var(--blue);
+  }
+  .mini {
+    position: absolute;
+    bottom: 6%;
+    right: 5%;
+    width: 58%;
+    border-radius: 1em;
+    background: #0d1832;
+    color: white;
+    display: flex;
+    align-items: center;
+    font-size: min(1vw, 14px);
+    padding: 0.45em;
+    box-shadow: 0 6px 24px #10214942;
+  }
+  .mini svg {
+    width: 53%;
+  }
+  #order {
+    flex: 1;
+    position: relative;
+    height: 5.4em;
+  }
+  #order b {
+    position: absolute;
+    left: 0;
+    top: 0;
+    line-height: 1.8;
+    white-space: nowrap;
+  }
+  .mint {
+    cursor: pointer;
+  }
+  .art {
+    transform: perspective(900px) rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg));
+  }
+  .plan #bars path {
+    transform-origin: bottom;
+    transform-box: fill-box;
+  }
+  @media (max-width: 850px) {
+    .work {
+      padding: 46px 0;
+    }
+    .grid {
+      gap: 16px;
+    }
+  }
+  @media (max-width: 620px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .mint {
+      font-size: 2.08vw;
+    }
+    .work {
+      padding-top: 28px;
+    }
+    .mini {
+      font-size: 2.08vw;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .art:hover img {
+      transform: rotate(-2deg) scale(1.09) translateY(-4%);
+    }
+    .art:hover .phone {
+      transform: rotate(4deg) translateY(-4%);
+    }
+    .art:hover .mini {
+      transform: translate(-5%, -8%) scale(1.05);
+    }
+    .row path:nth-child(3) {
+      --delay: 0.08s;
+    }
+    .row path:nth-child(4) {
+      --delay: 0.16s;
+    }
+  }
+}
+.c-portfolio {
+  .work-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .work-heading a,
+  .case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue);
+    font-weight: 750;
+    min-height: 44px;
+  }
+  .case-link:hover,
+  .work-heading a:hover {
+    text-decoration: underline;
+  }
+  .mini {
+    font-size: clamp(12px, 1vw, 14px);
+  }
+  .mint .apollo {
+    color: #cdff83;
+  }
+  .mint button {
+    position: absolute;
+    bottom: 6%;
+    right: 5%;
+    border: none;
+    border-radius: 24px;
+    background: #152321;
+    color: #cdff83;
+    font: 700 14px Manrope;
+    min-height: 44px;
+    padding: 8px 16px;
+  }
+  .mint button:hover {
+    background: #263b37;
+  }
+  .mint {
+    cursor: default;
+  }
+  .mint:focus-within .icon {
+    animation: none;
+  }
+  @media (max-width: 860px) {
+    .mini {
+      width: 64%;
+    }
+  }
+  @media (max-width: 620px) {
+    .work-heading a {
+      font-size: 13px;
+    }
+    .work-heading {
+      gap: 6px;
+    }
+    .work-heading h2 {
+      font-size: clamp(25px, 7vw, 32px);
+    }
+  }
+}

@@ -1,7 +1,6 @@
 import { brandBlue } from "../lib/brand";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Roboto } from "next/font/google";
 import ConsentAnalytics from "./components/ConsentAnalytics";
 import CookieBanner from "./components/CookieBanner";
 import { siteGraph } from "../lib/structured-data";
@@ -9,14 +8,6 @@ import { homeDescription, homeTitle, siteName, siteUrl, twitterHandle } from "..
 import "../css/normalize.css";
 import "../css/screen.css";
 import "../css/consent.css";
-
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-  adjustFontFallback: true,
-  variable: "--font-roboto"
-});
 
 const structuredData = siteGraph();
 
@@ -27,6 +18,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`
   },
   description: homeDescription,
+  alternates: { canonical: "/" },
   manifest: "/site.webmanifest?v=2",
   icons: {
     icon: [
@@ -73,7 +65,7 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang="en" className={roboto.variable}>
+    <html lang="en">
       <body>
         <script
           type="application/ld+json"

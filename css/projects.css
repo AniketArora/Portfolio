@@ -1,0 +1,405 @@
+.c-projects {
+  width: min(89%, 1140px);
+  margin: auto;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.c-projects :is(h1, h2, h3, p, ol) {
+  margin: 0;
+}
+
+.c-projects :is(h1, h2, h3) {
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.c-projects h2 {
+  font-size: clamp(23px, 2.4vw, 32px);
+  letter-spacing: -0.045em;
+}
+
+.c-projects p {
+  max-width: 70ch;
+  color: var(--muted);
+}
+
+.c-projects a {
+  text-decoration: none;
+  color: var(--blue);
+  font-weight: 750;
+}
+
+.c-projects a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.c-projects__nav,
+.c-projects__footer,
+.c-projects__nav a,
+.c-projects__links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.c-projects__nav,
+.c-projects__footer {
+  padding: 21px 0;
+  font-size: 14px;
+}
+
+.c-projects__footer {
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  padding-block: 36px;
+}
+
+.c-projects__nav a {
+  color: inherit;
+  gap: 12px;
+}
+
+.c-projects__nav a:first-child {
+  margin-right: auto;
+}
+
+.c-projects__nav a:last-child {
+  border: 1px solid var(--line);
+  padding: 9px 16px;
+  border-radius: 30px;
+}
+
+.c-projects__hero,
+.c-projects main > h1 {
+  padding-block: clamp(42px, 6vw, 88px);
+}
+
+.c-projects__hero {
+  display: grid;
+  align-items: center;
+  gap: 5%;
+}
+
+.c-projects__hero:has(> :nth-child(2)) {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.c-projects__hero small {
+  display: block;
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.c-projects h1 {
+  max-width: 20ch;
+  font-size: clamp(40px, 6.3vw, 88px);
+  letter-spacing: -0.065em;
+  line-height: 1.03;
+  overflow-wrap: anywhere;
+}
+
+.c-projects h1 span {
+  color: var(--blue);
+}
+
+.c-projects__hero h1 + p {
+  margin-top: 24px;
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  max-width: 52ch;
+}
+
+.c-projects__links {
+  margin-top: 28px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+
+.c-projects__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.c-projects__row {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 6%;
+  padding: clamp(28px, 4vw, 52px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.c-projects__entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 16px;
+  row-gap: 8px;
+}
+
+.c-projects__entry + .c-projects__entry {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.c-projects__entry h3 {
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.c-projects__entry p {
+  font-weight: 500;
+}
+
+.c-projects__icon {
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+}
+
+.c-projects__entry .c-projects__icon {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  font-size: 18px;
+}
+
+.c-projects .c-projects__entry:hover {
+  text-decoration: none;
+}
+
+.c-projects__entry:hover h3 {
+  color: var(--blue);
+}
+
+.c-flow {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 20px;
+}
+
+.c-flow button {
+  position: relative;
+  padding: 11px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  color: inherit;
+  cursor: pointer;
+  flex: 1;
+}
+
+.c-flow button + button::before {
+  content: "";
+  top: 50%;
+  height: 2px;
+  background: var(--line);
+  position: absolute;
+  left: -33px;
+  width: 32px;
+  pointer-events: none;
+}
+
+.c-flow button[aria-pressed="true"] {
+  color: white;
+  background: var(--blue);
+}
+
+.c-flow button:hover {
+  border-color: var(--blue);
+}
+
+.c-preview {
+  background: #101d39;
+  color: white;
+  padding: clamp(20px, 3vw, 44px);
+  border-radius: 22px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.c-preview p {
+  color: #d3ddf2;
+  margin-top: 8px;
+}
+
+.c-preview ol {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0;
+}
+
+.c-preview li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+}
+
+.c-preview summary {
+  margin-top: 15px;
+  color: #abc2ff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.c-race strong {
+  min-width: 54px;
+}
+
+.c-race li > span {
+  min-width: 60px;
+  text-align: right;
+}
+
+.c-race__stints {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  position: relative;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.c-race__stints span {
+  background: #ffdb74;
+  border-radius: 3px;
+}
+
+.c-race__stints span + span {
+  flex: 1;
+  background: #e0e9ff;
+}
+
+.c-race__stints i {
+  position: absolute;
+  inset-block: -5px;
+  width: 3px;
+  background: var(--blue);
+  box-shadow: 0 0 0 1px white;
+}
+
+.c-preview input {
+  width: 100%;
+  display: block;
+  margin: 0;
+  height: 32px;
+  accent-color: #9ebbff;
+  cursor: pointer;
+}
+
+.c-preview--workout {
+  background: #12392e;
+}
+
+.c-preview--workout p {
+  color: #cde3da;
+}
+
+.c-workout__controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.c-workout__controls label {
+  min-width: 0;
+}
+
+.c-workout__controls select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.c-preview--workout li {
+  border-bottom: 1px solid #ffffff36;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.c-preview--workout li span {
+  color: #cdff83;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .c-flow {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .c-flow button + button::before {
+    top: -26px;
+    left: 50%;
+    width: 2px;
+    height: 25px;
+  }
+}
+
+@media (max-width: 760px) {
+  .c-projects__hero:has(> :nth-child(2)),
+  .c-projects__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .c-projects__hero h1 + p {
+    margin-top: 16px;
+  }
+
+  .c-projects__nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .c-projects__nav a:first-child span {
+    display: none;
+  }
+
+  .c-projects__nav a:last-child {
+    padding: 8px 11px;
+  }
+}
+
+@media (max-width: 440px) {
+  .c-projects__links {
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .c-workout__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .c-preview {
+    font-size: 13px;
+  }
+
+  .c-preview li {
+    gap: 7px;
+  }
+}
+
+.c-preview :focus-visible {
+  outline-color: white;
+}

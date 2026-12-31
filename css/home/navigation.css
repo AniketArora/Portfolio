@@ -1,0 +1,206 @@
+.c-portfolio {
+  nav {
+    height: 82px;
+    position: sticky;
+    top: 0;
+    background: #fffffff7;
+    z-index: 10;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  nav:before {
+    content: "";
+    position: absolute;
+    inset: 0 -100%;
+    background: #fffffff7;
+    z-index: -1;
+  }
+  .brand {
+    width: 48px;
+    margin-right: auto;
+  }
+  .brand svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .mail {
+    border: 1px solid #cdd4df;
+    padding: 10px 17px;
+    border-radius: 30px;
+  }
+  #sections {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2vw, 30px);
+  }
+  .menu-toggle {
+    display: none;
+  }
+  #indicator {
+    position: absolute;
+    height: 3px;
+    background: var(--blue);
+    bottom: 10px;
+    border-radius: 4px;
+    left: 0;
+  }
+  .email-row,
+  .copy,
+  .top {
+    display: flex;
+    align-items: center;
+  }
+  .email-row {
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .email-row a {
+    margin-top: 0;
+    font-size: clamp(16px, 4.6vw, 32px);
+  }
+  .copy,
+  .top,
+  .menu-toggle {
+    font: inherit;
+    font-weight: 700;
+    color: inherit;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+    gap: 6px;
+  }
+  .copy,
+  .top {
+    font-size: 19px;
+  }
+  .copy:hover,
+  .top:hover {
+    color: var(--blue);
+    border-color: currentColor;
+  }
+  .copy span {
+    font-size: 13px;
+  }
+  .copy span:empty {
+    display: none;
+  }
+  .copy:has(span:not(:empty)) {
+    padding: 0 12px;
+    color: var(--blue);
+  }
+  .top .icon {
+    transition: translate 0.24s;
+  }
+  @media (max-width: 980px) {
+    nav {
+      height: 68px;
+      gap: 12px;
+    }
+    .brand {
+      width: 40px;
+    }
+    .menu-toggle {
+      display: flex;
+      border: none;
+    }
+    #sections {
+      display: none;
+    }
+    #sections[data-expanded="true"] {
+      display: grid;
+      gap: 0;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: min(320px, 100%);
+      background: white;
+      padding: 10px 20px;
+      box-shadow: 0 10px 32px #101d391a;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      max-height: calc(100dvh - 94px);
+      overflow: auto;
+    }
+    #sections a {
+      display: flex;
+      min-height: 44px;
+    }
+    #sections [aria-current] {
+      color: var(--blue);
+    }
+    #indicator {
+      display: none;
+    }
+    .mail {
+      padding: 10px 13px;
+    }
+  }
+  @media (max-width: 380px) {
+    nav {
+      font-size: 13px;
+      gap: 8px;
+    }
+    .mail {
+      padding: 10px;
+    }
+    .brand {
+      width: 34px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .brand path {
+      animation: assemble 0.52s ease-out backwards;
+      transition: translate 0.28s;
+    }
+    .brand path + path {
+      animation-delay: 0.11s;
+    }
+    .brand:hover path:first-child {
+      translate: -3px;
+    }
+    .brand:hover path + path {
+      translate: 3px;
+    }
+    #indicator {
+      transition:
+        transform 0.32s ease,
+        width 0.38s cubic-bezier(0.15, 1.8, 0.4, 1);
+    }
+    #sections[data-expanded="true"] {
+      animation: menu-in 0.22s ease-out;
+    }
+    .mail svg,
+    nav a[href$=".pdf"] svg,
+    .contact a {
+      translate: var(--dx, 0px) var(--dy, 0px);
+      transition: translate 0.2s;
+    }
+    .copy:has(span:not(:empty)) .icon {
+      animation: confirm 0.35s ease;
+    }
+    .top:hover .icon {
+      translate: 0 -3px;
+    }
+  }
+}
+@keyframes confirm {
+  50% {
+    scale: 1.28;
+  }
+}
+@keyframes assemble {
+  from {
+    translate: -10px 6px;
+    opacity: 0;
+  }
+}
+@keyframes menu-in {
+  from {
+    translate: 0 -8px;
+    opacity: 0;
+  }
+}

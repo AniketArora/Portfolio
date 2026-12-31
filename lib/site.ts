@@ -22,7 +22,7 @@ export const twitterHandle = "@AniketArora_1";
 
 export const homeTitle = "Aniket Arora, Senior Data Scientist in Brussels";
 export const homeDescription =
-  "Aniket Arora is a Senior Data Scientist at IBM Consulting in Brussels, working on AI agents, machine learning, and generative AI.";
+  "Explore Aniket Arora’s data science work at IBM Consulting, interactive Formula 1 replay, AI fitness prototype and enterprise case studies.";
 
 export const sameAs = [
   "https://www.linkedin.com/in/aniket-arora/",
