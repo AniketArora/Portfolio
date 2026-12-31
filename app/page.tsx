@@ -1,4 +1,8 @@
+import { Portrait, Keyword } from "./components/About";
+import { ViewTransition } from "react";
+import { email, emailLink } from "../lib/site";
 import "../css/portfolio.css";
+import { getProject } from "../lib/projects";
 import Image from "next/image";
 import Link from "next/link";
 import Location from "./components/Location";
@@ -8,11 +12,12 @@ import RacePreview from "./components/RacePreview";
 import WorkoutPreview from "./components/WorkoutPreview";
 import Impact from "./components/Impact";
 import CopyEmail from "./components/CopyEmail";
-import PointerMotion from "./components/PointerMotion";
-import Timeline from "./components/Timeline";
+import Portfolio from "./components/Portfolio";
 export default function HomePage() {
+  const pitWall = getProject("pit-wall")!;
+  const apollo = getProject("apollo-fitness")!;
   return (
-    <main className="c-portfolio">
+    <Portfolio>
       <a className="c-skip" href="#content">
         Skip to content
       </a>
@@ -20,6 +25,7 @@ export default function HomePage() {
         <Navigation />
       </header>
       <section id="content" className="hero">
+        <span className="legacy-anchor" id="top" aria-hidden="true" />
         <article>
           <Location />
           <h1>
@@ -30,13 +36,18 @@ export default function HomePage() {
           </h1>
           <p>
             <b>Senior Data Scientist at IBM.</b>
-            <br />I work on financial forecasts, build AI fitness tools and
-            explore Formula 1 strategy.
+            <br />I work on financial forecasting. My{" "}
+            <Link className="hero-result" href="/projects/data-pipelines">
+              Python pipelines
+            </Link>{" "}
+            cut extraction time from over an hour to 10–15 minutes.
           </p>
+          <a className="work-cta" href="#work">View my work</a>
         </article>
-        <RaceReplay />
+        <RaceReplay liveUrl={pitWall.liveUrl!} />
       </section>
       <section className="split" id="about">
+        <span className="legacy-anchor" id="About" aria-hidden="true" />
         <div>
           <h2>
             About me<em>.</em>
@@ -47,9 +58,9 @@ export default function HomePage() {
             network outage from a cluster of faulty devices.
           </p>
           <p>
-            Today I work on financial forecasting. Outside work, two questions
+            Today I work on <Keyword />. Outside work, two questions
             keep me building. When should a driver pit? And what workout fits
-            the time I have today? Pit Wall and Apollo Fitness grew out of those
+            the time I have today? My <Keyword race /> dashboard Pit Wall and Apollo Fitness grew out of those
             interests.
           </p>
           <div className="links">
@@ -61,14 +72,16 @@ export default function HomePage() {
             </a>
           </div>
         </div>
-        <button
-          type="button"
-          id="portrait"
-          aria-pressed="false"
-          aria-label="Show portrait in full color"
-        >
+        <Portrait>
           <Image
             alt="Aniket Arora"
+            src="/assets/images/Face_Blob_50.webp"
+            width={1179}
+            height={1378}
+            unoptimized
+          />
+          <Image
+            alt=""
             src="/assets/images/Face_Blob_50.webp"
             width={1179}
             height={1378}
@@ -84,9 +97,11 @@ export default function HomePage() {
 M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 355 C432 345 429 346 399 340 Q385 337 386 328 Q387 318 379 317 L384 279 Q399 277 400 262 Q407 234 403 208 Q408 167 394 169 Z"
             />
           </svg>
-        </button>
+        </Portrait>
       </section>
       <section className="work" id="work">
+        <span className="legacy-anchor" id="OtherProjects" aria-hidden="true" />
+        <span className="legacy-anchor" id="Projects" aria-hidden="true" />
         <div className="work-heading">
           <h2>
             Selected work<em>.</em>
@@ -100,27 +115,37 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
         </div>
         <div className="grid">
           <div>
-            <Link href="/projects/pit-wall">
+            <ViewTransition name="art-pit-wall">
               <div className="art">
                 <Image
-                  src="/assets/images/Pit_Wall.webp"
-                  alt="Pit Wall dashboard"
+                  src={pitWall.image!.src}
+                  alt=""
                   width={1284}
                   height={738}
                   unoptimized
                 />
+                <Link
+                  href="/projects/pit-wall"
+                  aria-label="View Pit Wall"
+                  tabIndex={-1}
+                />
                 <RacePreview />
               </div>
-              <div className="row">
-                <h3>Pit Wall</h3>
-                <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
-                  <path d="M3 3v18h18" />
-                  <path d="M8 16v-5" />
-                  <path d="M13 16V5" />
-                  <path d="M18 16V9" />
-                </svg>
-              </div>
-            </Link>
+            </ViewTransition>
+            <div className="row">
+              <ViewTransition name="title-pit-wall">
+                <h3>
+                  <Link href="/projects/pit-wall" tabIndex={-1}>
+                    {pitWall.title}
+                  </Link>
+                </h3>
+              </ViewTransition>
+              <small
+                className={pitWall.liveUrl ? "c-tag c-tag--live" : "c-tag"}
+              >
+                {pitWall.liveUrl ? "Live" : "Prototype"}
+              </small>
+            </div>
             <p>
               A Formula 1 dashboard for exploring race results and strategy.
             </p>
@@ -131,10 +156,14 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
           <div>
             <WorkoutPreview />
             <div className="row">
-              <h3>
-                <Link href="/projects/apollo-fitness">Apollo Fitness</Link>
-              </h3>
-              <small>Prototype</small>
+              <ViewTransition name="title-apollo-fitness">
+                <h3>
+                  <Link href="/projects/apollo-fitness" tabIndex={-1}>
+                    {apollo.title}
+                  </Link>
+                </h3>
+              </ViewTransition>
+              <small className="c-tag">Prototype</small>
             </div>
             <p>
               An AI fitness assistant that adapts workouts and meals to personal
@@ -149,14 +178,21 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
 
       <Impact />
       <section className="split" id="experience">
+        <span className="legacy-anchor" id="Experience" aria-hidden="true" />
         <div>
           <h2>
             Experience<em>.</em>
           </h2>
           <p>IBM Consulting, Brussels</p>
+          <div className="skills" role="group" aria-label="Explore career by skill">
+            <button aria-controls="intern">Automation</button>
+            <button aria-controls="devops">DevOps</button>
+            <button aria-controls="scientist senior">Data science</button>
+            <button aria-controls="senior">Forecasting</button>
+          </div>
         </div>
         <div id="history">
-          <details>
+          <details id="senior">
             <summary>
               <small>Jan 2025 – present</small>Senior Data Scientist
             </summary>
@@ -165,9 +201,12 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
                 I build Python data pipelines and work on forecasting and
                 scenario analysis with Prophet, Snowflake and Azure.
               </p>
+              <div className="role-tools">Prophet · Python · Azure · Snowflake</div>
+              <Link href="/projects/financial-forecasting">Forecasting</Link>
+              <Link href="/projects/data-pipelines">Data pipelines</Link>
             </div>
           </details>
-          <details>
+          <details id="scientist">
             <summary>
               <small>Apr 2022 – Dec 2024</small>Data Scientist
             </summary>
@@ -176,9 +215,12 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
                 I mapped network issues with Plotly and built investigation
                 notebooks adopted by a team of six to seven people.
               </p>
+              <div className="role-tools">Plotly · XGBoost · Python</div>
+              <Link href="/projects/geospatial-analysis">Network maps</Link>
+              <Link href="/projects/predictive-maintenance">Maintenance</Link>
             </div>
           </details>
-          <details>
+          <details id="devops">
             <summary>
               <small>Sep 2021 – Apr 2022</small>Junior DevOps Engineer
             </summary>
@@ -187,9 +229,10 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
                 I improved a client’s GitLab setup and built an Angular
                 prototype to demonstrate development guidelines.
               </p>
+              <div className="role-tools">GitLab · Angular</div>
             </div>
           </details>
-          <details>
+          <details id="intern">
             <summary>
               <small>Feb – Sep 2021</small>Automation Intern
             </summary>
@@ -199,11 +242,13 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
                 automation tools and wrote training material for teams adopting
                 them.
               </p>
+              <div className="role-tools">Robotic process automation</div>
             </div>
           </details>
         </div>
       </section>
       <section className="split" id="beyond">
+        <span className="legacy-anchor" id="Education" aria-hidden="true" />
         <h2>
           Beyond work<em>.</em>
         </h2>{" "}
@@ -236,19 +281,20 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
         </ul>
       </section>
       <section id="contact" className="contact">
+        <span className="legacy-anchor" id="Contact" aria-hidden="true" />
         <h2>
           Get in touch<em>.</em>
         </h2>
         <p>Working on a data product or curious about one of mine?</p>
         <div className="email-row">
-          <a href="mailto:arora.aniket@hotmail.com">
+          <a href={emailLink}>
             <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
               <path d="M3 5h18v14H3z" />
               <path className="flap" d="M3 6l9 7 9-7" />
             </svg>{" "}
-            arora.aniket@hotmail.com
+            {email}
           </a>
-          <CopyEmail email="arora.aniket@hotmail.com" />
+          <CopyEmail email={email} />
         </div>
       </section>
       <footer>
@@ -271,8 +317,6 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
           </svg>
         </a>
       </footer>
-      <PointerMotion />
-      <Timeline />
-    </main>
+    </Portfolio>
   );
 }

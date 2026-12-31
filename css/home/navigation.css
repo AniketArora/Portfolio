@@ -1,5 +1,10 @@
-.c-portfolio {
+body:has(.c-portfolio) {
   --nav-height: 82px;
+  @media (max-width: 980px) {
+    --nav-height: 68px;
+  }
+}
+.c-portfolio {
   padding-top: var(--nav-height);
 
   .c-header {
@@ -34,6 +39,9 @@
     display: flex;
     align-items: center;
     gap: clamp(16px, 2vw, 30px);
+  }
+  #sections a {
+    padding-block: 8px;
   }
   .menu-toggle {
     display: none;
@@ -98,8 +106,6 @@
     transition: translate 0.24s;
   }
   @media (max-width: 980px) {
-    --nav-height: 68px;
-
     nav {
       display: flex;
       gap: 12px;
@@ -133,7 +139,10 @@
     }
     #sections a {
       display: flex;
+      align-items: center;
+      gap: 6px;
       min-height: 44px;
+      padding-block: 0;
     }
     #sections [aria-current] {
       color: var(--blue);

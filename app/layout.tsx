@@ -1,3 +1,7 @@
+import HistoryTransition from "./components/HistoryTransition";
+import SiteTools from "./components/SiteTools";
+import { projects } from "../lib/projects";
+import "../css/tools.css";
 import { brandBlue } from "../lib/brand";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
@@ -65,7 +69,7 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <script
           type="application/ld+json"
@@ -73,7 +77,17 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData)
           }}
         />
-        {children}
+        <SiteTools projects={projects.map(({slug, title, labels, fields, group, aliases = []}) => ({
+          href: "/projects/" + slug, title, fields,
+          keywords: [
+            labels, ...fields, ...aliases, group,
+            group === "Enterprise case studies" ? "IBM Consulting" : "",
+            fields.includes("Data") || fields.includes("Machine Learning") ? "data science" : "",
+          ].join(" ")
+        }))}>
+          {children}
+        </SiteTools>
+        <HistoryTransition />
         <CookieBanner />
         <ConsentAnalytics />
       </body>

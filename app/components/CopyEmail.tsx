@@ -1,4 +1,5 @@
 "use client";
+import { playCue } from "./sound";
 import { useEffect, useState } from "react";
 
 export default function CopyEmail({ email }: { email: string }) {
@@ -11,6 +12,7 @@ export default function CopyEmail({ email }: { email: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
+      playCue("copy");
       setStatus("Copied");
     } catch {
       setStatus("Select the email address to copy it.");

@@ -1,5 +1,6 @@
 "use client";
 
+import { email, emailLink } from "../../lib/site";
 import { useRef } from "react";
 import { setConsent, useConsent } from "../../lib/consent";
 
@@ -147,7 +148,7 @@ export default function CookieBanner() {
         </p>
         <p>
           For privacy questions, email{" "}
-          <a href="mailto:arora.aniket@hotmail.com">arora.aniket@hotmail.com</a>
+          <a href={emailLink}>{email}</a>
           .
         </p>
         {actions}

@@ -81,13 +81,33 @@
   .c-cookies {
     position: fixed;
     z-index: 12;
+    right: 16px;
     bottom: max(16px, env(safe-area-inset-bottom));
-    inset-inline: 0;
-    margin: auto;
-    width: min(820px, calc(100% - 32px));
-    display: flex;
-    align-items: center;
-    gap: 24px;
+    width: min(360px, calc(100% - 32px));
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .c-cookies h2 {
+    gap: 8px;
+    font-size: 16px;
+  }
+  .c-cookies .c-consent__icon {
+    width: 20px;
+    height: 20px;
+  }
+  .c-cookies p {
+    margin-top: 6px;
+  }
+  .c-cookies .c-consent__actions {
+    gap: 8px;
+  }
+  .c-cookies .c-consent__actions button {
+    min-height: 40px;
+    padding: 8px 16px;
   }
   &:has(.c-privacy[open]) .c-cookies {
     visibility: hidden;
@@ -108,18 +128,26 @@
   }
   .c-privacy-footer {
     display: flex;
-    justify-content: center;
-    padding: 8px;
-    border-top: 1px solid var(--edge);
+    width: min(89%, 1220px);
+    margin: -22px auto 0;
+    padding-bottom: 18px;
+    background: transparent;
   }
   .c-privacy-footer button {
-    min-height: 44px;
-    color: #475367;
-    text-decoration: none;
+    min-height: 32px;
+    gap: 6px;
+    color: #566175;
     font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .c-privacy-footer svg {
+    width: 15px;
+    height: 15px;
   }
   .c-privacy-footer button:hover {
     color: var(--accent);
+    text-decoration: underline;
   }
   .c-privacy {
     width: min(540px, calc(100% - 32px));
@@ -152,16 +180,58 @@
   }
   @media (max-width: 720px) {
     .c-cookies {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 16px;
+      inset: auto 0 0;
+      width: auto;
+      max-height: 60dvh;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "title actions"
+        "text text";
+      align-items: center;
+      gap: 6px 12px;
+      padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+      border-width: 1px 0 0;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -6px 24px #101d3914;
     }
-    .c-cookies,
+    .c-cookies .c-consent__intro {
+      display: contents;
+    }
+    .c-cookies h2 {
+      grid-area: title;
+      font-size: 15px;
+    }
+    .c-cookies p {
+      grid-area: text;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .c-cookies .c-consent__actions {
+      grid-area: actions;
+      gap: 6px;
+    }
+    .c-cookies .c-consent__actions button {
+      flex: none;
+      padding: 6px 14px;
+    }
     .c-privacy {
       padding: 18px;
     }
     .c-consent__actions button {
       padding-inline: 12px;
+    }
+  }
+  @media (max-width: 359px) {
+    .c-cookies {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "title"
+        "text"
+        "actions";
+    }
+    .c-cookies .c-consent__actions button {
+      flex: 1;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -192,35 +262,6 @@
     transform: translateY(12px);
   }
 }
-@media (max-width: 720px), (max-height: 780px) {
-  body:has(.c-cookies) {
-    display: flex;
-    flex-direction: column;
-  }
-  .c-consent:has(.c-cookies) {
-    display: contents;
-  }
-  .c-consent .c-cookies {
-    order: -1;
-    position: static;
-    margin: 12px auto;
-    padding: 14px 18px;
-    max-height: none;
-    gap: 12px;
-    font-size: 13px;
-    line-height: 1.45;
-    background: #f7f9ff;
-    box-shadow: none;
-    animation-delay: 0s;
-  }
-  .c-consent .c-cookies h2 {
-    font-size: 16px;
-  }
-  .c-consent .c-cookies p {
-    margin: 4px 0 0;
-  }
-  .c-cookies .c-consent__actions button {
-    background: white;
-    border: 1px solid #c9d6ff;
-  }
+body:has(.c-projects) .c-consent .c-privacy-footer {
+  width: min(89%, 1140px);
 }

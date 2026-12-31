@@ -36,8 +36,8 @@
   }
   .telemetry {
     position: absolute;
-    left: 16%;
-    bottom: max(26%, calc(12% + 68px));
+    left: 0;
+    bottom: calc(100% + 10px);
     background: #101b32;
     border-radius: 9px;
     padding: 10px 13px;
@@ -53,14 +53,14 @@
     }
   }
   .caption small a {
+    position: relative;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
-  @media (max-width: 620px) {
-    .telemetry {
-      left: 11%;
-      bottom: max(26%, calc(8% + 63px));
-    }
+  .caption small a::after {
+    content: "";
+    position: absolute;
+    inset: -8px -6px;
   }
   @container (max-width: 530px) {
     .telemetry {
@@ -72,19 +72,194 @@
       }
     }
     .caption small {
-      font-size: 10px;
+      font-size: 12px;
     }
     .corners {
       font-size: 17px;
     }
-    #play {
-      top: 3%;
-      width: 34px;
-      height: 34px;
-    }
     .corners text:nth-child(3),
     .corners text:nth-child(7) {
       display: none;
+    }
+  }
+}
+
+.c-portfolio .stage {
+  .telemetry svg {
+    width: 100%;
+    height: 34px;
+    display: block;
+    fill: none;
+    stroke-width: 2;
+  }
+  .telemetry {
+    z-index: 4;
+    min-width: min(215px, 54cqw);
+  }
+  .telemetry small[hidden] {
+    display: none;
+  }
+  .corners text {
+    pointer-events: visiblePainted;
+    cursor: pointer;
+  }
+  .corners text:is(:hover, [aria-pressed="true"], :focus-visible) {
+    fill: var(--blue);
+    font-weight: 800;
+  }
+  .c-replay__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .c-replay__bar [data-tip]::after {
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
+  .c-replay__bar #play::after {
+    left: 0;
+    translate: none;
+  }
+  .start-line,
+  .night-mode {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    padding: 8px;
+    color: var(--ink);
+    background: white;
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .start-line {
+    display: grid;
+    place-items: center;
+  }
+  .start-line::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%)
+      0 0/8px 8px;
+  }
+  .start-line:hover {
+    color: var(--blue);
+    border-color: currentColor;
+  }
+  .night-mode svg {
+    display: block;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .night-mode:hover {
+    border-color: var(--blue);
+  }
+  .night-mode[aria-pressed="true"] {
+    background: var(--blue);
+    color: white;
+  }
+  .scrubber {
+    width: clamp(110px, 20cqw, 190px);
+    height: 26px;
+    margin: 0 4px;
+    accent-color: var(--blue);
+    cursor: ew-resize;
+  }
+  .caption select {
+    color: inherit;
+    font: inherit;
+    font-weight: 800;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .caption option {
+    color: var(--ink);
+    background: white;
+  }
+  .lights {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: 5;
+    padding: 18px;
+    width: min(65%, 270px);
+    font-size: 13px;
+    border: 0;
+    background: #101827;
+    color: white;
+    border-radius: 18px;
+  }
+  .lights span {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .lights i {
+    flex: 1;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #344259;
+  }
+  .lights .lit {
+    background: #ff343f;
+    box-shadow: 0 0 15px #fd303890;
+  }
+  &.night {
+    background: radial-gradient(
+      ellipse at 50% 49%,
+      #101e48 0%,
+      #09152f 52%,
+      transparent 71%
+    );
+    .corners {
+      fill: white;
+      stroke: #101e48;
+    }
+    .caption {
+      background: #101e48d9;
+      color: white;
+      margin: -6px -8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+    .caption small {
+      color: white;
+    }
+    #terrain {
+      opacity: 0.38;
+    }
+    .map use:nth-of-type(3) {
+      stroke: #59acff;
+      filter: drop-shadow(0 0 5px #254fff);
+    }
+  }
+  @container (max-width:530px) {
+    .night-mode,
+    .start-line,
+    #play {
+      width: 34px;
+      height: 34px;
+      padding: 7px;
+    }
+    .c-replay__bar {
+      gap: 5px;
+    }
+    .scrubber {
+      width: 80px;
+    }
+    .telemetry {
+      font-size: 11px;
+    }
+  }
+  @container (max-width: 380px) {
+    .scrubber {
+      width: 60px;
     }
   }
 }

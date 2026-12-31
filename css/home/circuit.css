@@ -58,7 +58,7 @@
     background: #101b32;
     padding: 3px 7px;
     border-radius: 5px;
-    font: 800 clamp(10px, 1vw, 13px) Manrope;
+    font: 800 clamp(12px, 1vw, 13px) Manrope;
     white-space: nowrap;
   }
   .driver span:after {
@@ -82,16 +82,21 @@
     background: var(--blue);
     transform: translate(-50%, 15px);
   }
-  #play {
+  .c-replay {
     position: absolute;
-    right: 15%;
-    top: 5%;
+    z-index: 4;
+    left: 16%;
+    bottom: 4%;
+    display: grid;
+    gap: 8px;
+  }
+  #play {
     border: 1px solid #dfe5f1;
     color: #17233a;
     background: #fffffff5;
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     display: grid;
     place-items: center;
     cursor: pointer;
@@ -104,18 +109,20 @@
     color: white;
   }
   #play svg {
-    width: 18px;
+    width: 16px;
     fill: currentColor;
   }
   .caption {
-    position: absolute;
-    bottom: 12%;
-    left: 16%;
-    font-size: clamp(12px, 1.1vw, 15px);
+    display: grid;
+    justify-items: start;
+    gap: 2px;
+    font-size: clamp(13px, 1.1vw, 15px);
     letter-spacing: -0.025em;
   }
   .caption small {
-    font-size: 11px;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
   }
   .caption .icon {
@@ -145,13 +152,9 @@
     .stage {
       margin-bottom: 0;
     }
-    .caption {
-      bottom: 8%;
+    .c-replay {
       left: 11%;
-    }
-    #play {
-      right: 11%;
-      top: 8%;
+      bottom: 0;
     }
   }
 }

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import { notFound } from "next/navigation";
 import { getProject, projects } from "../../../lib/projects";
 import { projectMetadata } from "../../../lib/site";
 import { projectGraph } from "../../../lib/structured-data";
+import { hasWorkflow, workflows } from "../../../lib/workflows";
 import Architecture from "../Architecture";
 import RacePreview from "../RacePreview";
 import WorkoutPreview from "../WorkoutPreview";
@@ -36,7 +38,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     notFound();
   }
 
-  const featured = slug === "pit-wall" || slug === "apollo-fitness";
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const screenshot = project.image && (
     <Image
@@ -55,7 +56,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectGraph(project)) }}
       />
-      <header className="c-projects__hero">
+      <header className="c-projects__hero" style={{
+        "--project-title": "title-" + slug,
+        "--project-art": "art-" + slug
+      } as CSSProperties}>
         <div>
           {project.group === "Enterprise case studies" && (
             <small>Energy &amp; utilities · Anonymized client work</small>
@@ -65,6 +69,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <span>.</span>
           </h1>
           <p>{project.summary}</p>
+          {project.labels && (
+            <div className="c-projects__tools">
+              <h2>Tools</h2>
+              <ul>
+                {project.labels.split(",").map((tool) => (
+                  <li key={tool}>{tool.trim()}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           {project.liveUrl && (
             <div className="c-projects__links">
               <a href={project.liveUrl}>
@@ -97,18 +111,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p>{section.body}</p>
         </section>
       ))}
-      {featured && <Architecture key={slug} slug={slug} />}
+      {hasWorkflow(slug) && <Architecture key={slug} steps={workflows[slug]} />}
       {slug === "pit-wall" && project.liveUrl && (
         <section className="c-projects__row">
           <h2>Inside Pit Wall</h2>
-          <a href={project.liveUrl}>{screenshot}</a>
+          <a href={project.liveUrl} className="c-projects__shot">
+            {screenshot}
+          </a>
         </section>
       )}
-      <section className="c-projects__row">
-        <h2>Tools</h2>
-        <p>{project.labels}</p>
-      </section>
-      <div className="c-projects__row">
+      <div className="c-projects__row c-projects__pager">
         <Link href="/projects">All projects</Link>
         <Link href={`/projects/${next.slug}`}>Next project · {next.title}</Link>
       </div>

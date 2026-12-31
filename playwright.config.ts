@@ -9,6 +9,8 @@ export default defineConfig({
     url: baseURL,
   },
   projects: [
+    { name: "firefox", testMatch: "**/navigation.spec.ts", use: { browserName: "firefox" } },
+    { name: "webkit", testMatch: "**/navigation.spec.ts", use: { browserName: "webkit" } },
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
     {
       name: "mobile",

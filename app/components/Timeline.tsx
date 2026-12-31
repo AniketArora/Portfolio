@@ -1,11 +1,39 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, type RefObject } from "react";
 
-export default function Timeline() {
+export function useTimeline(root: RefObject<HTMLElement | null>) {
   useEffect(() => {
-    const history = document.getElementById("history")!;
+    const portfolio = root.current!;
+    const history = portfolio.querySelector<HTMLElement>("#history")!;
     const roles = Array.from(history.querySelectorAll("details"));
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const buttons = Array.from(
+      portfolio.querySelectorAll<HTMLButtonElement>(".skills button"),
+    );
+    const groups = buttons.map((button) => {
+      const ids = button.getAttribute("aria-controls")!.split(" ");
+      return { button, matches: roles.filter((role) => ids.includes(role.id)) };
+    });
+    const controller = new AbortController();
+    const { signal } = controller;
+    groups.forEach(({ button, matches }) =>
+      button.addEventListener(
+        "click",
+        () => {
+          const collapse =
+            matches.every((role) => role.open) &&
+            roles.every((role) => !role.open || matches.includes(role));
+          roles.forEach((role) => {
+            role.open = !collapse && matches.includes(role);
+          });
+          if (!collapse) matches[0].scrollIntoView({ block: "nearest" });
+        },
+        { signal },
+      ),
+    );
+    roles.forEach((role) =>
+      role.addEventListener("toggle", schedule, { signal }),
+    );
     let frame = 0;
     function update() {
       frame = 0;
@@ -17,6 +45,16 @@ export default function Timeline() {
       const active = roles.map(
         (el) => reduced.matches || el.getBoundingClientRect().top < threshold,
       );
+      const current = roles.findIndex((role) => role.open);
+      const focus =
+        current >= 0 ? current : reduced.matches ? 0 : active.lastIndexOf(true);
+      groups.forEach(({ button, matches }) => {
+        const selected = roles.every(
+          (role) => role.open === matches.includes(role),
+        );
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      roles.forEach((role, i) => role.classList.toggle("current", i === focus));
       history.style.setProperty("--progress", progress * 100 + "%");
       roles.forEach((role, i) => role.classList.toggle("reached", active[i]));
     }
@@ -40,8 +78,7 @@ export default function Timeline() {
           reveal.unobserve(entry.target);
         }
     });
-    const controller = new AbortController();
-    document.querySelectorAll("#beyond li").forEach((note) => {
+    portfolio.querySelectorAll("#beyond li").forEach((note) => {
       reveal.observe(note);
       note.addEventListener(
         "pointerenter",
@@ -64,6 +101,5 @@ export default function Timeline() {
       window.removeEventListener("scroll", schedule);
       cancelAnimationFrame(frame);
     };
-  }, []);
-  return null;
+  }, [root]);
 }

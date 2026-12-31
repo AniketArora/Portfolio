@@ -58,7 +58,7 @@
   small {
     display: block;
     color: #647084;
-    font-size: 12px;
+    font-size: 13px;
     margin-top: 3px;
   }
   h2 {
@@ -98,6 +98,12 @@
     align-items: center;
     gap: 6px;
   }
+  .links a,
+  footer a:not(.top) {
+    min-height: 32px;
+    padding-block: 6px;
+    margin-block: -6px;
+  }
   nav a svg,
   footer a svg {
     order: -1;
@@ -106,8 +112,18 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 7%;
-    align-items: center;
+    align-items: start;
     padding: clamp(42px, 5vw, 76px) 0;
+  }
+  #about {
+    align-items: center;
+  }
+  @media (min-width: 621px) {
+    #experience > div:first-of-type,
+    #beyond > h2 {
+      position: sticky;
+      top: calc(var(--nav-height) + 24px);
+    }
   }
   .split p,
   .contact p {
@@ -175,15 +191,26 @@
   }
   @media (max-width: 620px) {
     footer {
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
+    }
+    footer span {
+      flex-basis: 100%;
+    }
+    footer .top {
+      margin-left: auto;
     }
     .split {
       grid-template-columns: 1fr;
       gap: 24px;
     }
-    footer {
-      gap: 12px;
+  }
+  @media (max-width: 620px), (pointer: coarse) {
+    .links a,
+    footer a:not(.top) {
+      min-height: 44px;
+      padding-block: 12px;
+      margin-block: -12px;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -232,20 +259,11 @@
       transform-origin: 17% 90%;
       animation: wave-flag 0.68s ease-in-out;
     }
-    .work a:is(:hover, :focus-visible) .row path:not(:first-child) {
-      transform-origin: 50% 67%;
-      animation: rise 0.48s var(--delay, 0s) both;
-    }
     .mint button:is(:hover, :focus-visible) .icon {
       animation: lift-weight 0.65s ease-in-out;
     }
     footer a:is(:hover, :focus-visible) .icon {
       animation: social-pop 0.46s ease-out;
-    }
-  }
-  @media (max-width: 380px) {
-    footer span {
-      width: 100%;
     }
   }
 }
@@ -334,4 +352,13 @@
   75% {
     translate: 0 1px;
   }
+}
+
+.c-portfolio section:has(> .legacy-anchor) {
+  position: relative;
+}
+.c-portfolio .legacy-anchor {
+  position: absolute;
+  inset: 0 auto auto 0;
+  scroll-margin-top: 84px;
 }

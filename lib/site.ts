@@ -13,6 +13,8 @@ export const indexableRobots: Metadata["robots"] = {
 };
 
 export const siteUrl = "https://aniketarora.be";
+export const email = "arora.aniket@hotmail.com";
+export const emailLink = "mailto:" + email;
 export const siteName = "Aniket Arora";
 export const jobTitle = "Senior Data Scientist";
 export const employer = "IBM Consulting";

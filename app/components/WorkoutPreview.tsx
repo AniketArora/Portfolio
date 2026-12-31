@@ -1,60 +1,146 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState, ViewTransition } from "react";
+
 const plans = [
-  ["Upper body", "45 min · 6 exercises"],
-  ["Leg day", "35 min · 5 exercises"],
-  ["Full body", "50 min · 8 exercises"],
+  {
+    name: "Upper body",
+    minutes: 45,
+    moves: ["Push-ups", "Rows", "Chest press", "Pull-ups", "Curls", "Dips"],
+  },
+  {
+    name: "Leg day",
+    minutes: 35,
+    moves: ["Squats", "Lunges", "Deadlifts", "Step-ups", "Calf raises"],
+  },
+  {
+    name: "Full body",
+    minutes: 50,
+    moves: [
+      "Burpees",
+      "Plank",
+      "Squats",
+      "Push-ups",
+      "Rows",
+      "Lunges",
+      "Curls",
+      "Crunches",
+    ],
+  },
 ];
+
 export default function WorkoutPreview() {
   const [index, setIndex] = useState(0);
-  const [name, duration] = plans[index];
+  const [quick, setQuick] = useState(false);
+  const [counts, setCounts] = useState(() => plans.map(() => 0));
+  const touch = useRef({ x: 0, y: 0, swiped: false });
+  const { name, minutes, moves } = plans[index];
+  const total = quick ? 2 : moves.length;
+  const done = Math.min(counts[index], total);
+  const complete = done === total;
+
+  function changePlan(direction: number) {
+    setIndex((index + direction + plans.length) % plans.length);
+  }
+
+  function advance() {
+    setCounts(
+      counts.map((count, i) =>
+        i === index ? (complete ? 0 : count + 1) : count,
+      ),
+    );
+    if (done + 1 === total) {
+      window.dispatchEvent(
+        new CustomEvent("portfolio-sound", { detail: "complete" }),
+      );
+    }
+  }
+
   return (
-    <div className="art mint">
-      <div className="phone">
-        <b className="apollo">
-          <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
-            <path d="M2 21 12 3l10 18H2l8-6 4 2" />
-          </svg>{" "}
-          Apollo
-        </b>
-        <h3>Today&apos;s plan</h3>
-        <div className="plan">
-          <div aria-live="polite" aria-atomic="true">
-            <b>{name}</b>
-            <br />
-            {duration}
+    <ViewTransition name="art-apollo-fitness">
+      <div
+        className="art mint"
+        onTouchStart={({ touches }) => {
+          touch.current = {
+            x: touches[0].clientX,
+            y: touches[0].clientY,
+            swiped: false,
+          };
+        }}
+        onTouchEnd={({ changedTouches }) => {
+          const dx = changedTouches[0].clientX - touch.current.x;
+          const dy = changedTouches[0].clientY - touch.current.y;
+          if (Math.abs(dx) > Math.max(40, Math.abs(dy))) {
+            touch.current.swiped = true;
+            changePlan(dx < 0 ? 1 : -1);
+          }
+        }}
+        onClickCapture={(event) => {
+          if (touch.current.swiped && event.detail) {
+            event.preventDefault();
+            event.stopPropagation();
+            touch.current.swiped = false;
+          }
+        }}
+      >
+        <Link
+          href="/projects/apollo-fitness"
+          aria-label="View Apollo Fitness"
+          tabIndex={-1}
+        />
+        <div className="phone">
+          <b className="apollo">
+            <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
+              <path d="M2 21 12 3l10 18H2l8-6 4 2" />
+            </svg>{" "}
+            Apollo
+          </b>
+          <div className="plan" aria-live="polite" aria-atomic="true">
+            <div key={index}>
+              <b>{name}</b>
+              <br />
+              {quick ? 15 : minutes} min · {total} exercises
+            </div>
+            <div className="progress-ring" data-finished={complete}>
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="20" opacity=".16" />
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="20"
+                  pathLength="1"
+                  strokeDasharray="1"
+                  strokeDashoffset={1 - done / total}
+                />
+              </svg>
+              {done}/{total}
+              <span className="sr-only"> exercises completed</span>
+            </div>
           </div>
-          <svg
-            key={index}
-            aria-hidden="true"
-            viewBox="0 0 160 38"
-            stroke="#1b4335"
-            strokeWidth="5"
-            strokeLinecap="round"
-            id="bars"
-            className="active"
+          <button type="button" className="exercise" onClick={advance}>
+            {complete ? (
+              "Plan complete · Restart"
+            ) : (
+              <>✓ Complete {moves[done]}</>
+            )}
+          </button>
+        </div>
+        <div className="plan-controls">
+          <button
+            type="button"
+            aria-pressed={quick}
+            onClick={() => setQuick(!quick)}
           >
-            {Array.from({ length: 20 }, (_, i) => (
-              <path
-                key={i}
-                style={{ animationDelay: i * 18 + "ms" }}
-                d={`M${4 + i * 8} 35v-${Math.round(6 + Math.abs(Math.sin(i * 0.48 + index)) * 23)}`}
-              />
-            ))}
-          </svg>
+            {quick ? `Restore ${minutes} min` : "Only 15 min?"}
+          </button>
+          <button type="button" onClick={() => changePlan(1)}>
+            Next plan{" "}
+            <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
+              <path d="M6 5v14M3 8v8m3-4h12m0-7v14m3-11v8" />
+            </svg>
+          </button>
         </div>
       </div>
-      <Link href="/projects/apollo-fitness" aria-label="View Apollo Fitness" />
-      <button
-        type="button"
-        onClick={() => setIndex((index + 1) % plans.length)}
-      >
-        Next plan{" "}
-        <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
-          <path d="M6 5v14M3 8v8m3-4h12m0-7v14m3-11v8" />
-        </svg>
-      </button>
-    </div>
+    </ViewTransition>
   );
 }

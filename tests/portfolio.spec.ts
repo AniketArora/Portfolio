@@ -61,7 +61,7 @@ test("keyboard and touch controls", async ({ page, isMobile }) => {
     await detail.locator("summary").press("Enter");
     await expect(detail.locator("p")).toBeHidden();
   }
-  await page.getByRole("button", { name: "Reporting", exact: true }).click();
+  await page.getByRole("button", { name: /^Reporting/ }).click();
   await expect(page.locator("#graphic")).toContainText("3 minutes");
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(page.locator("nav [aria-current]")).toHaveCount(0);
@@ -238,12 +238,12 @@ test("impact rotates while visible and pauses on selection", async ({
   ]) {
     await expect(progress).toHaveCSS("animation-play-state", "running");
     await progress.evaluate((el) => el.getAnimations()[0].finish());
-    await expect(page.locator("#choices [aria-pressed=true]")).toHaveText(
+    await expect(page.locator("#choices [aria-pressed=true]")).toContainText(
       label,
     );
     expect((await panel.boundingBox())!.height).toBe(height);
   }
-  await page.getByRole("button", { name: "Reporting", exact: true }).click();
+  await page.getByRole("button", { name: /^Reporting/ }).click();
   await expect(progress).toHaveCSS("animation-play-state", "paused");
   await page.getByRole("button", { name: "Resume impact rotation" }).click();
   await expect(progress).toHaveCSS("animation-play-state", "running");

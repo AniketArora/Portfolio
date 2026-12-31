@@ -2,108 +2,40 @@
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 
-function Count({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const node = ref.current!;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches) return;
-    let frame = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start = performance.now();
-      function tick(now: number) {
-        const t = Math.max(0, Math.min((now - start) / 750, 1));
-        node.textContent = String(Math.round(value * (1 - (1 - t) ** 3)));
-        if (t < 1) frame = requestAnimationFrame(tick);
-      }
-      frame = requestAnimationFrame(tick);
-    });
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [value]);
-  return (
-    <>
-      <span ref={ref} aria-hidden="true">
-        {value}
-      </span>
-      <span className="sr-only">{value}</span>
-    </>
-  );
-}
+import { Extraction, Reporting, Maintenance, Incidents } from "./ImpactCharts";
 
 const outcomes = [
   {
     label: "Data extraction",
+    metric: "10–15 min",
     result: "Less time waiting for data",
     story:
       "I cut extraction time from over an hour to 10–15 minutes. Across a full analysis cycle, that saved the team around two to three hours.",
-    graphic: (
-      <>
-        <p>Time per data extraction</p>
-        <div className="measure">
-          Before{" "}
-          <b>
-            <Count value={60} />+ min
-          </b>
-        </div>
-        <div className="bar"></div>
-        <div className="measure">
-          After{" "}
-          <b>
-            <Count value={10} />–<Count value={15} /> min
-          </b>
-        </div>
-        <div className="bar after"></div>
-      </>
-    ),
+    graphic: <Extraction />,
   },
   {
     label: "Reporting",
+    metric: "~3 min",
     result: "Faster KPI reports",
     story:
       "Reports used to take hours. I introduced materialized views in TimescaleDB so the team could query precomputed results in seconds.",
-    graphic: (
-      <>
-        <strong>
-          ~<Count value={3} /> minutes
-        </strong>
-        Reporting latency after optimization
-      </>
-    ),
+    graphic: <Reporting />,
   },
   {
     label: "Maintenance",
+    metric: "~99% patched",
     result: "Which devices need attention first?",
     story:
       "I used XGBoost to prioritize maintenance across millions of devices. In a separate investigation, I identified a vendor issue and helped roll out a patch.",
-    graphic: (
-      <>
-        <strong>
-          ~<Count value={99} />%
-        </strong>
-        of affected devices fixed by the patch
-        <div className="bar" style={{ width: "99%", marginTop: 16 }}></div>
-      </>
-    ),
+    graphic: <Maintenance />,
   },
   {
     label: "Incidents",
+    metric: "~200/month",
     result: "From incident to action",
     story:
       "I led a small team that investigated incidents and worked with clients and partners to turn the findings into practical fixes.",
-    graphic: (
-      <>
-        <strong>
-          ~<Count value={200} />
-        </strong>
-        incidents resolved per month
-      </>
-    ),
+    graphic: <Incidents />,
   },
 ];
 export default function Impact() {
@@ -122,7 +54,7 @@ export default function Impact() {
     return () => observer.disconnect();
   }, []);
   const [selected, setSelected] = useState(0);
-  const { result, story, graphic } = outcomes[selected];
+  const { graphic } = outcomes[selected];
   return (
     <div className="impact" id="impact">
       <section>
@@ -143,7 +75,7 @@ export default function Impact() {
           </button>
         </div>
         <div id="choices" role="group" aria-label="Choose an impact metric">
-          {outcomes.map(({ label }, index) => (
+          {outcomes.map(({ label, metric }, index) => (
             <button
               key={label}
               aria-pressed={selected === index}
@@ -153,6 +85,7 @@ export default function Impact() {
               }}
             >
               {label}
+              <strong>{metric}</strong>
               {selected === index && (
                 <span
                   className="impact-progress"
@@ -170,11 +103,25 @@ export default function Impact() {
           ))}
         </div>
         <div className="split" aria-live={paused ? "polite" : "off"}>
-          <div className="impact-copy" key={selected}>
-            <h3 id="result">{result}</h3>
-            <p id="story">{story}</p>
+          <div className="impact-stories">
+            {outcomes.map(({ result, story }, index) => (
+              <div
+                className="impact-copy"
+                key={result}
+                aria-hidden={selected !== index}
+              >
+                <h3 id={selected === index ? "result" : undefined}>{result}</h3>
+                <p id={selected === index ? "story" : undefined}>{story}</p>
+              </div>
+            ))}
           </div>
-          <figure id="graphic" ref={graphicRef}>
+          <figure
+            id="graphic"
+            ref={graphicRef}
+            onPointerDown={() => setPaused(true)}
+            onFocus={() => setPaused(true)}
+          >
+            <figcaption>Interactive example · Illustrative data</figcaption>
             <div key={selected}>{graphic}</div>
           </figure>
         </div>

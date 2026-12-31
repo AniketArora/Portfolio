@@ -1,22 +1,24 @@
 "use client";
+import { ToolButtons } from "./SiteTools";
+import { emailLink } from "../../lib/site";
 import { useEffect, useRef, useState } from "react";
-import { brandBlue } from "../../lib/brand";
+import { brandBlue, monogramParts } from "../../lib/brand";
 
 const sections = ["About", "Work", "Impact", "Experience", "Beyond"];
 export default function Navigation() {
+  const taps = useRef(0);
   const nav = useRef<HTMLElement>(null);
   const [expanded, setExpanded] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const root = nav.current!;
+    const portfolio = root.closest("main")!;
     const links = Array.from(
       root.querySelectorAll<HTMLAnchorElement>(".section-link"),
     );
-    const targets = links.map((link) =>
-      document.getElementById(link.hash.slice(1))!,
-    );
+    const targets = links.map((link) => portfolio.querySelector(link.hash)!);
     const indicator = root.querySelector<HTMLElement>("#indicator")!;
-    const contact = document.getElementById("contact")!;
+    const contact = portfolio.querySelector("#contact")!;
     let previous: HTMLAnchorElement | null = null;
     let frame = 0;
     function update() {
@@ -25,8 +27,17 @@ export default function Navigation() {
       const index =
         targets.filter((el) => el.getBoundingClientRect().top <= threshold)
           .length - 1;
-      const end = contact.getBoundingClientRect().top < innerHeight * 0.8;
-      const current = end ? null : (links[index] ?? null);
+      const atBottom =
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+      const lastSection = targets[targets.length - 1];
+      const anchoredAtEnd =
+        atBottom &&
+        location.hash === "#" + lastSection.id &&
+        lastSection.getBoundingClientRect().top >= 0;
+      let current: HTMLAnchorElement | null = links[index] ?? null;
+      if (anchoredAtEnd) current = links[links.length - 1];
+      else if (atBottom || contact.getBoundingClientRect().top <= threshold)
+        current = null;
       const width = current?.offsetWidth ?? 0;
       const left = current?.offsetLeft ?? 0;
       if (current !== previous) {
@@ -55,10 +66,12 @@ export default function Navigation() {
     }
     const observer = new ResizeObserver(schedule);
     observer.observe(root);
+    window.addEventListener("hashchange", schedule);
     observer.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
     return () => {
       observer.disconnect();
+      window.removeEventListener("hashchange", schedule);
       window.removeEventListener("scroll", schedule);
       cancelAnimationFrame(frame);
     };
@@ -89,11 +102,29 @@ export default function Navigation() {
         className="brand"
         aria-label="Aniket Arora, back to top"
         href="#content"
-        onClick={() => setExpanded(false)}
+        onClick={(e) => {
+          setExpanded(false);
+          if (
+            ++taps.current % 3 === 0 &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            e.currentTarget
+              .querySelector("svg")
+              ?.animate(
+                [
+                  { rotate: "0deg" },
+                  { rotate: "380deg", scale: 1.25 },
+                  { rotate: "360deg" },
+                ],
+                { duration: 650, easing: "ease-out" },
+              );
+          }
+        }}
       >
         <svg viewBox="0 0 54 34" fill={brandBlue} aria-hidden="true">
-          <path d="M0 32 16 2h9L9 32z" />
-          <path d="M15 32 31 2h9l14 30H44L35 12 24 32zm16 0 5-10 5 10z" />
+          {monogramParts.map((path) => (
+            <path key={path} d={path} />
+          ))}
         </svg>
       </a>
       <button
@@ -127,17 +158,16 @@ export default function Navigation() {
           </svg>
         </a>
       </div>
-      <a
-        className="mail"
-        href="mailto:arora.aniket@hotmail.com"
-        onClick={() => setExpanded(false)}
-      >
-        Get in touch{" "}
-        <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
-          <path d="M3 5h18v14H3z" />
-          <path className="flap" d="M3 6l9 7 9-7" />
-        </svg>
-      </a>
+      <div className="nav-actions">
+        <ToolButtons />
+        <a className="mail" href={emailLink} onClick={() => setExpanded(false)}>
+          Get in touch{" "}
+          <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
+            <path d="M3 5h18v14H3z" />
+            <path className="flap" d="M3 6l9 7 9-7" />
+          </svg>
+        </a>
+      </div>
       <i id="indicator" aria-hidden="true" />
     </nav>
   );

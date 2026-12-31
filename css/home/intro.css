@@ -44,24 +44,25 @@
     justify-self: center;
     position: relative;
     width: min(78%, 320px);
-    background: radial-gradient(#9fb9ff 1px, transparent 1.5px) center/13px 13px;
+    background: white;
   }
   #portrait img {
     display: block;
     width: 90%;
     margin: auto;
   }
-  #portrait img:first-child {
+  #portrait img:first-of-type {
     filter: grayscale(1) contrast(0.9);
   }
   #portrait img + img {
     position: absolute;
     inset: 0;
-    clip-path: circle(var(--r, 35%) at var(--x, 58%) var(--y, 43%));
+    clip-path: inset(0 calc(100% - var(--cut)) 0 0);
   }
   @media (max-width: 850px) {
     .hero {
       min-height: 350px;
+      padding-block: 24px;
     }
     article p {
       max-width: 17em;
@@ -70,7 +71,7 @@
   @media (max-width: 620px) {
     .hero {
       display: block;
-      padding-top: 34px;
+      padding-block: 34px 0;
     }
     article {
       width: 100%;
@@ -129,12 +130,6 @@
     border: 0;
     padding: 0;
   }
-  #portrait[aria-pressed="true"] {
-    --r: 120%;
-  }
-  #portrait[aria-pressed="false"]:hover {
-    --r: 48%;
-  }
   @media (prefers-reduced-motion: no-preference) {
     h1 span {
       animation: headline 0.6s 0.1s both;
@@ -146,12 +141,9 @@
       animation: period 0.52s ease;
     }
     #portrait {
-      background-position: var(--x, 50%) var(--y, 50%);
       transition: transform 0.4s;
     }
-    #portrait:hover {
-      transform: perspective(800px) rotateY(3deg);
-    }
+
     .flag {
       transform-origin: left center;
       transition: scale 0.25s ease;
@@ -204,4 +196,152 @@
   .c-portfolio h1 span {
     display: block;
   }
+}
+
+.c-portfolio .hero .work-cta {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 22px;
+  border-radius: 30px;
+  background: var(--blue);
+  color: white;
+  font-weight: 750;
+}
+.c-portfolio .hero .work-cta:hover {
+  background: var(--ink);
+}
+.c-portfolio {
+  #portrait canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #portrait img {
+    position: relative;
+  }
+  #portrait img + img {
+    position: absolute;
+    transition: none;
+  }
+  #portrait input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: ew-resize;
+    opacity: 0;
+    touch-action: pan-y;
+  }
+  #portrait:focus-within {
+    outline: 3px solid var(--blue);
+    outline-offset: 6px;
+  }
+  #portrait span {
+    display: grid;
+    place-items: center;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    color: var(--blue);
+    left: var(--cut);
+    bottom: 10%;
+    width: 32px;
+    height: 32px;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 14px #10182730;
+    pointer-events: none;
+  }
+  .keyword {
+    background: none;
+    color: var(--blue);
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+    position: relative;
+  }
+  .keyword span,
+  .city-map {
+    position: absolute;
+    z-index: 3;
+    width: 176px;
+    bottom: 110%;
+    left: 0;
+    background: #101d39;
+    color: white;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .keyword svg,
+  .city-map svg {
+    display: block;
+    width: 100%;
+    height: 76px;
+    margin-bottom: 8px;
+  }
+  .keyword svg {
+    fill: none;
+    stroke: #80b3ff;
+  }
+  .keyword path + path {
+    stroke: #87efd3;
+  }
+  .city-map {
+    bottom: auto;
+    top: 100%;
+    z-index: 5;
+  }
+  @media (max-width: 620px) {
+    #about > div:first-of-type {
+      position: relative;
+    }
+    .keyword {
+      position: static;
+    }
+    .keyword span {
+      bottom: 28%;
+      left: 10%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .keyword path:first-child {
+      stroke-dasharray: 1;
+      animation: draw-keyword 0.65s ease-out;
+    }
+    .city-map circle {
+      animation: pulse-city 1.2s ease-out infinite;
+    }
+  }
+}
+@keyframes draw-keyword {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes pulse-city {
+  from {
+    stroke: #254fff;
+    stroke-width: 1;
+  }
+  to {
+    stroke: transparent;
+    stroke-width: 18;
+  }
+}
+.c-portfolio .hero .hero-result {
+  white-space: nowrap;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  font-weight: 650;
+}
+.c-portfolio .hero .hero-result:hover {
+  color: var(--ink);
 }

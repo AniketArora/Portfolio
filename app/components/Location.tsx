@@ -9,6 +9,7 @@ const clock = new Intl.DateTimeFormat("en-GB", {
 });
 
 export default function Location() {
+  const [map, setMap] = useState(false);
   const [active, setActive] = useState(false);
   const [time, setTime] = useState("");
   useEffect(() => {
@@ -25,12 +26,23 @@ export default function Location() {
       type="button"
       className="location"
       onPointerEnter={show}
-      onPointerLeave={() => setActive(false)}
+      onPointerLeave={() => {
+        if (!map) setActive(false);
+      }}
       onFocus={show}
-      onBlur={() => setActive(false)}
-      onClick={show}
+      onBlur={() => {
+        setActive(false);
+        setMap(false);
+      }}
+      onClick={() => {
+        show();
+        setMap(!map);
+      }}
       onKeyDown={(e) => {
-        if (e.key === "Escape") setActive(false);
+        if (e.key === "Escape") {
+          setActive(false);
+          setMap(false);
+        }
       }}
       aria-expanded={active}
     >
@@ -52,7 +64,25 @@ export default function Location() {
         />
       </svg>
       Brussels, Belgium
-      {active && <span role="tooltip">Local time · {time}</span>}
+      {map && (
+        <span className="city-map">
+          <svg viewBox="0 0 180 104" aria-hidden="true">
+            <path
+              fill="#dbe6ff"
+              d="M6 30 40 14 55 21 66 11 82 13 93 4 113 15 127 13 134 34 162 44 149 53 155 68 141 75 147 91 135 99 104 85 91 69 71 74 66 60 41 59 32 45 14 45Z"
+            />
+            <path
+              stroke="#fff"
+              strokeWidth="3"
+              fill="none"
+              d="M10 31 52 33 82 42 109 22M40 53 82 42 121 60 141 90M82 42 78 18"
+            />
+            <circle cx="82" cy="42" r="6" fill="#254fff" />
+          </svg>
+          <b>Brussels · {time}</b>
+        </span>
+      )}
+      {active && !map && <span role="tooltip">Local time · {time}</span>}
     </button>
   );
 }

@@ -1,19 +1,14 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, type RefObject } from "react";
 
-export default function PointerMotion() {
+export function usePointerMotion(root: RefObject<HTMLElement | null>) {
   useEffect(() => {
+    const portfolio = root.current!;
     const controller = new AbortController();
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const portrait = document.getElementById("portrait")!;
-    const reveal = portrait
-      .querySelector("img")!
-      .cloneNode() as HTMLImageElement;
-    reveal.alt = "";
-    portrait.querySelector("img")!.after(reveal);
-    document
+    portfolio
       .querySelectorAll<HTMLElement>(
-        ".c-portfolio :is(.art,#portrait,nav .mail,nav a[href$='.pdf'],.contact a)",
+        ".art, nav .mail, nav a[href$='.pdf'], .contact a",
       )
       .forEach((el) => {
         function reset() {
@@ -27,10 +22,7 @@ export default function PointerMotion() {
             const rect = el.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width;
             const y = (e.clientY - rect.top) / rect.height;
-            if (el === portrait) {
-              el.style.setProperty("--x", x * 100 + "%");
-              el.style.setProperty("--y", y * 100 + "%");
-            } else if (el.classList.contains("art")) {
+            if (el.classList.contains("art")) {
               el.style.setProperty("--rx", (0.5 - y) * 10 + "deg");
               el.style.setProperty("--ry", (x - 0.5) * 10 + "deg");
             } else {
@@ -44,19 +36,8 @@ export default function PointerMotion() {
           signal: controller.signal,
         });
       });
-    portrait.addEventListener(
-      "click",
-      () =>
-        portrait.setAttribute(
-          "aria-pressed",
-          String(portrait.getAttribute("aria-pressed") !== "true"),
-        ),
-      { signal: controller.signal },
-    );
     return () => {
       controller.abort();
-      reveal.remove();
     };
-  }, []);
-  return null;
+  }, [root]);
 }

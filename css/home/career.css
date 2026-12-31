@@ -167,3 +167,73 @@
     animation: confirm 0.42s ease;
   }
 }
+.c-portfolio {
+  .skills {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .skills button {
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    font-size: 13px;
+    color: var(--ink);
+    background: white;
+    font-weight: 700;
+    padding: 10px 14px;
+    min-height: 44px;
+  }
+  .skills button:hover {
+    border-color: var(--blue);
+  }
+  .skills button[aria-pressed="true"] {
+    background: var(--blue);
+    color: white;
+  }
+  #history .current summary,
+  #history details[open] summary {
+    color: var(--blue);
+  }
+  #history details {
+    scroll-margin-top: 94px;
+  }
+  .role-tools {
+    font-weight: 650;
+    font-size: 13px;
+    margin: 12px 0;
+    color: var(--muted);
+  }
+  #history a {
+    font-weight: 700;
+    color: var(--blue);
+    margin-right: 16px;
+    display: inline-block;
+    min-height: 32px;
+    padding-block: 6px;
+    @media (max-width: 620px), (pointer: coarse) {
+      min-height: 44px;
+      padding-block: 12px;
+      margin-block: -6px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #history details[open] .disclosure-body {
+      animation: expand-role 0.42s ease-out;
+    }
+    .skills button {
+      transition: background 0.3s;
+    }
+  }
+}
+@keyframes expand-role {
+  from {
+    translate: 0 -10px;
+  }
+  72% {
+    translate: 0 2px;
+  }
+  to {
+    translate: 0 0;
+  }
+}

@@ -9,12 +9,18 @@ export const projectGroups = [
   "Earlier work"
 ] as const;
 
+export const projectFields = ["Python", "Machine Learning", "Web", "Data", "Design", "Mobile"] as const;
+export type ProjectField = (typeof projectFields)[number];
+
 export type Project = {
+  fields: ProjectField[];
+  aliases?: string[];
   slug: string;
   title: string;
   group: (typeof projectGroups)[number];
   summary: string;
   labels: string;
+  year?: string;
   image?: ProjectImage;
   githubUrl: string | null;
   liveUrl: string | null;
@@ -24,6 +30,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "pit-wall",
+    fields: ["Web", "Data"],
+    aliases: ["F1", "Formula 1", "Formula One", "Spa", "race strategy"],
     title: "Pit Wall",
     group: "Featured projects",
     summary:
@@ -48,11 +56,13 @@ export const projects: Project[] = [
   },
   {
     slug: "apollo-fitness",
+    fields: ["Python", "Machine Learning"],
     title: "Apollo Fitness",
     group: "Featured projects",
     summary:
       "A private prototype that uses AI agents to suggest workouts and meals based on personal preferences.",
     labels: "Python, LangChain, PyTorch, OpenAI API",
+    year: "2024–present",
     githubUrl: null,
     liveUrl: null,
     sections: [
@@ -68,11 +78,13 @@ export const projects: Project[] = [
   },
   {
     slug: "financial-forecasting",
+    fields: ["Data", "Machine Learning"],
     title: "Financial forecasting",
     group: "Enterprise case studies",
     summary:
       "I support a financial forecasting model and contribute to an AI system for exploring alternative scenarios.",
     labels: "Prophet, Snowflake, Azure Machine Learning, Azure Data Factory",
+    year: "2025–present",
     githubUrl: null,
     liveUrl: null,
     sections: [
@@ -92,6 +104,7 @@ export const projects: Project[] = [
   },
   {
     slug: "predictive-maintenance",
+    fields: ["Data", "Machine Learning"],
     title: "Predictive maintenance",
     group: "Enterprise case studies",
     summary:
@@ -116,11 +129,13 @@ export const projects: Project[] = [
   },
   {
     slug: "geospatial-analysis",
+    fields: ["Data"],
     title: "Mapping network incidents",
     group: "Enterprise case studies",
     summary:
       "I used cell tower data to identify clusters of devices affected by telecom network issues.",
     labels: "Plotly, geospatial analysis, investigation notebooks",
+    year: "2022–2024",
     githubUrl: null,
     liveUrl: null,
     sections: [
@@ -140,11 +155,13 @@ export const projects: Project[] = [
   },
   {
     slug: "data-pipelines",
+    fields: ["Python", "Data"],
     title: "Faster analytics pipelines",
     group: "Enterprise case studies",
     summary:
       "I built reusable Python pipelines that brought data extraction down from over an hour to 10–15 minutes.",
     labels: "Python, Elasticsearch, PostgreSQL, TimescaleDB, SQL",
+    year: "2025",
     githubUrl: null,
     liveUrl: null,
     sections: [
@@ -168,11 +185,13 @@ export const projects: Project[] = [
   },
   {
     slug: "office-of-the-future",
+    fields: ["Web", "Python", "Data", "Machine Learning"],
     title: "Office of the Future",
     group: "Earlier work",
     summary:
       "My team built a computer vision prototype for ML6 to study how people used the office.",
     labels: "OpenCV, Google Cloud, Flask, Chart.js",
+    year: "2021",
     image: {
       src: "/assets/images/Office_Of_The_Future.webp",
       alt: "Office dashboard showing meeting room availability, coffee supply and dishwasher status"
@@ -188,6 +207,7 @@ export const projects: Project[] = [
   },
   {
     slug: "snek",
+    fields: ["Python", "Web"],
     title: "Snek",
     group: "Earlier work",
     summary:
@@ -208,6 +228,7 @@ export const projects: Project[] = [
   },
   {
     slug: "krypto",
+    fields: ["Mobile", "Data"],
     title: "Krypto",
     group: "Earlier work",
     summary: "Companion web and mobile apps for comparing cryptocurrency price charts.",
@@ -227,6 +248,7 @@ export const projects: Project[] = [
   },
   {
     slug: "point",
+    fields: ["Mobile"],
     title: "Point",
     group: "Earlier work",
     summary: "A Flutter point-of-sale app for managing stock, orders and payments.",
@@ -242,6 +264,7 @@ export const projects: Project[] = [
   },
   {
     slug: "quiz",
+    fields: ["Web"],
     title: "Quiz",
     group: "Earlier work",
     summary: "A .NET web app for playing quizzes with friends.",
@@ -257,10 +280,12 @@ export const projects: Project[] = [
   },
   {
     slug: "fake-news-database",
+    fields: ["Python", "Data"],
     title: "Fake News Database",
     group: "Earlier work",
     summary: "A Python client-server project for exploring a shared news dataset.",
     labels: "Python, threading, NumPy",
+    year: "2020",
     githubUrl:
       "https://github.com/StijnVandendriessche1/project-2020-Aniket_Arora-Stijn_Vandendriessche",
     liveUrl: null,
@@ -273,6 +298,7 @@ export const projects: Project[] = [
   },
   {
     slug: "stadsbouwers",
+    fields: ["Design"],
     title: "Stadsbouwers",
     group: "Earlier work",
     summary: "A website design for a local building company.",
@@ -288,6 +314,7 @@ export const projects: Project[] = [
   },
   {
     slug: "portfolio",
+    fields: ["Design", "Web"],
     title: "Portfolio",
     group: "Earlier work",
     summary:
@@ -304,6 +331,7 @@ export const projects: Project[] = [
   },
   {
     slug: "daylight-app",
+    fields: ["Design", "Web"],
     title: "Daylight app",
     group: "Earlier work",
     summary: "A web interaction study for my User Interaction course.",

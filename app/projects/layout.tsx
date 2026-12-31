@@ -1,8 +1,9 @@
+import { ToolButtons } from "../components/SiteTools";
 import Link from "next/link";
 import ProjectIcon from "./ProjectIcon";
 import type { ReactNode } from "react";
 import { brandBlue, monogramPath } from "../../lib/brand";
-import { siteName } from "../../lib/site";
+import { emailLink, siteName } from "../../lib/site";
 import "../../css/projects.css";
 
 export default function ProjectsLayout({ children }: { children: ReactNode }) {
@@ -18,8 +19,9 @@ export default function ProjectsLayout({ children }: { children: ReactNode }) {
           </svg>
           <span>{siteName}</span>
         </Link>
+        <ToolButtons />
         <Link href="/projects">All projects</Link>
-        <a href="mailto:arora.aniket@hotmail.com">Get in touch</a>
+        <a href={emailLink}>Get in touch</a>
       </nav>
       <main id="project-content">{children}</main>
       <footer className="c-projects__footer">
