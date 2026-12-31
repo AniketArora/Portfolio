@@ -361,3 +361,69 @@
     translate: 0 0.35em;
   }
 }
+/* Scroll-linked depth for the selected work. Cards settle in as they enter,
+   then the product layers drift at different rates while the page scrolls. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .c-portfolio {
+      .grid > div {
+        view-timeline: --work-card block;
+        animation: work-rise var(--ease-change) both;
+        animation-timeline: --work-card;
+        animation-range: entry 5% cover 32%;
+      }
+      .grid > div:last-child {
+        animation-range: entry 20% cover 40%;
+      }
+      .art img,
+      .mini,
+      .phone,
+      .mint:before {
+        animation: linear both;
+        animation-timeline: --work-card;
+        animation-range: cover;
+      }
+      .art img {
+        animation-name: work-depth-back;
+      }
+      .mini,
+      .phone {
+        animation-name: work-depth-front;
+      }
+      .mint:before {
+        animation-name: work-orbit;
+      }
+    }
+  }
+}
+@keyframes work-rise {
+  from {
+    opacity: 0.25;
+    translate: 0 56px;
+    scale: 0.97;
+  }
+}
+@keyframes work-depth-back {
+  from {
+    translate: 0 9%;
+  }
+  to {
+    translate: 0 -5%;
+  }
+}
+@keyframes work-depth-front {
+  from {
+    translate: 0 16%;
+  }
+  to {
+    translate: 0 -4%;
+  }
+}
+@keyframes work-orbit {
+  from {
+    rotate: -10deg;
+  }
+  to {
+    rotate: 8deg;
+  }
+}
