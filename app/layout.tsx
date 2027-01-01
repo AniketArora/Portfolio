@@ -1,117 +1,67 @@
+import HistoryTransition from "./components/HistoryTransition";
+import SiteTools from "./components/SiteTools";
+import { projects } from "../lib/projects";
+import "../css/tools.css";
+import { brandBlue } from "../lib/brand";
+import { themeColors, themeScript } from "../lib/theme";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import Script from "next/script";
-import { Roboto } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import ConsentAnalytics from "./components/ConsentAnalytics";
+import CookieBanner from "./components/CookieBanner";
+import { siteGraph } from "../lib/structured-data";
+import { homeDescription, homeTitle, siteName, siteUrl, twitterHandle } from "../lib/site";
 import "../css/normalize.css";
 import "../css/screen.css";
+import "../css/consent.css";
 
-const GA_ID = "G-Y6R2ZEYDZ9";
-
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-  variable: "--font-roboto"
-});
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      name: "Aniket Arora",
-      url: "https://aniketarora.be",
-      image: "https://aniketarora.be/assets/images/Face_Blob_50.png",
-      jobTitle: "Senior Data Scientist",
-      worksFor: {
-        "@type": "Organization",
-        name: "IBM Consulting"
-      },
-      sameAs: [
-        "https://www.linkedin.com/in/aniket-arora/",
-        "https://github.com/AniketArora",
-        "https://x.com/AniketArora_1"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      name: "Aniket Arora",
-      url: "https://aniketarora.be",
-      inLanguage: "en"
-    }
-  ]
-};
+const structuredData = siteGraph();
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aniketarora.be"),
-  title: "Aniket Arora",
-  description:
-    "Portfolio of Aniket Arora, Senior Data Scientist at IBM Consulting.",
-  manifest: "/site.webmanifest",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: homeTitle,
+    template: `%s | ${siteName}`
+  },
+  description: homeDescription,
+  alternates: { canonical: "/" },
+  manifest: "/site.webmanifest?v=2",
   icons: {
     icon: [
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" }
+      { url: "/favicon-16x16.png?v=2", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/assets/images/Favicon.svg?v=2", sizes: "any", type: "image/svg+xml" }
     ],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }
+      { url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" }
     ],
     other: [
-      { rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#1d3f4e" }
+      { rel: "mask-icon", url: "/safari-pinned-tab.svg?v=2", color: brandBlue }
     ]
   },
   other: {
-    "msapplication-TileColor": "#1d3f4e"
-  },
-  alternates: {
-    canonical: "/"
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-snippet": -1,
-      "max-image-preview": "large",
-      "max-video-preview": -1
-    }
+    "msapplication-TileColor": brandBlue
   },
   openGraph: {
-    title: "Portfolio Of Aniket Arora",
-    description:
-      "Senior Data Scientist @ IBM Consulting focused on Generative AI, machine learning, and LLMs.",
+    title: homeTitle,
+    description: homeDescription,
     url: "/",
     type: "website",
-    siteName: "Aniket Arora",
-    locale: "en_US",
-    images: [
-      {
-        url: "https://aniketarora.be/assets/images/Portfolio.png",
-        width: 2543,
-        height: 1269,
-        alt: "Image is a preview of my portfolio website",
-        type: "image/png"
-      }
-    ]
+    siteName,
+    locale: "en_US"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio Of Aniket Arora",
-    description:
-      "Senior Data Scientist @ IBM Consulting focused on Generative AI, machine learning, and LLMs.",
-    site: "@Anipoes",
-    creator: "@Anipoes",
-    images: ["https://aniketarora.be/assets/images/Portfolio.png"]
+    title: homeTitle,
+    description: homeDescription,
+    site: twitterHandle,
+    creator: twitterHandle
   }
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1d3f4e"
+  colorScheme: "light dark"
 };
 
 export default function RootLayout({
@@ -120,7 +70,20 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang="en" className={roboto.variable}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Not in viewport: Next re-renders those tags on every navigation
+            and would drop the theme toggle's colour. lib/theme.ts syncs these. */}
+        {(["light", "dark"] as const).map((theme) => (
+          <meta
+            key={theme}
+            name="theme-color"
+            media={`(prefers-color-scheme: ${theme})`}
+            content={themeColors[theme]}
+          />
+        ))}
+      </head>
       <body>
         <script
           type="application/ld+json"
@@ -128,19 +91,19 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData)
           }}
         />
-        {children}
-        <Analytics />
-        <SpeedInsights />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
-        </Script>
+        <SiteTools projects={projects.map(({slug, title, labels, fields, group, aliases = []}) => ({
+          href: "/projects/" + slug, title, fields,
+          keywords: [
+            labels, ...fields, ...aliases, group,
+            group === "Enterprise case studies" ? "IBM Consulting" : "",
+            fields.includes("Data") || fields.includes("Machine Learning") ? "data science" : "",
+          ].join(" ")
+        }))}>
+          {children}
+        </SiteTools>
+        <HistoryTransition />
+        <CookieBanner />
+        <ConsentAnalytics />
       </body>
     </html>
   );

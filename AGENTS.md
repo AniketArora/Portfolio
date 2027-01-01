@@ -23,11 +23,21 @@ This repo is a Next.js app.
 - Use double quotes in TS/TSX/JS and keep semicolons in JS/TS.
 
 ## Testing Guidelines
-No automated tests are present. Manually verify:
-- Navbar hide/show behavior on scroll.
-- Cookie banner visibility and localStorage persistence.
-- Responsive layout across common breakpoints.
-- Console for JS errors and 404s on assets.
+- `bun run lint` and `bun run test:e2e` (Playwright, against a production build from `bun run build`) run locally and in CI on every pull request.
+- Update visual baselines only for intended changes: `bun run test:e2e --update-snapshots`.
+
+## Rules and what enforces them
+When a mistake repeats, add its rule here and enforce it at the highest level that works: architecture, then a lint, then a test.
+
+| Rule | Enforced by |
+| --- | --- |
+| The theme has one owner: read it with `getTheme()`, change it with `setTheme()` and react with `onThemeChange()` from `lib/theme.ts`. | Lint: `no-restricted-syntax` on `dataset.theme` and `data-theme` attribute access outside `lib/theme.ts`. |
+| theme-color metas live in the `<head>` of `app/layout.tsx`, never in Next's `viewport`. | Lint: `no-restricted-syntax` on `themeColor`; test "the browser bar keeps the chosen theme across navigation". |
+| A file that animates with `requestAnimationFrame` takes its times from the frame timestamp, never `performance.now()` or `Date.now()`. | Lint: `portfolio/frame-clock` in `eslint.config.mjs`; test "the race preview wraps from the last lap back to lap 1". |
+| Theme-dependent visuals follow `html[data-theme]` in CSS, so they are right before hydration. | Test "the toggle shows the moon before the page hydrates". |
+| The light theme opts out of Chrome's auto dark mode (`color-scheme: only light`). | Test "Chrome's auto dark mode leaves both themes as designed". |
+| Spacing and component sizes in `css/` sit on Material's 8px grid, with 4px half-steps for small elements. Type, borders, radii, shadows, motion, breakpoints and hairlines of 3px or less are exempt. | Lint: `portfolio/spacing-grid` (`bun run lint --fix` rounds to the grid; check centred geometry by hand). |
+| Content hidden for an entrance animation is hidden on screens only and never while it is on screen. | Tests "a card peeking in…", "going back to the work section…" and "printing the home page…". |
 
 ## Commit & Pull Request Guidelines
 - Commit messages in history are short, sentence-case, and verb-led (e.g., “Update portfolio content and layout”).

@@ -1,0 +1,457 @@
+.c-portfolio {
+  .impact {
+    background: var(--deep);
+    box-shadow:
+      inset 0 1px var(--hairline),
+      inset 0 -1px var(--hairline);
+    color: white;
+  }
+  .impact p {
+    color: #c6d1e8;
+  }
+  .impact em {
+    color: #7b9cff;
+  }
+
+  .impact {
+    padding-top: 48px;
+  }
+  .impact .split {
+    width: 100%;
+    align-items: start;
+    min-height: 300px;
+    padding: 32px 0 48px;
+  }
+  #choices {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  #choices button {
+    color: #dfe7ff;
+    border: 1px solid #53617b;
+    background: none;
+    padding: 8px 16px;
+    font: 650 13px Manrope;
+    flex: 1;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  @media (max-width: 850px) {
+    .impact .split {
+      min-height: 320px;
+    }
+    #choices button {
+      padding: 8px 12px;
+    }
+  }
+  @media (max-width: 620px) {
+    #choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .impact .split {
+      min-height: 408px;
+    }
+    #choices button {
+      padding: 8px 3px;
+    }
+  }
+}
+.c-portfolio .fieldwork {
+  display: flex;
+  gap: 8px 28px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 24px 0 40px;
+  border-top: 1px solid #354970;
+}
+.c-portfolio .fieldwork h3 {
+  margin-right: auto;
+  font-size: 19px;
+}
+.c-portfolio .fieldwork a {
+  color: #c6d9ff;
+  font-weight: 650;
+  padding: 8px 0;
+}
+.c-portfolio .fieldwork a:hover {
+  color: white;
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .c-portfolio .fieldwork h3 {
+    width: 100%;
+  }
+}
+.c-portfolio {
+  @media (max-width: 380px) {
+    .impact .split {
+      min-height: 440px;
+    }
+  }
+  .impact-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .impact-heading h2 {
+    line-height: 1.12;
+    margin: 0;
+  }
+  .impact-heading button {
+    display: none;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    color: white;
+    background: transparent;
+    border: 1px solid #53617b;
+    border-radius: 50%;
+    font-size: 19px;
+  }
+  .impact-heading button:hover {
+    background: #354970;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .impact-heading button {
+      display: grid;
+    }
+    #choices button {
+      position: relative;
+      overflow: hidden;
+      transition:
+        background-color 0.25s,
+        color 0.25s;
+    }
+    .impact-progress {
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      background: #709aff;
+      transform-origin: left;
+      animation: impact-progress 8s linear both;
+    }
+  }
+}
+@keyframes impact-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.c-portfolio #choices strong {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(15px, 2vw, 22px);
+  letter-spacing: -0.035em;
+}
+
+.c-portfolio {
+  .impact-stories {
+    display: grid;
+    align-items: start;
+  }
+  .impact-copy {
+    grid-area: 1 / 1;
+  }
+  .impact-copy[aria-hidden="true"] {
+    visibility: hidden;
+    animation: none;
+  }
+  #graphic {
+    min-width: 0;
+    margin: 0;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: #dfe7ff;
+  }
+  #graphic figcaption {
+    margin-bottom: 12px;
+    color: #a6c1ff;
+  }
+  #graphic > div {
+    height: 224px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+  }
+  #graphic button {
+    background: #dfe7ff;
+    border: 0;
+    border-radius: 8px;
+    color: #101d39;
+    font-weight: 750;
+    padding: 8px 12px;
+    min-height: 36px;
+    align-self: flex-start;
+  }
+  #graphic button:hover {
+    background: white;
+  }
+  .measure {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .measure b {
+    color: white;
+    font-size: clamp(14px, 1.4vw, 18px);
+    letter-spacing: -0.02em;
+  }
+  .c-track,
+  .c-query {
+    margin-top: 8px;
+    background: #283958;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .c-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: repeating-linear-gradient(
+      135deg,
+      #ffffff12 0 2px,
+      transparent 2px 8px
+    );
+    box-shadow: inset 0 0 0 1px #354970;
+  }
+  .c-track__lane {
+    position: relative;
+    flex: none;
+    align-self: stretch;
+    background: #53617b;
+  }
+  .c-track__lane:not(:last-child) {
+    border-radius: 0 3px 3px 0;
+    box-shadow: 3px 0 0 #dfe7ff;
+  }
+  .c-track span,
+  .c-query span,
+  .c-incidents span {
+    display: block;
+    height: 16px;
+    background: #87efd3;
+  }
+  .c-track .c-track__fill {
+    background: repeating-linear-gradient(
+      90deg,
+      #a6c1ff 0 5px,
+      transparent 5px 7px
+    );
+  }
+  .c-track .c-track__done {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    transform-origin: left;
+    opacity: 0;
+  }
+  .c-track .c-track__lane--done .c-track__done {
+    opacity: 1;
+  }
+  .c-track .c-track__saved {
+    height: auto;
+    margin-left: auto;
+    padding: 0 8px;
+    background: none;
+    color: #a6c1ff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .c-track .c-track__saved {
+    opacity: 0;
+  }
+  .c-track .c-track__lane--done + .c-track__saved {
+    opacity: 1;
+  }
+  #graphic input {
+    width: 100%;
+    margin: 0;
+    height: 32px;
+    accent-color: #a6c1ff;
+    cursor: ew-resize;
+  }
+  .c-query span {
+    height: 12px;
+    background: #a6c1ff;
+  }
+  #graphic > div > :nth-child(2) .c-query span {
+    background: #87efd3;
+    width: calc(100% / 30);
+  }
+  .c-latency {
+    margin-top: 4px;
+  }
+  .c-fleet {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  #graphic .c-fleet button {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    justify-items: center;
+    gap: 8px 2px;
+    padding: 8px 3px;
+    background: #213255;
+  }
+  #graphic .c-fleet button:is(:hover, :focus) {
+    background: #415780;
+  }
+  .c-fleet span {
+    width: min(1.7vw, 8px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffab8e;
+  }
+  .c-fleet .is-fixed {
+    background: #87efd3;
+  }
+  #graphic .c-incidents button {
+    display: grid;
+    grid-template-columns: 7em 1fr 2em;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    padding: 0 4px;
+    color: white;
+    background: transparent;
+  }
+  #graphic .c-incidents button:is(:hover, [aria-pressed="true"]) {
+    background: #283958;
+  }
+  .c-incidents span {
+    border-radius: 3px;
+    height: 12px;
+    background: #a6c1ff;
+  }
+  .c-incidents:has([aria-pressed="true"]) [aria-pressed="false"] span {
+    opacity: 0.25;
+  }
+  .c-incidents [aria-pressed="true"] span {
+    background: #87efd3;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .c-fleet span {
+      transition: background-color 0.25s;
+    }
+    .c-query .is-running {
+      transform-origin: left;
+      animation: impact-progress 3s linear both;
+    }
+    #graphic > div > :nth-child(2) .c-query .is-running {
+      animation-duration: 0.1s;
+    }
+  }
+}
+
+/* Motion: sliding tab highlight, in-place story changes, extraction landing. */
+.c-portfolio {
+  .c-choices__indicator {
+    display: none;
+  }
+  #graphic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #graphic > figcaption {
+    grid-area: 1 / 1;
+  }
+  #graphic > div {
+    grid-area: 2 / 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #choices.c-choices--slide {
+      position: relative;
+    }
+    #choices.c-choices--slide .c-choices__indicator {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 12px;
+      background: var(--deep-chip);
+      transform-origin: 0 0;
+      pointer-events: none;
+    }
+    #choices.c-choices--slide button {
+      transition:
+        color 0.2s var(--ease-change),
+        background-color 0.14s var(--ease-press);
+    }
+    #choices.c-choices--slide button[aria-pressed="true"] {
+      background: transparent;
+    }
+    #choices.c-choices--slide button:hover:not([aria-pressed="true"]) {
+      background: #ffffff14;
+      color: #dfe7ff;
+    }
+
+    /* Replaces the generic impact-change fade-up (css/home/portfolio.css):
+       the outgoing panel leaves in 120ms while the incoming one arrives in
+       200ms, overlapping in the same grid cell. */
+    .impact-copy,
+    #graphic.shown > div,
+    #graphic > div {
+      animation: none;
+      transition:
+        opacity 0.2s var(--ease-change),
+        transform 0.2s var(--ease-change);
+    }
+    .impact-copy[aria-hidden="true"],
+    #graphic > div.c-chart--out {
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity 0.12s var(--ease-change),
+        transform 0.12s var(--ease-change),
+        visibility 0.12s;
+    }
+    .impact-copy--before[aria-hidden="true"],
+    #graphic[data-direction="forward"] > .c-chart--out {
+      transform: translateY(-6px);
+    }
+
+    .c-track .c-track__done {
+      transition: opacity 0.1s var(--ease-change);
+    }
+    .c-track .c-track__lane--done .c-track__done {
+      transition: none;
+    }
+    .c-track .c-track__saved {
+      transform: translateX(-6px);
+      transition:
+        opacity 0.1s var(--ease-change),
+        transform 0.1s var(--ease-change);
+    }
+    .c-track .c-track__lane--done + .c-track__saved {
+      transform: none;
+      transition:
+        opacity 0.16s var(--ease-change),
+        transform 0.5s var(--spring);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .c-portfolio #graphic > .c-chart--in {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .c-portfolio #graphic[data-direction="back"] > .c-chart--in {
+      transform: translateY(-6px);
+    }
+  }
+}

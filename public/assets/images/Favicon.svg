@@ -1,15 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
-  <defs>
-    <style>
-      .cls-1 {
-        font-size: 200px;
-        fill: #fff;
-        font-family: Roboto;
-        font-weight: 500;
-      }
-    </style>
-  </defs>
-  <g id="Artboard_1" data-name="Artboard 1">
-    <text id="A." class="cls-1" x="33" y="200.5">A.</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="100%" height="100%" rx="14" fill="#254fff"/>
+  <path fill="white" transform="translate(32 32) scale(1.0074074074074073) translate(-27 -17)" d="M0 32 16 2h9L9 32zm15 0L31 2h9l14 30H44L35 12 24 32zm16 0 5-10 5 10z"/>
 </svg>

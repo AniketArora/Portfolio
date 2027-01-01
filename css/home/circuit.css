@@ -1,0 +1,186 @@
+.c-portfolio {
+  .stage {
+    position: absolute;
+    width: 72%;
+    right: -10%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .stage {
+    pointer-events: auto;
+    aspect-ratio: 700/490;
+  }
+  .map,
+  .contours {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .contours {
+    transition: transform 0.65s ease-out;
+    pointer-events: none;
+  }
+  #hit {
+    cursor: crosshair;
+    touch-action: none;
+    pointer-events: stroke;
+  }
+  #hit:focus-visible {
+    outline: none;
+    stroke: #254fff33;
+  }
+  .driver,
+  #probe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .driver:before,
+  #probe:before {
+    content: "";
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--paint);
+    width: clamp(8px, 1vw, 16px);
+    aspect-ratio: 1;
+    border: 2px solid var(--track-halo);
+    box-shadow: 0 1px 5px #14296245;
+  }
+  .driver span,
+  #probe span {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 13px));
+    color: white;
+    background: #101b32;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font: 800 clamp(12px, 1vw, 13px) Manrope;
+    white-space: nowrap;
+  }
+  .driver span:after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 8px;
+    width: 2px;
+    background: var(--paint);
+  }
+  #probe {
+    --paint: var(--surface);
+    z-index: 3;
+  }
+  #probe:before {
+    border: 3px solid var(--blue);
+    box-shadow: 0 0 0 7px #254fff24;
+  }
+  #probe span {
+    color: var(--on-fill);
+    background: var(--blue-fill);
+    transform: translate(-50%, 15px);
+  }
+  .c-replay {
+    position: absolute;
+    z-index: 4;
+    left: 16%;
+    bottom: 4%;
+    display: grid;
+    gap: 8px;
+  }
+  #play {
+    border: 1px solid var(--control-line);
+    color: var(--control-ink);
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  #play:hover {
+    background: var(--blue-fill);
+    color: var(--on-fill);
+  }
+  #play svg {
+    width: 16px;
+    fill: currentColor;
+  }
+  .caption {
+    display: grid;
+    justify-items: start;
+    gap: 2px;
+    font-size: clamp(13px, 1.1vw, 15px);
+    letter-spacing: -0.025em;
+  }
+  .caption small {
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .caption .icon {
+    color: var(--blue);
+  }
+  #trails {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #play {
+      transition:
+        background 0.2s,
+        color 0.2s,
+        scale 0.4s var(--spring);
+    }
+    #play:active {
+      scale: 0.96;
+      transition:
+        background 0.2s,
+        color 0.2s,
+        scale 0.1s var(--ease-press);
+    }
+  }
+  @media (max-width: 850px) {
+    .stage {
+      width: 74%;
+    }
+  }
+  @media (max-width: 620px) {
+    .stage {
+      position: relative;
+      width: 124%;
+      right: 12%;
+      transform: none;
+      display: block;
+      margin: -6% 0 -4%;
+    }
+    .stage {
+      margin-bottom: 0;
+    }
+    .c-replay {
+      left: 11%;
+      bottom: 0;
+    }
+  }
+}
+[data-theme="dark"] {
+  /* Light ring so dark car paints stay visible on the night track */
+  .c-portfolio .driver:before {
+    border-color: var(--ink);
+  }
+  .c-portfolio .stage:not(.night) .map use:nth-of-type(3) {
+    filter: drop-shadow(0 0 5px #3159ffb3);
+  }
+}

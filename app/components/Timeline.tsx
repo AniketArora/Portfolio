@@ -1,0 +1,100 @@
+"use client";
+import { useEffect, type RefObject } from "react";
+
+export function useTimeline(root: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const portfolio = root.current!;
+    const history = portfolio.querySelector<HTMLElement>("#history")!;
+    const roles = Array.from(history.querySelectorAll("details"));
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const buttons = Array.from(
+      portfolio.querySelectorAll<HTMLButtonElement>(".skills button"),
+    );
+    const groups = buttons.map((button) => {
+      const ids = button.getAttribute("aria-controls")!.split(" ");
+      return { button, matches: roles.filter((role) => ids.includes(role.id)) };
+    });
+    const controller = new AbortController();
+    const { signal } = controller;
+    groups.forEach(({ button, matches }) =>
+      button.addEventListener(
+        "click",
+        () => {
+          const collapse =
+            matches.every((role) => role.open) &&
+            roles.every((role) => !role.open || matches.includes(role));
+          roles.forEach((role) => {
+            role.open = !collapse && matches.includes(role);
+          });
+          if (collapse) return;
+          matches[0].scrollIntoView({ block: "nearest" });
+          if (reduced.matches) return;
+          roles.forEach((role) => role.classList.remove("pulse"));
+          // Restart the ring even when the same chip is clicked again quickly.
+          history.getBoundingClientRect();
+          matches.forEach((role, i) => {
+            role.style.setProperty("--pulse-delay", i * 60 + "ms");
+            role.classList.add("pulse");
+          });
+        },
+        { signal },
+      ),
+    );
+    roles.forEach((role) => {
+      role.addEventListener("toggle", schedule, { signal });
+      role.addEventListener(
+        "animationend",
+        (event) => {
+          if (event.animationName === "role-pulse")
+            role.classList.remove("pulse");
+        },
+        { signal },
+      );
+    });
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const rect = history.getBoundingClientRect();
+      const threshold = innerHeight * 0.77;
+      const progress = reduced.matches
+        ? 1
+        : Math.max(0, Math.min(1, (threshold - rect.top) / rect.height));
+      const active = roles.map(
+        (el) => reduced.matches || el.getBoundingClientRect().top < threshold,
+      );
+      const current = roles.findIndex((role) => role.open);
+      const focus =
+        current >= 0 ? current : reduced.matches ? 0 : active.lastIndexOf(true);
+      groups.forEach(({ button, matches }) => {
+        const selected = roles.every(
+          (role) => role.open === matches.includes(role),
+        );
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      roles.forEach((role, i) => role.classList.toggle("current", i === focus));
+      history.style.setProperty("--progress", progress * 100 + "%");
+      roles.forEach((role, i) => role.classList.toggle("reached", active[i]));
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    const observe = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting)
+        window.addEventListener("scroll", schedule, { passive: true });
+      else window.removeEventListener("scroll", schedule);
+      schedule();
+    });
+    observe.observe(history);
+    const resize = new ResizeObserver(schedule);
+    resize.observe(history);
+    reduced.addEventListener("change", schedule);
+    return () => {
+      controller.abort();
+      observe.disconnect();
+      resize.disconnect();
+      reduced.removeEventListener("change", schedule);
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [root]);
+}

@@ -1,11 +1,30 @@
+const resumeCache = "public, max-age=0, must-revalidate";
+const resumeCanonical = '<https://aniketarora.be/resume.pdf>; rel="canonical"';
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  async rewrites() {
+  async headers() {
+    return [
+      {
+        source: "/resume.pdf",
+        headers: [
+          { key: "Cache-Control", value: resumeCache },
+          { key: "Link", value: resumeCanonical }
+        ]
+      },
+      {
+        source: "/resume",
+        headers: [{ key: "Cache-Control", value: resumeCache }]
+      }
+    ];
+  },
+  async redirects() {
     return [
       {
         source: "/resume",
-        destination: "/resume.pdf"
+        destination: "/resume.pdf",
+        permanent: true
       }
     ];
   }
