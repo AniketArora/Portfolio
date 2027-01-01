@@ -259,3 +259,19 @@ test("featured previews open project details", async ({ page }) => {
     await page.goBack();
   }
 });
+
+test("security.txt is plain text and renewed before it expires", async ({
+  request,
+}) => {
+  const response = await request.get("/.well-known/security.txt");
+  expect(response.headers()["content-type"]).toMatch(
+    /^text\/plain; charset=utf-8$/i,
+  );
+  const expires = (await response.text()).match(/^Expires: (.+)$/m)?.[1];
+  const ahead = Date.parse(expires ?? "") - Date.now();
+  const day = 86_400_000;
+  // RFC 9116 wants Expires less than a year ahead. Failing a month early
+  // leaves time to renew it.
+  expect(ahead).toBeGreaterThan(30 * day);
+  expect(ahead).toBeLessThan(365 * day);
+});
