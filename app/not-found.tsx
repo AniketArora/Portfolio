@@ -34,7 +34,7 @@ export default function NotFound() {
         <style
           dangerouslySetInnerHTML={{
             __html:
-              "body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"
+              "body{color:var(--ink);background:var(--bg);margin:0}.next-error-h1{border-right:1px solid var(--line-strong)}"
           }}
         />
         <h1

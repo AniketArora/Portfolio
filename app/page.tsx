@@ -1,497 +1,324 @@
-import type { Metadata } from "next";
+import { Portrait, Keyword } from "./components/About";
+import { ViewTransition } from "react";
+import { email, emailLink } from "../lib/site";
+import "../css/portfolio.css";
+import { getProject } from "../lib/projects";
 import Image from "next/image";
-import NavToggle from "./components/NavToggle";
-import ScrollNavbar from "./components/ScrollNavbar";
-import { featuredProjects, otherProjects } from "../lib/projects";
-import { indexableRobots } from "../lib/site";
-
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/"
-  },
-  robots: indexableRobots
-};
-
-const GithubIcon = ({ size }: { size: number }) => (
-  <svg className="c-project__link" xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24">
-    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-  </svg>
-);
-
-const FolderIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    xmlnsXlink="http://www.w3.org/1999/xlink"
-    width="40"
-    height="40"
-    viewBox="0 0 40 40"
-  >
-    <g data-name="Mask Group 2" transform="translate(-448 -3528)" clipPath="url(#clip-path)">
-      <path
-        d="M36.667,6.667H19.517l-3.1-3.083a.833.833,0,0,0-.583-.25H3.333A3.333,3.333,0,0,0,0,6.667V33.333a3.333,3.333,0,0,0,3.333,3.333H36.667A3.333,3.333,0,0,0,40,33.333V10A3.333,3.333,0,0,0,36.667,6.667Z"
-        transform="translate(448 3528)"
-        fill="#1d3f4e"
-      />
-    </g>
-  </svg>
-);
-
-const aboutHighlights = [
-  "Consulting",
-  "Generative AI",
-  "Large Language Models (LLMs)",
-  "Machine Learning & Deep Learning"
-];
-
-const experienceItems = [
-  {
-    company: "IBM Consulting",
-    roles: [
-      "Senior Data Scientist - Jan 2025 - Present · Brussels, Belgium",
-      "Data Scientist - Apr 2022 - Dec 2024 · Brussels, Belgium",
-      "Junior DevOps Engineer - Sep 2021 - Apr 2022 · Brussels, Belgium",
-      "Automation Intern - Feb 2021 - Sep 2021 · Brussels, Belgium"
-    ]
-  },
-  {
-    company: "JD Systems BVBA",
-    roles: ["Intern - Mar 2018 · Menen, Belgium"]
-  }
-];
-
-const educationItems = [
-  "Howest - Bachelor's degree, New Media & Communication Technology (NMCT) · 2018 - 2021",
-  "Guldensporencollege Kaai - Informaticabeheer · 2016 - 2018",
-  "Spes Nostra Heule - Handel · 2012 - 2016"
-];
-
+import Link from "next/link";
+import Location from "./components/Location";
+import Navigation from "./components/Navigation";
+import RaceReplay from "./components/RaceReplay";
+import RacePreview from "./components/RacePreview";
+import WorkoutPreview from "./components/WorkoutPreview";
+import WorkReveal from "./components/WorkReveal";
+import Impact from "./components/Impact";
+import CopyEmail from "./components/CopyEmail";
+import Portfolio from "./components/Portfolio";
 export default function HomePage() {
+  const pitWall = getProject("pit-wall")!;
+  const apollo = getProject("apollo-fitness")!;
   return (
-    <>
-      <ScrollNavbar />
+    <Portfolio>
       <a className="c-skip" href="#content">
         Skip to content
       </a>
-      <nav className="c-header" id="top">
-        <div className="c-header__logo">
-          <a href="#top" aria-label="A. Aniket Arora">
-            <svg
-              className="c-logo"
-              xmlns="http://www.w3.org/2000/svg"
-              width="80"
-              height="80"
-              viewBox="0 0 80 80"
-            >
-              <text id="A." fontSize="80" fontWeight="500">
-                <tspan x="0" y="62">
-                  A.
-                </tspan>
-              </text>
-            </svg>
-          </a>
-        </div>
-
-        <NavToggle />
-
-        <div className="c-header__nav" id="site-menu">
-          <a className="c-nav__item" href="#About">
-            About
-          </a>
-          <a className="c-nav__item" href="#Projects">
-            Projects
-          </a>
-          <a className="c-nav__item" href="#Contact">
-            Contact
-          </a>
-          <a className="c-nav__item c-nav__item--button" href="/resume.pdf">
-            Resume
-          </a>
-          <a className="c-nav__item c-nav__item--social" href="https://www.linkedin.com/in/aniket-arora/">
-            LinkedIn
-          </a>
-          <a className="c-nav__item c-nav__item--social" href="https://github.com/AniketArora">
-            GitHub
-          </a>
-          <a className="c-nav__item c-nav__item--social" href="https://x.com/AniketArora_1">
-            X
-          </a>
-          <div className="c-nav__line"></div>
-        </div>
-
-        <div className="c-left__content">
-          <a
-            className="c-left__item"
-            href="https://www.linkedin.com/in/aniket-arora/"
-            aria-label="Visit LinkedIn profile"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="39.771"
-              height="40"
-              viewBox="0 0 39.771 40"
-            >
-              <g id="Group_3" data-name="Group 3" transform="translate(-807.349 -633.073)">
-                <path
-                  id="Path_259"
-                  data-name="Path 259"
-                  d="M844.149,633.073a2.9,2.9,0,0,1,2.1.845,2.742,2.742,0,0,1,.869,2.034v34.286a2.664,2.664,0,0,1-.869,2.011,2.893,2.893,0,0,1-2.057.824h-33.92a2.884,2.884,0,0,1-2.057-.824,2.66,2.66,0,0,1-.869-2.011V635.952a2.738,2.738,0,0,1,.869-2.034,2.9,2.9,0,0,1,2.1-.845h33.828Zm-25.28,12.09a3.2,3.2,0,0,0,0-4.48,3.322,3.322,0,0,0-2.423-.89,3.405,3.405,0,0,0-2.446.89,2.963,2.963,0,0,0-.937,2.24,3,3,0,0,0,.914,2.24,3.257,3.257,0,0,0,2.377.891h.046A3.376,3.376,0,0,0,818.869,645.163Zm.549,3.361h-5.989v18.057h5.989Zm21.623,7.68a8.758,8.758,0,0,0-1.966-6.125,7.1,7.1,0,0,0-8.549-.961,7.079,7.079,0,0,0-1.783,1.967v-2.56h-5.989q.045,1.051,0,9.646v8.41h5.989v-10.1a4.491,4.491,0,0,1,.183-1.463,3.642,3.642,0,0,1,1.1-1.507,3.037,3.037,0,0,1,2.011-.687,2.635,2.635,0,0,1,2.331,1.143,5.33,5.33,0,0,1,.686,2.927v9.69h5.989Z"
-                />
-              </g>
-            </svg>
-          </a>
-
-          <a className="c-left__item" href="https://github.com/AniketArora" aria-label="Visit GitHub profile">
-            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-            </svg>
-          </a>
-
-          <a className="c-left__item" href="https://x.com/AniketArora_1" aria-label="Visit X profile">
-            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.504 11.24h-6.657l-5.213-6.817-5.96 6.817H1.69l7.73-8.84L1.216 2.25h6.822l4.713 6.231L18.244 2.25zm-1.16 17.52h1.833L6.362 4.128H4.397l12.687 15.642z" />
-            </svg>
-          </a>
-
-          <div className="c-left__line"></div>
-        </div>
-      </nav>
-
-      <main id="content">
-      <header className="o-container">
-        <div className="c-top">
-          <div className="c-top__background-image">
-            <div className="c-top__background">
-              <Image
-                src="/assets/images/Background_33.webp"
-                alt=""
-                fill
-                priority
-                fetchPriority="high"
-                sizes="100vw"
-              />
-            </div>
-            <div className="c-top__overlay"></div>
-          </div>
-          <div
-            className="c-top__content"
-          >
-            <div className="c-top__left">
-              <Image
-                className="c-top__face"
-                src="/assets/images/Face_Blob_50.png"
-                alt="Portrait of Aniket Arora"
-                width={1179}
-                height={1378}
-                loading="eager"
-              />
-            </div>
-            <div className="c-top__right">
-              <div className="c-top__text">Hi, my name is.</div>
-              <h1 className="c-top__name">Aniket Arora.</h1>
-              <div className="c-top__text">And I&apos;m a Senior Data Scientist.</div>
-            </div>
-          </div>
-        </div>
+      <header className="c-header">
+        <Navigation />
       </header>
-
-      <div className="o-container c-container__content">
-        <div className="c-content">
-          <section
-            className="c-content__about"
-          >
-            <div className="c-content__left">
-              <div className="c-content__title">
-                <h2 className="c-content__name" id="About">
-                  About.
-                </h2>
-                <div className="c-content__line"></div>
-              </div>
-              <p className="c-about">
-                Hello, my name is <span>Aniket Arora</span>. I&apos;m a <span>Senior Data Scientist</span> at{" "}
-                <span>IBM Consulting</span> in <span>Belgium</span>. As a data scientist with a focus on{" "}
-                <span>Generative AI</span>, I transform complex data into actionable insights that drive innovation
-                and business growth. My expertise in <span>machine learning</span>, <span>deep learning</span>, and{" "}
-                <span>statistical analysis</span> helps me build intelligent, data-driven solutions across industries.
-                I&apos;m committed to continuous learning and exploring new methods and applications in Generative AI to
-                unlock transformative potential.
-              </p>
-              <article className="c-about__list">
-                <ul className="c-list c-list--grid">
-                  {aboutHighlights.map((item) => (
-                    <li key={item}>
-                      <h3>{item}</h3>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </div>
-            <div
-              className="c-content__right"
-            >
-              <Image
-                src="/assets/images/undraw_programming_2svr.svg"
-                alt="Programming illustration"
-                width={544}
-                height={290}
-                unoptimized
-              />
-            </div>
-          </section>
-          <section
-            className="c-content__projects c-content__experience"
-          >
-            <div className="c-projects__title">
-              <div className="c-content__left">
-                <div className="c-content__empty"></div>
-              </div>
-              <div className="c-content__right">
-                <div className="c-content__title">
-                  <div className="c-content__line"></div>
-                  <h2 className="c-content__name" id="Experience">
-                    Experience.
-                  </h2>
-                </div>
-              </div>
-            </div>
-            <div className="c-experience__layout">
-              <div className="c-experience__text">
-                {experienceItems.map((experience) => (
-                  <div key={experience.company}>
-                    <h3>{experience.company}</h3>
-                    <ul className="c-list">
-                      {experience.roles.map((role) => {
-                        const splitAt = role.indexOf(" - ");
-                        const title = splitAt === -1 ? role : role.slice(0, splitAt);
-                        const meta = splitAt === -1 ? "" : role.slice(splitAt + 3);
-                        return (
-                          <li key={role}>
-                            <h4>
-                              {title}
-                              {meta ? <span className="c-experience__meta">{meta}</span> : null}
-                            </h4>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              <div className="c-experience__art">
-                <Image
-                  className="c-experience__svg"
-                  src="/assets/images/undraw_my-resume_etai.svg"
-                  alt="Resume illustration"
-                  width={492}
-                  height={800}
-                  unoptimized
-                />
-              </div>
-            </div>
-          </section>
-
-          <section
-            className="c-content__projects c-content__education"
-          >
-            <div className="c-education__layout">
-              <div className="c-education__text">
-                <div className="c-content__title">
-                  <h2 className="c-content__name" id="Education">
-                    Education.
-                  </h2>
-                  <div className="c-content__line"></div>
-                </div>
-                <ul className="c-list">
-                  {educationItems.map((item) => (
-                    <li key={item}>
-                      <h3>{item}</h3>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="c-education__art">
-                <Image
-                  className="c-education__svg"
-                  src="/assets/images/undraw_education_3vwh.svg"
-                  alt="Education illustration"
-                  width={744}
-                  height={539}
-                  unoptimized
-                />
-              </div>
-            </div>
-          </section>
-
-          <section className="c-content__projects">
-            <div
-              className="c-projects__title"
-            >
-              <div className="c-content__left">
-                <div className="c-content__empty"></div>
-              </div>
-              <div className="c-content__right">
-                <div className="c-content__title">
-                  <div className="c-content__line"></div>
-                  <h2 className="c-content__name" id="Projects">
-                    Projects.
-                  </h2>
-                </div>
-              </div>
-            </div>
-            {featuredProjects().map((project) => {
-              const projectImage = project.image ? (
-                <div className="c-project__img">
-                  <Image
-                    className={project.home.imageClass}
-                    src={project.image.src}
-                    alt={project.image.alt}
-                    width={project.image.width}
-                    height={project.image.height}
-                    sizes="(max-width: 991px) 100vw, 50vw"
-                  />
-                </div>
-              ) : null;
-              const projectContent = (
-                <div className="c-project__content">
-                  <div className="c-project__label">Featured</div>
-                  <h3 className="c-project__name">
-                    <a className="c-project__page" href={`/projects/${project.slug}`}>
-                      {project.title}
-                    </a>
-                  </h3>
-                  <p className="c-project__details">{project.summary}</p>
-                  <p className="c-project__labels">{project.labels}</p>
-                  {project.githubUrl || project.liveUrl ? (
-                    <div className="c-project__links">
-                      {project.slug === "pit-wall" && project.liveUrl ? (
-                        <a
-                          className="c-project__live"
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Visit Pit Wall live site"
-                        >
-                          Live site
-                          <svg
-                            className="c-project__live-arrow"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            width="16"
-                            height="16"
-                            fill="currentColor"
-                            aria-hidden="true"
-                            focusable="false"
-                          >
-                            <path d="M10.5 2.5h11v11h-3v-5.88L4.62 21.5 2.5 19.38 16.38 5.5H10.5z" />
-                          </svg>
-                        </a>
-                      ) : null}
-                      {project.githubUrl && project.githubLabel ? (
-                        <a className="c-project__icon" href={project.githubUrl} aria-label={project.githubLabel}>
-                          <GithubIcon size={40} />
-                        </a>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-              );
-              return (
-                <article key={project.slug} className={`c-content__project__${project.home.layout}`}>
-                  {project.home.layout === "Right" ? (
-                    <>
-                      {projectImage}
-                      {projectContent}
-                    </>
-                  ) : (
-                    <>
-                      {projectContent}
-                      {projectImage}
-                    </>
-                  )}
-                </article>
-              );
-            })}
-          </section>
-          <section className="c-content__other">
-            <div
-              className="c-content__left"
-            >
-              <div className="c-content__title">
-                <h2 className="c-content__name" id="OtherProjects">
-                  Other Projects.
-                </h2>
-                <div className="c-content__line"></div>
-              </div>
-            </div>
-
-            <div className="c-content__grid">
-              {otherProjects().map((project) => (
-                <article key={project.slug} className="c-content__cube u-x-span-1-bp3">
-                  <div className="c-cube__icons">
-                    <div className="c-cube__folder">
-                      <FolderIcon />
-                    </div>
-                    {project.githubUrl && project.githubLabel ? (
-                      <div className="c-cube__github">
-                        <a className="c-project__icon" href={project.githubUrl} aria-label={project.githubLabel}>
-                          <GithubIcon size={32} />
-                        </a>
-                      </div>
-                    ) : null}
-                  </div>
-                  <h3 className="c-cube__title">
-                    <a className="c-project__page" href={`/projects/${project.slug}`}>
-                      {project.title}
-                    </a>
-                  </h3>
-                  <p className="c-cube__text">{project.summary}</p>
-                  <p className="c-cube__labels">{project.labels}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <div
-            className="c-content__button"
-          >
-            <a className="c-content__timeline" href="#Experience">
-              Timeline
+      <section id="content" className="hero">
+        <span className="legacy-anchor" id="top" aria-hidden="true" />
+        <article>
+          <Location />
+          <h1>
+            <span>Aniket</span>{" "}
+            <span>
+              Arora<em>.</em>
+            </span>
+          </h1>
+          <p>
+            <b>Senior Data Scientist at IBM.</b>
+            <br />I work on financial forecasting. My{" "}
+            <Link className="hero-result" href="/projects/data-pipelines">
+              Python pipelines
+            </Link>{" "}
+            cut extraction time from over an hour to 10–15 minutes.
+          </p>
+          <a className="work-cta" href="#work">View my work</a>
+        </article>
+        <RaceReplay liveUrl={pitWall.liveUrl!} />
+      </section>
+      <section className="split" id="about">
+        <span className="legacy-anchor" id="About" aria-hidden="true" />
+        <div>
+          <h2>
+            About me<em>.</em>
+          </h2>
+          <p>
+            I joined IBM in Brussels as an automation intern. Moving through
+            DevOps into data science, I learned to map cell tower data to tell a
+            network outage from a cluster of faulty devices.
+          </p>
+          <p>
+            Today I work on <Keyword />. Outside work, two questions
+            keep me building. When should a driver pit? And what workout fits
+            the time I have today? My <Keyword race /> dashboard Pit Wall and Apollo Fitness grew out of those
+            interests.
+          </p>
+          <div className="links">
+            <a href="/resume.pdf">
+              <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
+                <path d="M5 3h10l4 4v14H5zM14 3v6h5M9 13h6m-6 4h6" />
+              </svg>{" "}
+              Read my résumé
             </a>
           </div>
-
-          <footer className="c-content__contact">
-            <div
-              className="c-contact__title"
-              id="Contact"
-            >
-              <div className="c-content__line c-title__left"></div>
-              <div className="c-title__text">Satisfied?</div>
-              <div className="c-content__line c-title__right"></div>
-            </div>
-
-            <h2
-              className="c-content__head"
-            >
-              Get In Touch.
-            </h2>
-
-            <p
-              className="c-content__text"
-            >
-              I&apos;m always open to connecting about data science, Generative AI, and consulting opportunities. If you have
-              a project or collaboration in mind, feel free to mail me and I will get back as soon as possible!
-            </p>
-
-            <div
-              className="c-content__button"
-            >
-              <a className="c-content__contact" href="mailto:arora.aniket@hotmail.com">
-                Contact
-              </a>
-            </div>
-          </footer>
         </div>
-      </div>
-      </main>
-    </>
+        <Portrait>
+          <Image
+            alt="Aniket Arora"
+            src="/assets/images/Face_Blob_50.webp"
+            width={1179}
+            height={1378}
+            unoptimized
+          />
+          <Image
+            alt=""
+            src="/assets/images/Face_Blob_50.webp"
+            width={1179}
+            height={1378}
+            unoptimized
+          />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 540 632"
+            className="portrait-blob"
+          >
+            <path
+              d="M24 396 C22 325 40 286 99 264 L120 255 Q124 268 133 278 C138 303 140 326 154 346 Q132 343 123 351 L111 361 Q89 364 81 370 Q66 373 54 382 Z
+M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 355 C432 345 429 346 399 340 Q385 337 386 328 Q387 318 379 317 L384 279 Q399 277 400 262 Q407 234 403 208 Q408 167 394 169 Z"
+            />
+          </svg>
+        </Portrait>
+      </section>
+      <section className="work" id="work">
+        <span className="legacy-anchor" id="OtherProjects" aria-hidden="true" />
+        <span className="legacy-anchor" id="Projects" aria-hidden="true" />
+        <WorkReveal />
+        <div className="work-heading">
+          <h2>
+            Selected work<em>.</em>
+          </h2>
+          <Link href="/projects">
+            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+            </svg>
+            All projects
+          </Link>
+        </div>
+        <div className="grid">
+          <div>
+            <ViewTransition name="art-pit-wall">
+              <div className="art">
+                <Image
+                  src={pitWall.image!.src}
+                  alt=""
+                  width={1284}
+                  height={738}
+                  unoptimized
+                />
+                <Link
+                  href="/projects/pit-wall"
+                  aria-label="View Pit Wall"
+                  tabIndex={-1}
+                />
+                <RacePreview />
+              </div>
+            </ViewTransition>
+            <div className="row">
+              <ViewTransition name="title-pit-wall">
+                <h3>
+                  <Link href="/projects/pit-wall" tabIndex={-1}>
+                    {pitWall.title}
+                  </Link>
+                </h3>
+              </ViewTransition>
+              <small
+                className={pitWall.liveUrl ? "c-tag c-tag--live" : "c-tag"}
+              >
+                {pitWall.liveUrl ? "Live" : "Prototype"}
+              </small>
+            </div>
+            <p>
+              A Formula 1 dashboard for exploring race results and strategy.
+            </p>
+            <Link className="case-link" href="/projects/pit-wall">
+              Explore Pit Wall
+            </Link>
+          </div>
+          <div>
+            <WorkoutPreview />
+            <div className="row">
+              <ViewTransition name="title-apollo-fitness">
+                <h3>
+                  <Link href="/projects/apollo-fitness" tabIndex={-1}>
+                    {apollo.title}
+                  </Link>
+                </h3>
+              </ViewTransition>
+              <small className="c-tag">Prototype</small>
+            </div>
+            <p>
+              An AI fitness assistant that adapts workouts and meals to personal
+              preferences.
+            </p>
+            <Link className="case-link" href="/projects/apollo-fitness">
+              Explore Apollo Fitness
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <Impact />
+      <section className="split" id="experience">
+        <span className="legacy-anchor" id="Experience" aria-hidden="true" />
+        <div>
+          <h2>
+            Experience<em>.</em>
+          </h2>
+          <p>IBM Consulting, Brussels</p>
+          <div className="skills" role="group" aria-label="Explore career by skill">
+            <button aria-controls="intern">Automation</button>
+            <button aria-controls="devops">DevOps</button>
+            <button aria-controls="scientist senior">Data science</button>
+            <button aria-controls="senior">Forecasting</button>
+          </div>
+        </div>
+        <div id="history">
+          <details id="senior">
+            <summary>
+              <small>Jan 2025 – present</small>Senior Data Scientist
+            </summary>
+            <div className="disclosure-body">
+              <p>
+                I build Python data pipelines and work on forecasting and
+                scenario analysis with Prophet, Snowflake and Azure.
+              </p>
+              <div className="role-tools">Prophet · Python · Azure · Snowflake</div>
+              <Link href="/projects/financial-forecasting">Forecasting</Link>
+              <Link href="/projects/data-pipelines">Data pipelines</Link>
+            </div>
+          </details>
+          <details id="scientist">
+            <summary>
+              <small>Apr 2022 – Dec 2024</small>Data Scientist
+            </summary>
+            <div className="disclosure-body">
+              <p>
+                I mapped network issues with Plotly and built investigation
+                notebooks adopted by a team of six to seven people.
+              </p>
+              <div className="role-tools">Plotly · XGBoost · Python</div>
+              <Link href="/projects/geospatial-analysis">Network maps</Link>
+              <Link href="/projects/predictive-maintenance">Maintenance</Link>
+            </div>
+          </details>
+          <details id="devops">
+            <summary>
+              <small>Sep 2021 – Apr 2022</small>Junior DevOps Engineer
+            </summary>
+            <div className="disclosure-body">
+              <p>
+                I improved a client’s GitLab setup and built an Angular
+                prototype to demonstrate development guidelines.
+              </p>
+              <div className="role-tools">GitLab · Angular</div>
+            </div>
+          </details>
+          <details id="intern">
+            <summary>
+              <small>Feb – Sep 2021</small>Automation Intern
+            </summary>
+            <div className="disclosure-body">
+              <p>
+                I automated internal processes, evaluated robotic process
+                automation tools and wrote training material for teams adopting
+                them.
+              </p>
+              <div className="role-tools">Robotic process automation</div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section className="split" id="beyond">
+        <span className="legacy-anchor" id="Education" aria-hidden="true" />
+        <h2>
+          Beyond work<em>.</em>
+        </h2>{" "}
+        <ul className="notes">
+          <li>
+            <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
+              <path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v8" />
+            </svg>
+            <div>
+              <h3>Guest lecturer at Howest</h3>
+              <p>
+                In 2025, I returned to my university to teach students and
+                industry professionals about retrieval, AI agents and
+                responsible AI.
+              </p>
+            </div>
+          </li>
+          <li>
+            <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
+              <path d="M7 3h10v5a5 5 0 0 1-10 0zM7 5H3q0 6 5 6m9-6h4q0 6-5 6m-4 2v7m-5 1h10" />
+            </svg>
+            <div>
+              <h3>Third place at a 2025 hackathon</h3>
+              <p>
+                In three days, our team built a prototype with IBM watsonx to
+                help advisers navigate dispute resolution.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section id="contact" className="contact">
+        <span className="legacy-anchor" id="Contact" aria-hidden="true" />
+        <h2>
+          Get in touch<em>.</em>
+        </h2>
+        <p>Working on a data product or curious about one of mine?</p>
+        <div className="email-row">
+          <a href={emailLink}>
+            <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
+              <path d="M3 5h18v14H3z" />
+              <path className="flap" d="M3 6l9 7 9-7" />
+            </svg>{" "}
+            {email}
+          </a>
+          <CopyEmail email={email} />
+        </div>
+      </section>
+      <footer>
+        <span>Aniket Arora · Brussels</span>
+        <a href="https://github.com/AniketArora">
+          GitHub{" "}
+          <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
+            <path d="M9 22v-4c-4 1-4-2-6-2m12 6v-4c0-1-.3-1.6-1-2 4-.5 7-2 7-7 0-1.4-.5-2.7-1.5-3.7.3-1 .3-2.3-.1-3.3-1.7 0-3.3.8-4.1 1.5a14 14 0 0 0-6.6 0C8 2.8 6.4 2 4.6 2c-.4 1-.4 2.3-.1 3.3A5.2 5.2 0 0 0 3 9c0 5 3 6.5 7 7-.7.4-1 1.1-1 2" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/aniket-arora/">
+          LinkedIn{" "}
+          <svg aria-hidden="true" className="icon" viewBox="0 0 24 24">
+            <path d="M3 9h4v12H3zM11 9h3.5v1.7C17 7 21 9 21 13v8h-4v-7q0-3-2.5 0v7H11zM7 4.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0" />
+          </svg>
+        </a>
+        <a className="top" href="#content" aria-label="Back to top">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="icon">
+            <path d="M4 4h16M6 14l6-6 6 6M12 9v12" />
+          </svg>
+        </a>
+      </footer>
+    </Portfolio>
   );
 }

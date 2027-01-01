@@ -1,4 +1,7 @@
+# Renew Expires before 1 December each year, keeping it less than a year
+# ahead (RFC 9116). The test "security.txt is plain text and renewed
+# before it expires" fails from 30 days before expiry.
 Contact: mailto:arora.aniket@hotmail.com
-Expires: 2027-12-01T00:00:00Z
+Expires: 2027-12-31T00:00:00Z
 Canonical: https://aniketarora.be/.well-known/security.txt
 Preferred-Languages: en

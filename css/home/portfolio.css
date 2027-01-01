@@ -1,0 +1,399 @@
+.c-portfolio {
+  font:
+    500 15px Manrope,
+    Arial,
+    sans-serif;
+  overflow: clip;
+  span {
+    color: inherit;
+  }
+  li {
+    margin: 0;
+    background: none;
+  }
+  h2,
+  h3 {
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  a:visited,
+  a:active {
+    color: inherit;
+  }
+  img {
+    max-width: none;
+  }
+  section,
+  nav,
+  footer {
+    width: 89%;
+    max-width: 1220px;
+    margin: auto;
+  }
+  nav,
+  footer,
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover,
+  summary:hover {
+    color: var(--blue);
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  em {
+    color: var(--blue);
+    font-style: normal;
+  }
+  small {
+    display: block;
+    color: var(--subtle);
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  h2 {
+    font-size: clamp(32px, 3.8vw, 52px);
+    letter-spacing: -0.065em;
+    font-weight: 750;
+  }
+  h3 {
+    font-size: 24px;
+    letter-spacing: -0.05em;
+  }
+  .grid p,
+  details p {
+    color: var(--copy);
+    line-height: 1.65;
+  }
+  footer {
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.13em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  nav a,
+  .links a,
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .links a,
+  footer a:not(.top) {
+    min-height: 32px;
+    padding-block: 8px;
+    margin-block: -8px;
+  }
+  nav a svg,
+  footer a svg {
+    order: -1;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7%;
+    align-items: start;
+    padding: clamp(40px, 5vw, 76px) 0;
+  }
+  #about {
+    align-items: center;
+  }
+  @media (min-width: 621px) {
+    #experience > div:first-of-type,
+    #beyond > h2 {
+      position: sticky;
+      top: calc(var(--nav-height) + 24px);
+    }
+  }
+  .split p,
+  .contact p {
+    line-height: 1.65;
+    color: var(--copy);
+    max-width: 48ch;
+    margin-top: 12px;
+  }
+  .kicker svg,
+  .notes svg {
+    font-size: 21px;
+  }
+  .links {
+    margin-top: 24px;
+    font-weight: 750;
+    color: var(--blue);
+  }
+  .contact {
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+  }
+  .contact a {
+    font-size: clamp(18px, 2.4vw, 32px);
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: -0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .contact a:hover,
+  .links a:hover {
+    text-decoration: underline;
+  }
+  footer span {
+    margin-right: auto;
+  }
+  section,
+  .impact {
+    scroll-margin-top: 84px;
+  }
+  #about,
+  #beyond {
+    border-top: 1px solid var(--line);
+  }
+  #choices button[aria-pressed="true"],
+  #choices button:hover {
+    background: var(--deep-chip);
+    color: #122754;
+  }
+  .flap {
+    transform-origin: 50% 25%;
+  }
+  @media (max-width: 850px) {
+    .grid p,
+    details,
+    footer {
+      font-size: 13px;
+    }
+    .split {
+      gap: 5%;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 620px) {
+    footer {
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    footer span {
+      flex-basis: 100%;
+    }
+    footer .top {
+      margin-left: auto;
+    }
+    .split {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+  @media (max-width: 620px), (pointer: coarse) {
+    .links a,
+    footer a:not(.top) {
+      min-height: 44px;
+      padding-block: 12px;
+      margin-block: -12px;
+    }
+  }
+  /* Quiet underline shared by role project links and footer social links. */
+  #history a,
+  footer a:not(.top) {
+    position: relative;
+  }
+  #history a:after,
+  footer a:not(.top):after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% + 0.62em);
+    height: 2px;
+    border-radius: 1px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+  footer a:not(.top):after {
+    left: calc(1em + 8px);
+  }
+  #history a:focus-visible:after,
+  footer a:not(.top):focus-visible:after {
+    transform: none;
+  }
+  @media (hover: hover) {
+    #history a:hover:after,
+    footer a:not(.top):hover:after {
+      transform: none;
+    }
+  }
+  /* Copy email: the icon becomes a check and a note rises from the button. */
+  .copy {
+    position: relative;
+  }
+  .copy[data-state="copied"] {
+    color: var(--blue);
+  }
+  .copy .icon path {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .c-copy__check {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .copy[data-state="copied"] {
+    .c-copy__sheets {
+      opacity: 0;
+      scale: 0.8;
+    }
+    .c-copy__check {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+  .c-copy__note {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    width: max-content;
+    max-width: min(15rem, 80vw);
+    padding: 8px 8px;
+    border-radius: 8px;
+    background: var(--inverse);
+    color: var(--on-inverse);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-align: left;
+    pointer-events: none;
+    transform-origin: calc(100% - 21px) 100%;
+    opacity: 0;
+    scale: 0.9;
+  }
+  .copy:not([data-state="idle"]) .c-copy__note {
+    opacity: 1;
+    scale: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .c-copy__note {
+      transition:
+        opacity 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+        scale 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .copy:not([data-state="idle"]) .c-copy__note {
+      transition-duration: 0.2s;
+    }
+    .c-copy__sheets {
+      transition:
+        opacity 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.04s,
+        scale 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.04s;
+    }
+    .c-copy__check {
+      /* Fade the check out, then reset its stroke while invisible. */
+      transition:
+        opacity 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+        stroke-dashoffset 0s 0.1s;
+    }
+    .copy[data-state="copied"] {
+      .c-copy__sheets {
+        transition-duration: 0.12s;
+        transition-delay: 0s;
+      }
+      .c-copy__check {
+        transition:
+          opacity 0.06s linear,
+          stroke-dashoffset 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) 0.04s;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .art img,
+    .phone {
+      transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .art,
+    .mini,
+    .contact a,
+    #order b {
+      transition:
+        transform 0.32s ease,
+        width 0.3s,
+        clip-path 0.22s;
+    }
+    /* The one icon detail kept: the envelope flap opens on hover. */
+    .flap {
+      transition: transform 0.1s cubic-bezier(0.2, 0, 0, 1);
+    }
+    a:hover .flap {
+      transform: scaleY(-0.8);
+      transition-duration: 0.16s;
+    }
+    .contact a:hover {
+      text-decoration: none;
+    }
+    #history a:after,
+    footer a:not(.top):after {
+      transition: transform 0.11s cubic-bezier(0.2, 0, 0, 1);
+    }
+    #history a:is(:hover, :focus-visible):after,
+    footer a:not(.top):is(:hover, :focus-visible):after {
+      transition-duration: 0.16s;
+    }
+    #graphic.shown .bar,
+    #bars.active path {
+      animation: grow 0.75s both;
+    }
+    #bars.active path {
+      animation-name: rise;
+    }
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0.08);
+  }
+}
+.c-portfolio :focus-visible {
+  outline: 3px solid #3374ff;
+  outline-offset: 4px;
+}
+.c-portfolio .c-skip {
+  color: var(--on-inverse);
+}
+.c-portfolio .impact :focus-visible {
+  outline-color: white;
+}
+.c-portfolio section:has(> .legacy-anchor) {
+  position: relative;
+}
+.c-portfolio .legacy-anchor {
+  position: absolute;
+  inset: 0 auto auto 0;
+  scroll-margin-top: 84px;
+}

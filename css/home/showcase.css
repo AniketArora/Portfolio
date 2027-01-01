@@ -1,0 +1,469 @@
+.c-portfolio {
+  .work {
+    padding: 68px 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .art {
+    aspect-ratio: 1.46;
+    min-height: 256px;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    container-type: inline-size;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--art-pit);
+    isolation: isolate;
+  }
+  .art img {
+    position: absolute;
+    width: 88%;
+    top: 17%;
+    left: 10%;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px #00133e66;
+    transform: rotate(-5deg) scale(1.05);
+    filter: var(--art-dim);
+  }
+  .mint {
+    background: var(--art-mint);
+    touch-action: pan-y pinch-zoom;
+  }
+  .mint:before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 90%;
+    border: 1px solid #ffffff99;
+    transform: rotate(-34deg);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 16px #ffffff21,
+      0 0 0 32px #ffffff21,
+      0 0 0 48px #ffffff21,
+      0 0 0 64px #ffffff21;
+  }
+  .art > a {
+    position: absolute;
+    inset: 0;
+    outline-offset: -4px;
+  }
+  .phone,
+  .mini {
+    position: absolute;
+    pointer-events: none;
+    color: white;
+    font-size: clamp(12px, 3cqw, 16px);
+    font-variant-numeric: tabular-nums;
+  }
+  .art :is(button, input) {
+    pointer-events: auto;
+    cursor: pointer;
+    font-weight: 750;
+    border: 0;
+    border-radius: 2em;
+  }
+  .art :is(button, input):focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+  .phone {
+    background: #152321;
+    width: clamp(224px, 63%, 320px);
+    border: 0.52em solid #080f11;
+    box-shadow:
+      0 0 0 2px #637571,
+      0 1.6em 3em #234a3b88;
+    border-radius: 3em;
+    height: 145%;
+    top: 7%;
+    transform: rotate(6deg);
+    padding: 1em;
+  }
+  .phone:before {
+    content: "";
+    display: block;
+    width: 40%;
+    height: 0.9em;
+    background: #070909;
+    margin: auto auto 0.7em;
+    border-radius: 2em;
+  }
+  .phone b {
+    font-size: 1.3em;
+    letter-spacing: -0.04em;
+  }
+  .mint .apollo {
+    color: #cdff83;
+  }
+  .plan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #cdff83;
+    color: #10271f;
+    border-radius: 1.2em;
+    margin-top: 0.7em;
+    padding: 0.85em;
+    line-height: 1.55;
+  }
+  .progress-ring {
+    width: 3.5em;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    position: relative;
+  }
+  .progress-ring svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .mint button {
+    min-height: 40px;
+    padding: 0.5em 1em;
+    background: #152321;
+    color: #cdff83;
+  }
+  .mint .exercise {
+    position: absolute;
+    top: 36%;
+    inset-inline: 1em;
+    background: #324942;
+  }
+  .mint button:hover {
+    background: #465e53;
+  }
+  .plan-controls {
+    position: absolute;
+    inset: auto 4% 4%;
+    display: flex;
+    justify-content: space-between;
+    font-size: clamp(12px, 3cqw, 14px);
+  }
+  .plan-controls button {
+    box-shadow: 0 2px 10px #0e292733;
+    border: 1px solid #ffffff44;
+  }
+  .plan-controls button:first-child {
+    background: white;
+    color: #152321;
+  }
+  .row {
+    justify-content: space-between;
+    margin: 16px 0 8px;
+  }
+  .work {
+    border-top: 1px solid var(--line);
+    padding-top: 40px;
+  }
+  .row h3 a {
+    display: inline-block;
+  }
+  .row .c-tag {
+    flex: none;
+    margin: 0;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 2em;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .row .c-tag--live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-color: var(--success-line);
+    background: var(--success-tint);
+    color: var(--success);
+  }
+  .row .c-tag--live::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .mini {
+    bottom: 6%;
+    right: 5%;
+    width: clamp(244px, 75%, 384px);
+    border-radius: 1em;
+    background: #0d1832;
+    padding: 0.8em;
+    box-shadow: 0 6px 24px #10214942;
+  }
+  .race-display,
+  .race-views,
+  .race-lap {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+  }
+  .race-display {
+    margin: 0.8em 0;
+  }
+  .race-display svg {
+    width: 44%;
+  }
+  .race-views button {
+    flex: auto;
+    min-height: 32px;
+    background: transparent;
+    color: #e7efff;
+  }
+  .race-views button:hover,
+  .race-views button[aria-pressed="true"] {
+    background: #2b4887;
+  }
+  .race-lap {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .race-lap input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    accent-color: #9dbdff;
+  }
+  #order {
+    flex: 1;
+    position: relative;
+    height: 6em;
+  }
+  #order b {
+    position: absolute;
+    inset: 0 0 auto;
+    line-height: 2;
+    display: flex;
+    justify-content: space-between;
+  }
+  @media (max-width: 850px) {
+    .work {
+      padding: 48px 0;
+    }
+    .grid {
+      gap: 16px;
+    }
+  }
+  @media (max-width: 620px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+    .work {
+      padding-top: 28px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .progress-ring circle {
+      transition: stroke-dashoffset 0.4s var(--ease-change);
+    }
+    .mint .exercise {
+      transition:
+        scale 0.4s var(--spring),
+        background 0.16s var(--ease-press);
+    }
+    .mint .exercise:is(:active, [data-pressed]) {
+      scale: 0.96;
+      transition:
+        scale 0.1s var(--ease-press),
+        background 0.16s var(--ease-press);
+    }
+    .mint .exercise[data-pressed] {
+      background: #465e53;
+    }
+    .exercise .step {
+      display: inline-block;
+      animation: step-in 0.26s var(--ease-change);
+    }
+    .progress-ring[data-finished="true"] {
+      animation: plan-finished 0.55s ease-out;
+    }
+    .plan > div:first-child {
+      animation: plan-enter 0.25s ease-out;
+    }
+  }
+}
+.c-portfolio {
+  .work-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .work-heading a,
+  .case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue);
+    font-weight: 750;
+    min-height: 44px;
+  }
+  .case-link:hover,
+  .work-heading a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 620px) {
+    .work-heading a {
+      font-size: 13px;
+    }
+    .work-heading {
+      gap: 8px;
+    }
+    .work-heading h2 {
+      font-size: clamp(25px, 7vw, 32px);
+    }
+  }
+}
+@keyframes plan-finished {
+  50% {
+    transform: scale(1.16);
+    box-shadow: 0 0 0 5px #fff9;
+    border-radius: 50%;
+  }
+}
+@keyframes plan-enter {
+  from {
+    opacity: 0;
+    transform: translateX(10%);
+  }
+}
+@container (min-width: 500px) {
+  .c-portfolio .mini {
+    bottom: 4%;
+    font-size: 13px;
+    width: 56%;
+  }
+  .c-portfolio .race-display {
+    margin: 0.35em 0;
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0.35;
+    translate: 0 0.35em;
+  }
+}
+/* Selected work assembles as it scrolls into view, like the logo does on load.
+   app/components/WorkReveal.tsx arms cards below the fold with
+   data-reveal="ready" and flips them to "in" when they enter the screen.
+   Screen only: a printed page shows every card. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .c-portfolio .grid > div {
+    --stagger: 0s;
+    &[data-reveal="ready"] {
+      > :is(.art, .row, p, .case-link),
+      .art :is(img, .mini, .phone, .plan-controls button),
+      .mint:before {
+        opacity: 0;
+      }
+    }
+    &[data-reveal="in"] {
+      .art {
+        animation: work-art-in 0.42s var(--ease-change) var(--stagger) both;
+      }
+      .art img {
+        animation: work-shot-in 0.56s var(--ease-change)
+          calc(var(--stagger) + 0.08s) both;
+      }
+      .mini {
+        animation: work-panel-in 0.52s var(--spring)
+          calc(var(--stagger) + 0.24s) both;
+      }
+      .phone {
+        animation: work-phone-in 0.6s var(--spring)
+          calc(var(--stagger) + 0.12s) both;
+      }
+      .mint:before {
+        animation: work-orbit-in 0.9s var(--ease-change) var(--stagger) both;
+      }
+      .plan-controls button {
+        animation: work-pop-in 0.4s var(--spring)
+          calc(var(--stagger) + 0.44s) both;
+      }
+      .plan-controls button + button {
+        animation-delay: calc(var(--stagger) + 0.52s);
+      }
+      > :is(.row, p, .case-link) {
+        animation: work-text-in 0.36s var(--ease-change)
+          calc(var(--stagger) + 0.16s) both;
+      }
+      > p {
+        animation-delay: calc(var(--stagger) + 0.2s);
+      }
+      > .case-link {
+        animation-delay: calc(var(--stagger) + 0.24s);
+      }
+    }
+  }
+  @media (min-width: 621px) {
+    .c-portfolio .grid > div + div {
+      --stagger: 0.1s;
+    }
+  }
+}
+@keyframes work-art-in {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+    scale: 0.97;
+  }
+}
+@keyframes work-shot-in {
+  from {
+    opacity: 0;
+    translate: 6% 16%;
+    rotate: 6deg;
+  }
+}
+@keyframes work-panel-in {
+  from {
+    opacity: 0;
+    translate: 0 45%;
+    scale: 0.9;
+  }
+}
+@keyframes work-phone-in {
+  from {
+    opacity: 0;
+    translate: 0 32%;
+    rotate: -8deg;
+  }
+}
+@keyframes work-orbit-in {
+  from {
+    opacity: 0;
+    rotate: -24deg;
+    scale: 0.86;
+  }
+}
+@keyframes work-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes work-text-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}

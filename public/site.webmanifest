@@ -1,20 +1,27 @@
 {
-    "name": "Aniket Arora",
-    "short_name": "Aniket Arora",
-    "icons": [{
-            "src": "android-chrome-192x192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "android-chrome-512x512.png",
-            "sizes": "512x512",
-            "type": "image/png"
-        }
-    ],
-    "theme_color": "#1d3f4e",
-    "background_color": "#1d3f4e",
-    "display": "standalone",
-    "start_url": "/",
-    "scope": "/"
+  "name": "Aniket Arora",
+  "short_name": "Aniket Arora",
+  "icons": [
+    {
+      "src": "android-chrome-192x192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "android-chrome-512x512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "android-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#254fff",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/"
 }

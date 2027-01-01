@@ -13,6 +13,8 @@ export const indexableRobots: Metadata["robots"] = {
 };
 
 export const siteUrl = "https://aniketarora.be";
+export const email = "arora.aniket@hotmail.com";
+export const emailLink = "mailto:" + email;
 export const siteName = "Aniket Arora";
 export const jobTitle = "Senior Data Scientist";
 export const employer = "IBM Consulting";
@@ -22,7 +24,7 @@ export const twitterHandle = "@AniketArora_1";
 
 export const homeTitle = "Aniket Arora, Senior Data Scientist in Brussels";
 export const homeDescription =
-  "Aniket Arora is a Senior Data Scientist at IBM Consulting in Brussels, working on AI agents, machine learning, and generative AI.";
+  "Explore Aniket Arora’s data science work at IBM Consulting, interactive Formula 1 replay, AI fitness prototype and enterprise case studies.";
 
 export const sameAs = [
   "https://www.linkedin.com/in/aniket-arora/",
@@ -30,7 +32,7 @@ export const sameAs = [
   "https://x.com/AniketArora_1"
 ];
 
-export const contentDate = "2026-11-28";
+export const contentDate = "2027-01-01";
 export const resumeLastModified = "2026-08-23T23:29:59+02:00";
 
 type PageCopy = {

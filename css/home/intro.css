@@ -1,0 +1,363 @@
+@property --lit-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --lit-y {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 38%;
+}
+@property --lit-r {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+.c-portfolio {
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(392px, 41vw, 568px);
+    /* The replay controls sit at the foot of the hero: keep the divider
+       below them clear. */
+    margin-bottom: 24px;
+  }
+  article {
+    position: relative;
+    z-index: 1;
+    width: 47%;
+  }
+  h1 {
+    font-size: clamp(57px, 7.85vw, 108px);
+    line-height: 0.98;
+    letter-spacing: -0.08em;
+    font-weight: 800;
+    margin: 20px 0 24px;
+  }
+  article p {
+    font-size: clamp(15px, 1.52vw, 21px);
+    line-height: 1.55;
+    letter-spacing: -0.035em;
+    max-width: 20em;
+    color: var(--muted);
+  }
+  article p b {
+    color: var(--emphasis);
+    font-weight: 750;
+  }
+  #portrait .portrait-blob {
+    position: absolute;
+    inset: 0;
+    width: 90%;
+    height: 100%;
+    margin: auto;
+    fill: var(--blue-fill);
+    pointer-events: none;
+  }
+  #portrait {
+    justify-self: center;
+    position: relative;
+    width: min(78%, 320px);
+    background: var(--bg);
+  }
+  #portrait img {
+    display: block;
+    width: 90%;
+    margin: auto;
+  }
+  #portrait img:first-of-type {
+    filter: grayscale(1) contrast(0.9);
+  }
+  /* The colour photo is lit by a circle that grows from the pointer. The
+     script sets --at-x/--at-y and --reach (the farthest corner; 145% of
+     circle()'s reference reaches every corner from any point). Lighting
+     starts at the pointer, so only the radius moves; going out also
+     drifts the centre to where the pointer left, in 2/3 the time. */
+  #portrait {
+    --at-x: 50%;
+    --at-y: 38%;
+    --reach: 145%;
+  }
+  #portrait img + img {
+    position: absolute;
+    inset: 0;
+    --lit-x: var(--at-x);
+    --lit-y: var(--at-y);
+    --lit-r: var(--reach);
+    clip-path: circle(var(--lit-r) at var(--lit-x) var(--lit-y));
+    transition: --lit-r 0.9s cubic-bezier(0.5, 0, 0.15, 1);
+  }
+  #portrait[data-lit="false"] img + img {
+    --lit-r: 0px;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-property: --lit-r, --lit-x, --lit-y;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #portrait:not(:hover) img + img {
+      --lit-r: 0px;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transition-property: --lit-r, --lit-x, --lit-y;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #portrait img + img {
+      transition: none !important;
+    }
+  }
+  @media (max-width: 850px) {
+    .hero {
+      min-height: 352px;
+      padding-block: 24px 0;
+    }
+    article p {
+      max-width: 17em;
+    }
+  }
+  @media (max-width: 620px) {
+    .hero {
+      display: block;
+      padding-block: 32px 0;
+    }
+    article {
+      width: 100%;
+    }
+    h1 {
+      font-size: 14vw;
+      margin: 16px 0 16px;
+    }
+    h1 {
+      word-spacing: 0.14em;
+    }
+    article p {
+      max-width: 22em;
+      font-size: 16px;
+    }
+    #portrait {
+      width: 60%;
+    }
+  }
+}
+.c-portfolio {
+  .location {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 650 13px Manrope;
+    color: var(--caption);
+    border: 0;
+    background: none;
+    padding: 8px 0;
+  }
+  .location [role="tooltip"] {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    border-radius: 8px;
+    background: var(--inverse);
+    color: var(--on-inverse);
+    white-space: nowrap;
+    padding: 8px 8px;
+    font-size: 12px;
+    z-index: 2;
+  }
+  .flag {
+    width: 28px;
+    height: 24px;
+    overflow: visible;
+  }
+  .stripe {
+    stroke: var(--hairline);
+    stroke-width: 1.4px;
+  }
+  h1 span,
+  h1 em,
+  h2 em {
+    display: inline-block;
+  }
+  #portrait {
+    border: 0;
+    padding: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(h1, h2):hover em {
+      animation: period 0.52s ease;
+    }
+
+    .flag {
+      transform-origin: left center;
+      transition: scale 0.25s ease;
+    }
+    .stripe {
+      transform-origin: left center;
+      animation: wave 2.2s linear infinite;
+    }
+    .location[aria-expanded="true"] .flag {
+      scale: 1.14;
+    }
+  }
+}
+@keyframes period {
+  32% {
+    translate: 0 -0.14em;
+    scale: 1.2;
+  }
+  65% {
+    translate: 0 0.04em;
+    scale: 0.92;
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    d: path("M0 5 C12 -5 24 15 36 5 V25 C24 35 12 15 0 25 Z");
+    transform: skewY(-2deg);
+  }
+  25% {
+    d: path("M0 5 C12 0 24 0 36 9 V29 C24 20 12 20 0 25 Z");
+    transform: skewY(2deg);
+  }
+  50% {
+    d: path("M0 5 C12 15 24 -5 36 5 V25 C24 15 12 35 0 25 Z");
+    transform: skewY(5deg);
+  }
+  75% {
+    d: path("M0 5 C12 10 24 10 36 1 V21 C24 30 12 30 0 25 Z");
+    transform: skewY(0deg);
+  }
+}
+@media (min-width: 621px) {
+  .c-portfolio h1 span {
+    display: block;
+  }
+}
+
+.c-portfolio .hero .work-cta {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  background: var(--blue-fill);
+  color: var(--on-fill);
+  font-weight: 750;
+}
+.c-portfolio .hero .work-cta:hover {
+  background: var(--inverse);
+  color: var(--on-inverse);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .c-portfolio .hero .work-cta {
+    transition: scale 0.4s var(--spring);
+  }
+  .c-portfolio .hero .work-cta:active {
+    scale: 0.96;
+    transition: scale 0.1s var(--ease-press);
+  }
+}
+.c-portfolio {
+  #portrait canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #portrait img {
+    position: relative;
+  }
+  #portrait img + img {
+    position: absolute;
+  }
+  .keyword {
+    background: none;
+    color: var(--blue);
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+    position: relative;
+  }
+  .keyword span,
+  .city-map {
+    position: absolute;
+    z-index: 3;
+    width: 176px;
+    bottom: 110%;
+    left: 0;
+    background: var(--deep);
+    color: white;
+    padding: 12px;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    border-radius: 14px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .keyword svg,
+  .city-map svg {
+    display: block;
+    width: 100%;
+    height: 76px;
+    margin-bottom: 8px;
+  }
+  .keyword svg {
+    fill: none;
+    stroke: #80b3ff;
+  }
+  .keyword path + path {
+    stroke: #87efd3;
+  }
+  .city-map {
+    bottom: auto;
+    top: 100%;
+    z-index: 5;
+  }
+  @media (max-width: 620px) {
+    #about > div:first-of-type {
+      position: relative;
+    }
+    .keyword {
+      position: static;
+    }
+    .keyword span {
+      bottom: 28%;
+      left: 10%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .keyword path:first-child {
+      stroke-dasharray: 1;
+      animation: draw-keyword 0.65s ease-out;
+    }
+    .city-map circle {
+      animation: pulse-city 1.2s ease-out infinite;
+    }
+  }
+}
+@keyframes draw-keyword {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes pulse-city {
+  from {
+    stroke: #254fff;
+    stroke-width: 1;
+  }
+  to {
+    stroke: transparent;
+    stroke-width: 18;
+  }
+}
+.c-portfolio .hero .hero-result {
+  white-space: nowrap;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  font-weight: 650;
+}
+.c-portfolio .hero .hero-result:hover {
+  color: var(--ink);
+}
