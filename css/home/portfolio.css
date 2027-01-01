@@ -334,7 +334,6 @@
     }
     .art,
     .mini,
-    #portrait img + img,
     .contact a,
     #order b {
       transition:

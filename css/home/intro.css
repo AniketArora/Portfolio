@@ -1,3 +1,18 @@
+@property --lit-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --lit-y {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 38%;
+}
+@property --lit-r {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
 .c-portfolio {
   .hero {
     position: relative;
@@ -41,9 +56,6 @@
     pointer-events: none;
   }
   #portrait {
-    cursor: pointer;
-  }
-  #portrait {
     justify-self: center;
     position: relative;
     width: min(78%, 320px);
@@ -57,10 +69,41 @@
   #portrait img:first-of-type {
     filter: grayscale(1) contrast(0.9);
   }
+  /* The colour photo is lit by a circle that grows from the pointer. The
+     script sets --at-x/--at-y and --reach (the farthest corner; 145% of
+     circle()'s reference reaches every corner from any point). Lighting
+     starts at the pointer, so only the radius moves; going out also
+     drifts the centre to where the pointer left, in 2/3 the time. */
+  #portrait {
+    --at-x: 50%;
+    --at-y: 38%;
+    --reach: 145%;
+  }
   #portrait img + img {
     position: absolute;
     inset: 0;
-    clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+    --lit-x: var(--at-x);
+    --lit-y: var(--at-y);
+    --lit-r: var(--reach);
+    clip-path: circle(var(--lit-r) at var(--lit-x) var(--lit-y));
+    transition: --lit-r 0.9s cubic-bezier(0.5, 0, 0.15, 1);
+  }
+  #portrait[data-lit="false"] img + img {
+    --lit-r: 0px;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-property: --lit-r, --lit-x, --lit-y;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #portrait:not(:hover) img + img {
+      --lit-r: 0px;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transition-property: --lit-r, --lit-x, --lit-y;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #portrait img + img {
+      transition: none !important;
+    }
   }
   @media (max-width: 850px) {
     .hero {
@@ -224,36 +267,6 @@
   }
   #portrait img + img {
     position: absolute;
-    transition: none;
-  }
-  #portrait input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    cursor: ew-resize;
-    opacity: 0;
-    touch-action: pan-y;
-  }
-  #portrait:focus-within {
-    outline: 3px solid var(--blue);
-    outline-offset: 6px;
-  }
-  #portrait span {
-    display: grid;
-    place-items: center;
-    background: var(--surface);
-    border-radius: 50%;
-    position: absolute;
-    color: var(--blue);
-    left: var(--cut);
-    bottom: 10%;
-    width: 32px;
-    height: 32px;
-    transform: translateX(-50%);
-    box-shadow: 0 2px 14px var(--shadow);
-    pointer-events: none;
   }
   .keyword {
     background: none;

@@ -57,14 +57,26 @@ test("explore project grid and graph", async ({ page }) => {
   await expect(links).toHaveCount(count);
 });
 
-test("interactive biography and career", async ({ page }) => {
+test("interactive biography and career", async ({ page, isMobile }) => {
   await page.locator(".location").click();
   await expect(page.locator(".city-map")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.locator(".keyword").first().click();
   await expect(page.getByRole("tooltip")).toContainText("forecast");
-  await page.locator("#portrait input").press("End");
-  await expect(page.locator("#portrait input")).toHaveValue("100");
+  // The colour photo is lit by a circle: hovering lights it on desktop;
+  // on touch it starts lit (here, with reduced motion) and a tap puts it out.
+  const reveal = page.locator("#portrait img + img");
+  const dark = /circle\(0(px|%)/;
+  const clip = () => reveal.evaluate((img) => getComputedStyle(img).clipPath);
+  if (isMobile) {
+    await expect.poll(clip).not.toMatch(dark);
+    await page.locator("#portrait").tap();
+    await expect.poll(clip).toMatch(dark);
+  } else {
+    await expect.poll(clip).toMatch(dark);
+    await page.locator("#portrait").hover();
+    await expect.poll(clip).not.toMatch(dark);
+  }
   await page
     .locator(".skills")
     .getByText("Data science", { exact: true })
@@ -134,6 +146,19 @@ test("selected work assembles when scrolled into view", async ({ page }) => {
   await page.goto("/#work");
   await expect(cards.first()).toBeVisible();
   await expect(cards.first()).not.toHaveAttribute("data-reveal", "ready");
+});
+
+test("on touch the portrait lights up once it scrolls into view", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "Fine pointers light it on hover instead.");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  const portrait = page.locator("#portrait");
+  await expect(portrait).toHaveAttribute("data-lit", "false");
+  await portrait.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await expect(portrait).toHaveAttribute("data-lit", "true");
 });
 
 test("the race preview wraps from the last lap back to lap 1", async ({

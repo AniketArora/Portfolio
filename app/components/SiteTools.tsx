@@ -157,7 +157,7 @@ export default function SiteTools({
           ? "Copy"
           : target.closest('#play[aria-label="Play replay"]')
             ? "Play"
-            : target.closest('#portrait, #hit, input[type="range"]')
+            : target.closest('#hit, input[type="range"]')
               ? "Drag"
               : target.closest('a[href^="/projects/"]') &&
                   !target.closest(".c-projects__entry, dialog")
