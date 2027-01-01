@@ -18,6 +18,14 @@
   --muted: #475367;
   --line: #dfe4ed;
   --line-strong: #cdd4df;
+  /* Finer text and control shades the light design uses; dark maps them
+     onto the tokens above. */
+  --copy: #4b586a;
+  --caption: #566175;
+  --emphasis: #111b2b;
+  --control-ink: #17233a;
+  --control-line: #dfe5f1;
+  --hover-tint: #edf3ff;
   /* Brand: --blue for text, strokes and small marks; --blue-fill behind white text */
   --blue: #254fff;
   --blue-fill: #254fff;
@@ -156,6 +164,12 @@ img {
   --muted: #a1acc0;
   --line: #243049;
   --line-strong: #34415c;
+  --copy: var(--muted);
+  --caption: var(--muted);
+  --emphasis: var(--ink);
+  --control-ink: var(--ink);
+  --control-line: var(--line);
+  --hover-tint: var(--tint);
   --blue: #8fa8ff;
   --blue-fill: #3159ff;
   --inverse: #e8edf6;

@@ -72,7 +72,7 @@
   }
   .grid p,
   details p {
-    color: var(--muted);
+    color: var(--copy);
     line-height: 1.65;
   }
   footer {
@@ -128,7 +128,7 @@
   .split p,
   .contact p {
     line-height: 1.65;
-    color: var(--muted);
+    color: var(--copy);
     max-width: 48ch;
     margin-top: 12px;
   }

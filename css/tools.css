@@ -140,7 +140,7 @@
   text-decoration: none;
 }
 .palette a:is([aria-selected="true"], :hover, :focus) {
-  background: var(--tint);
+  background: var(--hover-tint);
   color: var(--blue);
 }
 @media (max-width: 1100px) {

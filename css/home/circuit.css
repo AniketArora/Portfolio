@@ -93,8 +93,8 @@
     gap: 8px;
   }
   #play {
-    border: 1px solid var(--line);
-    color: var(--ink);
+    border: 1px solid var(--control-line);
+    color: var(--control-ink);
     background: color-mix(in srgb, var(--surface) 96%, transparent);
     border-radius: 50%;
     width: 36px;

@@ -136,7 +136,7 @@
   .c-privacy-footer button {
     min-height: 32px;
     gap: 6px;
-    color: var(--muted);
+    color: var(--caption);
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
