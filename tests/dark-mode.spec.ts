@@ -305,17 +305,29 @@ test("clicks during the theme reveal still switch the theme", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.getByRole("button", { name: "Decline" }).click();
+  // A slow CPU, as on CI, so a quick second click lands before the first
+  // reveal has applied its theme.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
   const toggle = page.getByRole("button", { name: "Dark theme" });
   const box = (await toggle.boundingBox())!;
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
+  const html = page.locator("html");
   // Raw mouse clicks: no waiting for the reveal overlay to clear.
+  // Two quick clicks, before the first reveal has applied its theme.
   await page.mouse.click(x, y);
-  await expect(page.locator("html")).toHaveClass(/is-theming/);
   await page.mouse.click(x, y);
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(html).not.toHaveClass(/is-theming/);
+  // A click while the reveal plays over the page, which Chrome sends to
+  // <html>.
+  await page.mouse.click(x, y);
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.mouse.click(x, y);
+  await expect(html).toHaveAttribute("data-theme", "dark");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("html")).not.toHaveClass(/is-theming/);
+  await expect(html).not.toHaveClass(/is-theming/);
 });
 
 test("a paused replay repaints its trails in the new theme", async ({

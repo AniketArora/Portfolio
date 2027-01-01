@@ -2,9 +2,20 @@
 
 import { useEffect, useSyncExternalStore, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
-import { getTheme, onThemeChange, setTheme, watchTheme } from "../../lib/theme";
+import {
+  getTheme,
+  onThemeChange,
+  setTheme,
+  watchTheme,
+  type Theme,
+} from "../../lib/theme";
 
+// The running reveal, the theme it is heading to and its click handler.
+// A reveal applies its theme a moment after the click, so a second click
+// must toggle from where the first is heading, not from the page.
 let reveal: ViewTransition | undefined;
+let heading: Theme | undefined;
+let retarget: ((click: globalThis.MouseEvent) => void) | undefined;
 
 export default function ThemeToggle() {
   // The icon follows html[data-theme] in css/tools.css, so it is right before
@@ -15,7 +26,7 @@ export default function ThemeToggle() {
   useEffect(watchTheme, []);
 
   function toggle(event: MouseEvent<HTMLButtonElement>) {
-    const next = getTheme() === "dark" ? "light" : "dark";
+    const next = (heading ?? getTheme()) === "dark" ? "light" : "dark";
     const root = document.documentElement;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || !document.startViewTransition) {
@@ -37,22 +48,27 @@ export default function ThemeToggle() {
     const button = event.currentTarget;
     // While a view transition runs, Chrome sends every click to <html>.
     // Hand the ones that land on the toggle back to it.
-    const retarget = (click: globalThis.MouseEvent) => {
+    if (retarget) root.removeEventListener("click", retarget);
+    const handback = (click: globalThis.MouseEvent) => {
       const { left, right, top, bottom } = button.getBoundingClientRect();
       const { clientX: x, clientY: y } = click;
       if (click.target === root && x >= left && x <= right && y >= top && y <= bottom)
         button.click();
     };
-    root.addEventListener("click", retarget);
+    retarget = handback;
+    root.addEventListener("click", handback);
     const transition = document.startViewTransition(() => {
       flushSync(() => setTheme(next));
     });
     reveal = transition;
+    heading = next;
     // A click during a reveal skips it and starts a new one, so only the
     // latest reveal may end the theming state.
     transition.finished.finally(() => {
-      root.removeEventListener("click", retarget);
-      if (reveal === transition) root.classList.remove("is-theming");
+      root.removeEventListener("click", handback);
+      if (reveal !== transition) return;
+      root.classList.remove("is-theming");
+      [reveal, heading, retarget] = [undefined, undefined, undefined];
     });
   }
 
