@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   ViewTransition,
+  type AnimationEvent,
   type FocusEvent,
   type PointerEvent,
 } from "react";
@@ -69,7 +70,8 @@ export default function WorkoutPreview() {
     }
   }
 
-  // Hovering (mouse) or keyboard-focusing the card plays the next step once:
+  // Hovering (mouse), keyboard-focusing or scrolling the card into view plays
+  // the next step once:
   // the button presses itself and the next exercise is ticked off. It never
   // completes the plan; that stays a deliberate click.
   function preview() {
@@ -106,6 +108,10 @@ export default function WorkoutPreview() {
           if (event.pointerType === "mouse") preview();
         }}
         onPointerLeave={settle}
+        onAnimationEnd={(event: AnimationEvent) => {
+          // The phone has risen into place on scroll (WorkReveal).
+          if (event.animationName === "work-phone-in") preview();
+        }}
         onFocus={(event: FocusEvent<HTMLDivElement>) => {
           if (
             !event.currentTarget.contains(event.relatedTarget) &&

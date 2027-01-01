@@ -362,69 +362,107 @@
     translate: 0 0.35em;
   }
 }
-/* Scroll-linked depth for the selected work. Cards settle in as they enter,
-   then the product layers drift at different rates while the page scrolls. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .c-portfolio {
-      .grid > div {
-        view-timeline: --work-card block;
-        animation: work-rise var(--ease-change) both;
-        animation-timeline: --work-card;
-        animation-range: entry 5% cover 32%;
-      }
-      .grid > div:last-child {
-        animation-range: entry 20% cover 40%;
-      }
-      .art img,
-      .mini,
-      .phone,
+/* Selected work assembles as it scrolls into view, like the logo does on load.
+   app/components/WorkReveal.tsx arms cards below the fold with
+   data-reveal="ready" and flips them to "in" when they enter the screen. */
+@media (prefers-reduced-motion: no-preference) {
+  .c-portfolio .grid > div {
+    --stagger: 0s;
+    &[data-reveal="ready"] {
+      > :is(.art, .row, p, .case-link),
+      .art :is(img, .mini, .phone, .plan-controls button),
       .mint:before {
-        animation: linear both;
-        animation-timeline: --work-card;
-        animation-range: cover;
+        opacity: 0;
+      }
+    }
+    &[data-reveal="in"] {
+      .art {
+        animation: work-art-in 0.42s var(--ease-change) var(--stagger) both;
       }
       .art img {
-        animation-name: work-depth-back;
+        animation: work-shot-in 0.56s var(--ease-change)
+          calc(var(--stagger) + 0.08s) both;
       }
-      .mini,
+      .mini {
+        animation: work-panel-in 0.52s var(--spring)
+          calc(var(--stagger) + 0.24s) both;
+      }
       .phone {
-        animation-name: work-depth-front;
+        animation: work-phone-in 0.6s var(--spring)
+          calc(var(--stagger) + 0.12s) both;
       }
       .mint:before {
-        animation-name: work-orbit;
+        animation: work-orbit-in 0.9s var(--ease-change) var(--stagger) both;
+      }
+      .plan-controls button {
+        animation: work-pop-in 0.4s var(--spring)
+          calc(var(--stagger) + 0.44s) both;
+      }
+      .plan-controls button + button {
+        animation-delay: calc(var(--stagger) + 0.52s);
+      }
+      > :is(.row, p, .case-link) {
+        animation: work-text-in 0.36s var(--ease-change)
+          calc(var(--stagger) + 0.16s) both;
+      }
+      > p {
+        animation-delay: calc(var(--stagger) + 0.2s);
+      }
+      > .case-link {
+        animation-delay: calc(var(--stagger) + 0.24s);
       }
     }
   }
+  @media (min-width: 621px) {
+    .c-portfolio .grid > div + div {
+      --stagger: 0.1s;
+    }
+  }
 }
-@keyframes work-rise {
+@keyframes work-art-in {
   from {
-    opacity: 0.25;
-    translate: 0 56px;
+    opacity: 0;
+    translate: 0 32px;
     scale: 0.97;
   }
 }
-@keyframes work-depth-back {
+@keyframes work-shot-in {
   from {
-    translate: 0 9%;
-  }
-  to {
-    translate: 0 -5%;
+    opacity: 0;
+    translate: 6% 16%;
+    rotate: 6deg;
   }
 }
-@keyframes work-depth-front {
+@keyframes work-panel-in {
   from {
-    translate: 0 16%;
-  }
-  to {
-    translate: 0 -4%;
+    opacity: 0;
+    translate: 0 45%;
+    scale: 0.9;
   }
 }
-@keyframes work-orbit {
+@keyframes work-phone-in {
   from {
-    rotate: -10deg;
+    opacity: 0;
+    translate: 0 32%;
+    rotate: -8deg;
   }
-  to {
-    rotate: 8deg;
+}
+@keyframes work-orbit-in {
+  from {
+    opacity: 0;
+    rotate: -24deg;
+    scale: 0.86;
+  }
+}
+@keyframes work-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes work-text-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
   }
 }

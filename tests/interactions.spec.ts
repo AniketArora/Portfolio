@@ -110,3 +110,28 @@ test("both demos fit the work section at narrow widths", async ({ page }) => {
     }
   }
 });
+
+test("selected work assembles when scrolled into view", async ({ page }) => {
+  const cards = page.locator(".work .grid > div");
+  // Reduced motion (the suite default) never hides or animates the cards.
+  await expect(cards.first()).not.toHaveAttribute("data-reveal");
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  await expect(cards.first()).toHaveAttribute("data-reveal", "ready");
+  await page.locator("#work .grid").scrollIntoViewIfNeeded();
+  await expect(cards.first()).toHaveAttribute("data-reveal", "in");
+  await expect(page.locator(".mini")).toHaveCSS("opacity", "1");
+  // Once assembled, the previews play their demo: one lap and one exercise.
+  await expect(page.locator(".race-lap")).toContainText("Lap 2 / 8");
+  await expect(page.locator(".progress-ring")).toContainText("1/6");
+
+  // Leaving through the bottom re-arms the card for the next scroll down.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(cards.first()).toHaveAttribute("data-reveal", "ready");
+
+  // Cards already on screen when the page loads are never hidden.
+  await page.goto("/#work");
+  await expect(cards.first()).toBeVisible();
+  await expect(cards.first()).not.toHaveAttribute("data-reveal", "ready");
+});

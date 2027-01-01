@@ -87,7 +87,8 @@ export default function RacePreview() {
     return () => cancelAnimationFrame(frame);
   }, [lap]);
 
-  // Hovering the card (mouse) or keyboard-focusing into it races one lap:
+  // Hovering the card (mouse), keyboard-focusing into it or scrolling it into
+  // view races one lap:
   // the cars go round, then the lap counter ticks over and standings settle.
   useEffect(() => {
     const card = circuit.current!.closest<HTMLElement>(".art");
@@ -124,13 +125,19 @@ export default function RacePreview() {
       )
         play();
     }
+    // Once the panel has assembled on scroll (WorkReveal), race one lap too.
+    function assembled(event: AnimationEvent) {
+      if (event.animationName === "work-panel-in") play();
+    }
     card.addEventListener("pointerenter", enter);
     card.addEventListener("focusin", focus);
+    card.addEventListener("animationend", assembled);
     return () => {
       cancelAnimationFrame(lapRun.current);
       lapRun.current = 0;
       card.removeEventListener("pointerenter", enter);
       card.removeEventListener("focusin", focus);
+      card.removeEventListener("animationend", assembled);
     };
   }, []);
 

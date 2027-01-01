@@ -10,6 +10,7 @@ import Navigation from "./components/Navigation";
 import RaceReplay from "./components/RaceReplay";
 import RacePreview from "./components/RacePreview";
 import WorkoutPreview from "./components/WorkoutPreview";
+import WorkReveal from "./components/WorkReveal";
 import Impact from "./components/Impact";
 import CopyEmail from "./components/CopyEmail";
 import Portfolio from "./components/Portfolio";
@@ -102,6 +103,7 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
       <section className="work" id="work">
         <span className="legacy-anchor" id="OtherProjects" aria-hidden="true" />
         <span className="legacy-anchor" id="Projects" aria-hidden="true" />
+        <WorkReveal />
         <div className="work-heading">
           <h2>
             Selected work<em>.</em>
