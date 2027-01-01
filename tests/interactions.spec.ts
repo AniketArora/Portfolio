@@ -135,3 +135,101 @@ test("selected work assembles when scrolled into view", async ({ page }) => {
   await expect(cards.first()).toBeVisible();
   await expect(cards.first()).not.toHaveAttribute("data-reveal", "ready");
 });
+
+test("the race preview wraps from the last lap back to lap 1", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const lap = page.locator(".race-lap");
+  await page.getByLabel("Race lap").press("End");
+  await expect(lap).toContainText("Lap 8 / 8");
+  // Let the slider's own animation settle before the hover lap starts.
+  await page.waitForTimeout(500);
+  await page.locator(".work .art").first().hover();
+  await expect(lap).toContainText("Lap 1 / 8");
+  expect(errors).toEqual([]);
+});
+
+test("the workout demo keeps cycling and never completes the plan", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  const card = page.locator(".art.mint");
+  const ring = page.locator(".progress-ring");
+  await card.scrollIntoViewIfNeeded();
+  await expect(ring).toContainText("1/6");
+  // Each hover ticks one exercise; one short of the end it starts over.
+  for (const step of ["2/6", "3/6", "4/6", "5/6", "0/6", "1/6"]) {
+    await page.waitForTimeout(600);
+    await card.hover();
+    await expect(ring).toContainText(step);
+    await page.mouse.move(0, 0);
+  }
+});
+
+test("a card peeking in at the bottom of the screen is already shown", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  const card = page.locator(".work .grid > div").first();
+  await expect(card).toHaveAttribute("data-reveal", "ready");
+  const top = await card.evaluate(
+    (el) => el.getBoundingClientRect().top + scrollY,
+  );
+  await page.evaluate(
+    (y) => scrollTo({ top: y - innerHeight + 40, behavior: "instant" }),
+    top,
+  );
+  await expect(card).toHaveAttribute("data-reveal", "in");
+});
+
+test("going back to the work section never hides its cards", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  await page.locator(".work .case-link").first().scrollIntoViewIfNeeded();
+  await page.locator(".work .case-link").first().click();
+  await expect(page).toHaveURL(/\/projects\/pit-wall$/);
+  // Record every card that gets hidden for an entrance after going back.
+  await page.evaluate(() => {
+    const armed: Element[] = ((window as { armed?: Element[] }).armed = []);
+    new MutationObserver((records) => {
+      for (const { target } of records)
+        if ((target as HTMLElement).dataset.reveal === "ready")
+          armed.push(target as Element);
+    }).observe(document.body, {
+      subtree: true,
+      attributeFilter: ["data-reveal"],
+    });
+  });
+  await page.goBack();
+  await expect(page.locator(".work .case-link").first()).toBeInViewport();
+  await page.waitForTimeout(500);
+  // Arming a card below the screen is fine; arming one on screen hid it.
+  const hidden = await page.evaluate(() =>
+    ((window as { armed?: Element[] }).armed ?? [])
+      .filter((card) => {
+        const box = card.getBoundingClientRect();
+        return box.bottom > 0 && box.top < innerHeight;
+      })
+      .map((card) => card.querySelector("h3")?.textContent),
+  );
+  expect(hidden).toEqual([]);
+});
+
+test("printing the home page shows every work card", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  const card = page.locator(".work .grid > div").first();
+  await expect(card).toHaveAttribute("data-reveal", "ready");
+  await page.emulateMedia({ media: "print" });
+  for (const part of await card
+    .locator(":scope > :is(.art, .row, p, .case-link), .mini")
+    .all())
+    await expect(part).toHaveCSS("opacity", "1");
+});

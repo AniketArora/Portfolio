@@ -248,15 +248,17 @@
   }
 }
 /* Theme toggle: the sun turns away and the moon rises in its place. */
-.site-tools .c-theme[aria-pressed="true"]:not(:hover) {
+[data-theme="dark"] .site-tools .c-theme:not(:hover) {
   color: var(--ink);
 }
 .c-theme :is(.c-theme__sun, .c-theme__moon) {
   transform-box: view-box;
   transform-origin: center;
 }
-.c-theme[aria-pressed="true"] .c-theme__sun,
-.c-theme[aria-pressed="false"] .c-theme__moon {
+/* The icon follows html[data-theme] (set before first paint), not React
+   state, so it never shows the wrong theme before hydration. */
+[data-theme="dark"] .c-theme__sun,
+:root:not([data-theme="dark"]) .c-theme__moon {
   opacity: 0;
   rotate: -90deg;
   scale: 0.5;

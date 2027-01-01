@@ -73,20 +73,22 @@ export default function WorkoutPreview() {
   // Hovering (mouse), keyboard-focusing or scrolling the card into view plays
   // the next step once:
   // the button presses itself and the next exercise is ticked off. It never
-  // completes the plan; that stays a deliberate click.
+  // completes the plan; that stays a deliberate click. One step short of the
+  // end, the demo starts the plan over so it keeps showing progress.
   function preview() {
     if (
       demo.current ||
-      done + 1 >= total ||
+      complete ||
       matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
+    const next = done + 1 < total ? done + 1 : 0;
     setPressed(true);
     demo.current = window.setTimeout(() => {
       setPressed(false);
       setStepped(true);
       setCounts((current) =>
-        current.map((count, i) => (i === index ? count + 1 : count)),
+        current.map((count, i) => (i === index ? next : count)),
       );
       demo.current = window.setTimeout(() => (demo.current = 0), 400);
     }, 160);

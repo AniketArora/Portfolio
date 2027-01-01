@@ -2,79 +2,24 @@
 
 import { useEffect, useSyncExternalStore, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
-import { themeColors, themeKey, type Theme } from "../../lib/theme";
+import { getTheme, onThemeChange, setTheme, watchTheme } from "../../lib/theme";
 
-const systemDark = "(prefers-color-scheme: dark)";
-const listeners = new Set<() => void>();
-
-function current(): Theme {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-}
-
-function system(): Theme {
-  return matchMedia(systemDark).matches ? "dark" : "light";
-}
-
-function stored() {
-  try {
-    const value = localStorage.getItem(themeKey);
-    return value === "light" || value === "dark" ? value : null;
-  } catch {
-    return null;
-  }
-}
-
-// Point the browser chrome colour at the active theme, not just the system one.
-function syncThemeColor(theme: Theme) {
-  document
-    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
-    .forEach((meta) => (meta.content = themeColors[theme]));
-}
-
-function apply(theme: Theme) {
-  document.documentElement.dataset.theme = theme;
-  syncThemeColor(theme);
-  listeners.forEach((listener) => listener());
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
+let reveal: ViewTransition | undefined;
 
 export default function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, current, () => "light");
+  // The icon follows html[data-theme] in css/tools.css, so it is right before
+  // hydration too. This state only drives the pressed state and tooltip.
+  const theme = useSyncExternalStore(onThemeChange, getTheme, () => "light");
   const dark = theme === "dark";
 
-  useEffect(() => {
-    syncThemeColor(current());
-    const media = matchMedia(systemDark);
-    const follow = () => {
-      if (!stored()) apply(system());
-    };
-    const sync = (event: StorageEvent) => {
-      if (event.key === themeKey) apply(stored() ?? system());
-    };
-    media.addEventListener("change", follow);
-    addEventListener("storage", sync);
-    return () => {
-      media.removeEventListener("change", follow);
-      removeEventListener("storage", sync);
-    };
-  }, []);
+  useEffect(watchTheme, []);
 
   function toggle(event: MouseEvent<HTMLButtonElement>) {
-    const next: Theme = dark ? "light" : "dark";
-    try {
-      // Picking the system theme again goes back to following the system.
-      if (next === system()) localStorage.removeItem(themeKey);
-      else localStorage.setItem(themeKey, next);
-    } catch {}
-
+    const next = getTheme() === "dark" ? "light" : "dark";
     const root = document.documentElement;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || !document.startViewTransition) {
-      apply(next);
+      setTheme(next);
       return;
     }
     // Reveal the new theme in a circle that grows from the button.
@@ -89,10 +34,26 @@ export default function ThemeToggle() {
     root.style.setProperty("--reveal-y", y + "px");
     root.style.setProperty("--reveal-r", radius + "px");
     root.classList.add("is-theming");
+    const button = event.currentTarget;
+    // While a view transition runs, Chrome sends every click to <html>.
+    // Hand the ones that land on the toggle back to it.
+    const retarget = (click: globalThis.MouseEvent) => {
+      const { left, right, top, bottom } = button.getBoundingClientRect();
+      const { clientX: x, clientY: y } = click;
+      if (click.target === root && x >= left && x <= right && y >= top && y <= bottom)
+        button.click();
+    };
+    root.addEventListener("click", retarget);
     const transition = document.startViewTransition(() => {
-      flushSync(() => apply(next));
+      flushSync(() => setTheme(next));
     });
-    transition.finished.finally(() => root.classList.remove("is-theming"));
+    reveal = transition;
+    // A click during a reveal skips it and starts a new one, so only the
+    // latest reveal may end the theming state.
+    transition.finished.finally(() => {
+      root.removeEventListener("click", retarget);
+      if (reveal === transition) root.classList.remove("is-theming");
+    });
   }
 
   return (

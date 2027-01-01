@@ -1,5 +1,6 @@
 import race from "../../lib/spa.json";
 import { locate } from "../../lib/telemetry";
+import { getTheme } from "../../lib/theme";
 
 import { createTelemetry } from "./raceTelemetry";
 
@@ -22,9 +23,9 @@ export function createRenderer(
   ctx.setTransform(2, 0, 0, 2, 0, 0);
   let colors: string[] = [];
   let colorTheme: string | undefined;
-  // Re-read the car paints whenever the theme toggle flips data-theme.
+  // Re-read the car paints after a theme change (replayControls redraws then).
   const readColors = () => {
-    const theme = document.documentElement.dataset.theme;
+    const theme = getTheme();
     if (theme === colorTheme && colors.length) return;
     colorTheme = theme;
     colors = cars.map((car) =>

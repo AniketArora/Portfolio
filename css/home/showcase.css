@@ -364,8 +364,9 @@
 }
 /* Selected work assembles as it scrolls into view, like the logo does on load.
    app/components/WorkReveal.tsx arms cards below the fold with
-   data-reveal="ready" and flips them to "in" when they enter the screen. */
-@media (prefers-reduced-motion: no-preference) {
+   data-reveal="ready" and flips them to "in" when they enter the screen.
+   Screen only: a printed page shows every card. */
+@media screen and (prefers-reduced-motion: no-preference) {
   .c-portfolio .grid > div {
     --stagger: 0s;
     &[data-reveal="ready"] {

@@ -5,7 +5,8 @@
   font-weight: 200 800;
 }
 :root {
-  color-scheme: light dark;
+  /* "only" stops Chrome's auto dark mode from darkening the light theme. */
+  color-scheme: only light;
   /* Surfaces */
   --bg: #ffffff;
   --surface: #ffffff;
@@ -149,9 +150,6 @@ img {
 }
 /* The theme script in app/layout.tsx sets data-theme before first paint:
    the stored choice, else the system setting. */
-:root[data-theme="light"] {
-  color-scheme: light;
-}
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0b1120;

@@ -1,5 +1,6 @@
 import race from "../../lib/spa.json";
 import { locate } from "../../lib/telemetry";
+import { onThemeChange } from "../../lib/theme";
 import { createRenderer } from "./raceRenderer";
 
 import { autoStart, autoStartPending, setupStart, sound } from "./raceStart";
@@ -37,6 +38,7 @@ export function setupReplay(stage: HTMLElement) {
     visible = true,
     holding = false,
     running = !reduced.matches;
+  // Lights-out time, taken from the next frame's clock (NaN until then).
   let launched = 0;
   let pinned: number[] = [];
   let activeCorner: SVGTextElement | null = null;
@@ -54,6 +56,7 @@ export function setupReplay(stage: HTMLElement) {
   }
   function tick(now: number) {
     // After lights out the cars pull away over 0.8s instead of jumping to speed.
+    if (Number.isNaN(launched)) launched = now;
     const pull = launched ? Math.min(1, (now - launched) / 800) : 1;
     if (pull === 1) launched = 0;
     if (last)
@@ -93,7 +96,7 @@ export function setupReplay(stage: HTMLElement) {
     },
     () => {
       running = true;
-      launched = reduced.matches ? 0 : performance.now();
+      launched = reduced.matches ? 0 : NaN;
       sync();
     },
   );
@@ -106,7 +109,7 @@ export function setupReplay(stage: HTMLElement) {
       signal,
       () => {
         holding = false;
-        launched = performance.now();
+        launched = NaN;
         sync();
       },
       () => {
@@ -283,6 +286,8 @@ export function setupReplay(stage: HTMLElement) {
   });
   size.observe(stage);
   draw();
+  // Paused or not, the trails repaint in the new theme's car colours.
+  const stopTheme = onThemeChange(draw);
   stage.querySelector<HTMLElement>("#cars")!.hidden = false;
   sync();
   let terrainFrame = 0;
@@ -349,6 +354,7 @@ export function setupReplay(stage: HTMLElement) {
   };
   return () => {
     cancelAnimationFrame(terrainFrame);
+    stopTheme();
     controller.abort();
     visibility.disconnect();
     size.disconnect();

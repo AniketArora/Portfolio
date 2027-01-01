@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { chromium, test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { projects } from "../lib/projects";
 
@@ -217,4 +217,119 @@ test("theme switch animates from the toggle", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("html")).not.toHaveClass(/is-theming/);
   expect(errors).toEqual([]);
+});
+
+// The colour of one screen pixel, as the user would see it, decoded on an
+// ordinary page.
+async function pixel(shot: Page, at: { x: number; y: number }, decoder: Page) {
+  const png = (await shot.screenshot({ clip: { ...at, width: 1, height: 1 } }))
+    .toString("base64");
+  return decoder.evaluate(async (data) => {
+    const image = new Image();
+    image.src = "data:image/png;base64," + data;
+    await image.decode();
+    const canvas = new OffscreenCanvas(1, 1);
+    const context = canvas.getContext("2d")!;
+    context.drawImage(image, 0, 0);
+    return [...context.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+  }, png);
+}
+
+test("Chrome's auto dark mode leaves both themes as designed", async ({
+  page,
+  browserName,
+  baseURL,
+}) => {
+  test.skip(browserName !== "chromium", "Auto dark mode is a Chrome feature");
+  const forced = await chromium.launch({
+    args: ["--blink-settings=forceDarkModeEnabled=true"],
+  });
+  const cases = [
+    { scheme: "light", stored: null, rgb: [255, 255, 255] },
+    { scheme: "dark", stored: "light", rgb: [255, 255, 255] },
+    { scheme: "dark", stored: null, rgb: [11, 17, 32] },
+  ] as const;
+  for (const { scheme, stored, rgb } of cases) {
+    const context = await forced.newContext({ baseURL, colorScheme: scheme });
+    await context.route("https://**/*", (route) => route.abort());
+    if (stored)
+      await context.addInitScript(
+        (theme) => localStorage.setItem("theme", theme),
+        stored,
+      );
+    const forcedPage = await context.newPage();
+    await forcedPage.goto("/missing-page");
+    expect(
+      await pixel(forcedPage, { x: 4, y: 300 }, page),
+      `system ${scheme}, stored ${stored}`,
+    ).toEqual(rgb);
+    await context.close();
+  }
+  await forced.close();
+});
+
+test("the browser bar keeps the chosen theme across navigation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Decline" }).click();
+  await page.getByRole("button", { name: "Dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const metas = page.locator('meta[name="theme-color"]');
+  const colors = () =>
+    metas.evaluateAll((all) => all.map((meta) => meta.getAttribute("content")));
+  expect(await colors()).toEqual(["#254fff", "#254fff"]);
+  await page.locator(".work .case-link").first().click();
+  await expect(page).toHaveURL(/\/projects\/pit-wall$/);
+  expect(await colors()).toEqual(["#254fff", "#254fff"]);
+  await page.goBack();
+  await expect(page.locator(".work")).toBeVisible();
+  expect(await colors()).toEqual(["#254fff", "#254fff"]);
+});
+
+test("the toggle shows the moon before the page hydrates", async ({
+  page,
+}) => {
+  // Without the app's scripts only the inline theme script runs.
+  await page.route("**/_next/static/chunks/**/*.js", (route) => route.abort());
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const toggle = page.locator(".c-theme");
+  await expect(toggle.locator(".c-theme__moon")).toHaveCSS("opacity", "1");
+  await expect(toggle.locator(".c-theme__sun")).toHaveCSS("opacity", "0");
+});
+
+test("clicks during the theme reveal still switch the theme", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Decline" }).click();
+  const toggle = page.getByRole("button", { name: "Dark theme" });
+  const box = (await toggle.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  // Raw mouse clicks: no waiting for the reveal overlay to clear.
+  await page.mouse.click(x, y);
+  await expect(page.locator("html")).toHaveClass(/is-theming/);
+  await page.mouse.click(x, y);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).not.toHaveClass(/is-theming/);
+});
+
+test("a paused replay repaints its trails in the new theme", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Decline" }).click();
+  await page.getByRole("button", { name: "Pause replay" }).click();
+  const trails = page.locator("#trails");
+  const before = await trails.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+  await page.getByRole("button", { name: "Dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).not.toHaveClass(/is-theming/);
+  const after = await trails.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+  expect(after).not.toBe(before);
 });

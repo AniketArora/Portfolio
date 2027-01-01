@@ -69,21 +69,26 @@ export default function RacePreview() {
     const from = progress.current;
     const fromExtra = extra.current;
     const toExtra = Math.round(fromExtra);
-    const start = performance.now();
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    if (
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      (from === lap && fromExtra === toExtra)
+    ) {
+      render(lap, 0);
+      return;
+    }
+    // Time from the frame clock only, so progress never runs below 0.
+    let start: number | undefined;
     function draw(now: number) {
-      const t =
-        reduced.matches || (from === lap && fromExtra === toExtra)
-          ? 1
-          : Math.min(1, (now - start) / 380);
+      start ??= now;
+      const t = Math.min(1, (now - start) / 380);
       const e = 1 - (1 - t) ** 3;
       if (t < 1) {
         render(from + (lap - from) * e, fromExtra + (toExtra - fromExtra) * e);
         frame = requestAnimationFrame(draw);
       } else render(lap, 0);
     }
-    draw(start);
+    frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
   }, [lap]);
 
@@ -101,8 +106,9 @@ export default function RacePreview() {
       const to = from >= laps ? 1 : from + 1;
       const shift = (to - from) * 0.22;
       const revolutions = Math.ceil(1 - shift);
-      const start = performance.now();
+      let start: number | undefined;
       function step(now: number) {
+        start ??= now;
         const t = Math.min(1, (now - start) / 1300);
         const e = ease(t);
         render(from + (to - from) * e, revolutions * e);
