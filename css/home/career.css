@@ -2,7 +2,7 @@
   summary {
     cursor: pointer;
     font-weight: 700;
-    margin-top: 14px;
+    margin-top: 16px;
   }
   details p {
     margin-top: 12px;
@@ -10,7 +10,7 @@
   details summary {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     list-style: none;
   }
   summary::-webkit-details-marker {
@@ -40,7 +40,7 @@
   }
   .notes p {
     font-size: 14px;
-    margin-top: 5px;
+    margin-top: 4px;
   }
   #history {
     position: relative;
@@ -49,9 +49,10 @@
   #history:before {
     content: "";
     position: absolute;
-    top: 14px;
+    top: 16px;
     bottom: 0;
-    left: 6px;
+    /* Centred under the 16px dots: the grid point less half the rail. */
+    left: calc(8px - 1px);
     width: 2px;
     background: linear-gradient(
       var(--blue) var(--progress),
@@ -60,7 +61,7 @@
   }
   #history details {
     position: relative;
-    padding: 0 0 26px 34px;
+    padding: 0 0 24px 32px;
   }
   #history details:last-child {
     padding-bottom: 0;
@@ -70,7 +71,7 @@
     display: block;
     font-size: clamp(16px, 1.65vw, 22px);
     letter-spacing: -0.035em;
-    padding-right: 25px;
+    padding-right: 24px;
   }
   #history small {
     letter-spacing: 0;
@@ -81,8 +82,8 @@
     position: absolute;
     left: 0;
     top: 4px;
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
     border: 2px solid var(--bg);
     box-shadow: 0 0 0 2px var(--dot, var(--rail));
     background: var(--dot, var(--rail));
@@ -92,9 +93,9 @@
     content: "";
     position: absolute;
     right: 2px;
-    top: 21px;
-    width: 14px;
-    height: 14px;
+    top: 20px;
+    width: 16px;
+    height: 16px;
     background:
       linear-gradient(currentColor, currentColor) center/100% 2px no-repeat,
       linear-gradient(currentColor, currentColor) center/2px 100% no-repeat;
@@ -108,7 +109,7 @@
   }
   @media (max-width: 850px) {
     .notes li {
-      gap: 10px;
+      gap: 8px;
     }
     .notes h3 {
       font-size: 16px;
@@ -122,7 +123,7 @@
       padding-bottom: 0;
     }
     #beyond {
-      gap: 6px;
+      gap: 8px;
     }
     #history {
       margin-left: 3px;
@@ -151,7 +152,7 @@
     color: var(--ink);
     background: var(--surface);
     font-weight: 700;
-    padding: 10px 14px;
+    padding: 8px 16px;
     min-height: 44px;
   }
   .skills button:hover {
@@ -166,7 +167,7 @@
     color: var(--blue);
   }
   #history details {
-    scroll-margin-top: 94px;
+    scroll-margin-top: 96px;
   }
   .role-tools {
     font-weight: 650;
@@ -180,11 +181,11 @@
     margin-right: 16px;
     display: inline-block;
     min-height: 32px;
-    padding-block: 6px;
+    padding-block: 8px;
     @media (max-width: 620px), (pointer: coarse) {
       min-height: 44px;
       padding-block: 12px;
-      margin-block: -6px;
+      margin-block: -8px;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -206,8 +207,8 @@
       position: absolute;
       left: -2px;
       top: 2px;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       border: 2px solid var(--blue);
       border-radius: 50%;
       opacity: 0;

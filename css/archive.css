@@ -1,9 +1,9 @@
 .archive {
-  padding-bottom: 50px;
+  padding-bottom: 48px;
 }
 .archive-tabs {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   margin: 0 0 32px;
 }
 .archive button {
@@ -76,7 +76,7 @@
   bottom: 12px;
   color: var(--cover-label-ink);
   background: var(--cover-label);
-  padding: 4px 10px;
+  padding: 4px 8px;
   border-radius: 8px;
   font-size: 13px;
 }
@@ -109,7 +109,7 @@
   margin-top: 24px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 36px 22px;
+  gap: 36px 24px;
 }
 .archive[data-view="Grid"] .c-projects__entry {
   padding: 0;
@@ -121,7 +121,7 @@
   display: flex;
   justify-content: space-between;
   position: relative;
-  margin: 22px 0;
+  margin: 24px 0;
 }
 .network div {
   display: grid;
@@ -152,7 +152,7 @@
 .network button {
   font-size: clamp(12px, 2vw, 16px);
   line-height: 1.25;
-  padding: 10px 4px;
+  padding: 8px 4px;
 }
 @media (max-width: 760px) {
   .archive-tabs button {

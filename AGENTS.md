@@ -36,6 +36,7 @@ When a mistake repeats, add its rule here and enforce it at the highest level th
 | A file that animates with `requestAnimationFrame` takes its times from the frame timestamp, never `performance.now()` or `Date.now()`. | Lint: `portfolio/frame-clock` in `eslint.config.mjs`; test "the race preview wraps from the last lap back to lap 1". |
 | Theme-dependent visuals follow `html[data-theme]` in CSS, so they are right before hydration. | Test "the toggle shows the moon before the page hydrates". |
 | The light theme opts out of Chrome's auto dark mode (`color-scheme: only light`). | Test "Chrome's auto dark mode leaves both themes as designed". |
+| Spacing and component sizes in `css/` sit on Material's 8px grid, with 4px half-steps for small elements. Type, borders, radii, shadows, motion, breakpoints and hairlines of 3px or less are exempt. | Lint: `portfolio/spacing-grid` (`bun run lint --fix` rounds to the grid; check centred geometry by hand). |
 | Content hidden for an entrance animation is hidden on screens only and never while it is on screen. | Tests "a card peeking in…", "going back to the work section…" and "printing the home page…". |
 
 ## Commit & Pull Request Guidelines

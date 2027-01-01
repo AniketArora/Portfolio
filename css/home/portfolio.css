@@ -35,7 +35,7 @@
   .row {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 24px;
   }
   a {
     color: inherit;
@@ -96,13 +96,13 @@
   footer a {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }
   .links a,
   footer a:not(.top) {
     min-height: 32px;
-    padding-block: 6px;
-    margin-block: -6px;
+    padding-block: 8px;
+    margin-block: -8px;
   }
   nav a svg,
   footer a svg {
@@ -113,7 +113,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 7%;
     align-items: start;
-    padding: clamp(42px, 5vw, 76px) 0;
+    padding: clamp(40px, 5vw, 76px) 0;
   }
   #about {
     align-items: center;
@@ -137,12 +137,12 @@
     font-size: 21px;
   }
   .links {
-    margin-top: 22px;
+    margin-top: 24px;
     font-weight: 750;
     color: var(--blue);
   }
   .contact {
-    padding: 42px 0;
+    padding: 40px 0;
     border-top: 1px solid var(--line);
   }
   .contact a {
@@ -152,7 +152,7 @@
     letter-spacing: -0.04em;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     margin-top: 16px;
   }
   .contact a:hover,
@@ -233,7 +233,7 @@
     pointer-events: none;
   }
   footer a:not(.top):after {
-    left: calc(1em + 6px);
+    left: calc(1em + 8px);
   }
   #history a:focus-visible:after,
   footer a:not(.top):focus-visible:after {
@@ -277,7 +277,7 @@
     bottom: calc(100% + 8px);
     width: max-content;
     max-width: min(15rem, 80vw);
-    padding: 6px 10px;
+    padding: 8px 8px;
     border-radius: 8px;
     background: var(--inverse);
     color: var(--on-inverse);

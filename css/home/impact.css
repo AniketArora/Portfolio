@@ -14,7 +14,7 @@
   }
 
   .impact {
-    padding-top: 46px;
+    padding-top: 48px;
   }
   .impact .split {
     width: 100%;
@@ -32,7 +32,7 @@
     color: #dfe7ff;
     border: 1px solid #53617b;
     background: none;
-    padding: 9px 16px;
+    padding: 8px 16px;
     font: 650 13px Manrope;
     flex: 1;
     border-radius: 12px;
@@ -43,7 +43,7 @@
       min-height: 320px;
     }
     #choices button {
-      padding: 9px 12px;
+      padding: 8px 12px;
     }
   }
   @media (max-width: 620px) {
@@ -52,10 +52,10 @@
       grid-template-columns: 1fr 1fr;
     }
     .impact .split {
-      min-height: 410px;
+      min-height: 408px;
     }
     #choices button {
-      padding: 9px 3px;
+      padding: 8px 3px;
     }
   }
 }
@@ -64,7 +64,7 @@
   gap: 8px 28px;
   align-items: center;
   flex-wrap: wrap;
-  padding: 24px 0 42px;
+  padding: 24px 0 40px;
   border-top: 1px solid #354970;
 }
 .c-portfolio .fieldwork h3 {
@@ -200,7 +200,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
   }
   .measure b {
     color: white;
@@ -239,7 +239,7 @@
   .c-query span,
   .c-incidents span {
     display: block;
-    height: 18px;
+    height: 16px;
     background: #87efd3;
   }
   .c-track .c-track__fill {
@@ -279,7 +279,7 @@
   #graphic input {
     width: 100%;
     margin: 0;
-    height: 34px;
+    height: 32px;
     accent-color: #a6c1ff;
     cursor: ew-resize;
   }
@@ -292,26 +292,26 @@
     width: calc(100% / 30);
   }
   .c-latency {
-    margin-top: 5px;
+    margin-top: 4px;
   }
   .c-fleet {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
+    gap: 8px;
   }
   #graphic .c-fleet button {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     justify-items: center;
     gap: 8px 2px;
-    padding: 10px 3px;
+    padding: 8px 3px;
     background: #213255;
   }
   #graphic .c-fleet button:is(:hover, :focus) {
     background: #415780;
   }
   .c-fleet span {
-    width: min(1.7vw, 9px);
+    width: min(1.7vw, 8px);
     aspect-ratio: 1;
     border-radius: 50%;
     background: #ffab8e;

@@ -3,7 +3,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    min-height: clamp(390px, 41vw, 570px);
+    min-height: clamp(392px, 41vw, 568px);
   }
   article {
     position: relative;
@@ -61,7 +61,7 @@
   }
   @media (max-width: 850px) {
     .hero {
-      min-height: 350px;
+      min-height: 352px;
       padding-block: 24px;
     }
     article p {
@@ -71,14 +71,14 @@
   @media (max-width: 620px) {
     .hero {
       display: block;
-      padding-block: 34px 0;
+      padding-block: 32px 0;
     }
     article {
       width: 100%;
     }
     h1 {
       font-size: 14vw;
-      margin: 14px 0 18px;
+      margin: 16px 0 16px;
     }
     h1 {
       word-spacing: 0.14em;
@@ -102,7 +102,7 @@
     color: var(--caption);
     border: 0;
     background: none;
-    padding: 6px 0;
+    padding: 8px 0;
   }
   .location [role="tooltip"] {
     position: absolute;
@@ -112,13 +112,13 @@
     background: var(--inverse);
     color: var(--on-inverse);
     white-space: nowrap;
-    padding: 6px 10px;
+    padding: 8px 8px;
     font-size: 12px;
     z-index: 2;
   }
   .flag {
     width: 28px;
-    height: 23px;
+    height: 24px;
     overflow: visible;
   }
   .stripe {
@@ -190,7 +190,7 @@
 .c-portfolio .hero .work-cta {
   display: inline-block;
   margin-top: 20px;
-  padding: 12px 22px;
+  padding: 12px 24px;
   border-radius: 30px;
   background: var(--blue-fill);
   color: var(--on-fill);

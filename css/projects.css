@@ -47,7 +47,7 @@
 
 .c-projects__nav,
 .c-projects__footer {
-  padding: 21px 0;
+  padding: 20px 0;
   font-size: 14px;
 }
 
@@ -68,13 +68,13 @@
 
 .c-projects__nav a:last-child {
   border: 1px solid var(--line);
-  padding: 9px 16px;
+  padding: 8px 16px;
   border-radius: 30px;
 }
 
 .c-projects__hero,
 .c-projects main > h1 {
-  padding-block: clamp(42px, 6vw, 88px);
+  padding-block: clamp(40px, 6vw, 88px);
 }
 
 .c-projects__hero {
@@ -136,14 +136,14 @@
 .c-projects__tools ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .c-projects__tools li {
-  padding: 2px 10px;
+  padding: 2px 8px;
   border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 13px;
@@ -153,7 +153,7 @@
 }
 
 .c-projects__tools + .c-projects__links {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .c-projects__image {
@@ -174,8 +174,8 @@
 .c-projects__nav a:not(:last-child),
 .c-projects__footer a,
 .c-projects__pager a {
-  padding-block: 7px;
-  margin-block: -7px;
+  padding-block: 8px;
+  margin-block: -8px;
 }
 
 .c-projects__footer a,
@@ -248,7 +248,7 @@
 
 .c-flow button {
   position: relative;
-  padding: 11px 6px;
+  padding: 12px 8px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -266,7 +266,7 @@
   height: 2px;
   background: var(--line);
   position: absolute;
-  left: -33px;
+  left: -32px;
   width: 32px;
   pointer-events: none;
 }
@@ -286,9 +286,9 @@
   top: 0;
   left: 0;
   z-index: 1;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
   border-radius: 50%;
   background: var(--blue-fill);
   box-shadow: 0 0 0 3px var(--bg);
@@ -327,25 +327,25 @@
 .c-preview ol {
   list-style: none;
   padding: 0;
-  margin: 22px 0;
+  margin: 24px 0;
 }
 
 .c-preview li {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-block: 10px;
+  padding-block: 8px;
 }
 
 .c-preview summary {
-  margin-top: 15px;
+  margin-top: 16px;
   color: #abc2ff;
   cursor: pointer;
   font-weight: 700;
 }
 
 .c-race strong {
-  min-width: 54px;
+  min-width: 56px;
 }
 
 .c-race li > span {
@@ -377,7 +377,7 @@
 
 .c-race__stints i {
   position: absolute;
-  inset-block: -5px;
+  inset-block: -4px;
   width: 3px;
   background: var(--blue-fill);
   box-shadow: 0 0 0 1px white;
@@ -414,8 +414,8 @@
 .c-workout__controls select {
   display: block;
   width: 100%;
-  margin-top: 6px;
-  padding: 10px;
+  margin-top: 8px;
+  padding: 8px;
   border: 0;
   border-radius: 6px;
   background: var(--surface);
@@ -440,14 +440,14 @@
 @media (max-width: 900px) {
   .c-flow {
     flex-direction: column;
-    gap: 25px;
+    gap: 24px;
   }
 
   .c-flow button + button::before {
-    top: -26px;
+    top: -24px;
     left: 50%;
     width: 2px;
-    height: 25px;
+    height: 24px;
   }
 }
 
@@ -473,7 +473,7 @@
 
   .c-projects__nav a:last-child {
     position: relative;
-    padding: 8px 11px;
+    padding: 8px 12px;
   }
 
   .c-projects__nav a:last-child::after {
@@ -505,7 +505,7 @@
   }
 
   .c-preview li {
-    gap: 7px;
+    gap: 8px;
   }
 }
 

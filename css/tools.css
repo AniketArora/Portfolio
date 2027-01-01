@@ -24,7 +24,7 @@
   color: var(--blue);
 }
 .site-tools svg {
-  width: 18px;
+  width: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -81,7 +81,7 @@
   pointer-events: none;
   background: var(--blue-fill);
   color: var(--on-fill);
-  padding: 6px 12px;
+  padding: 8px 12px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 750;
@@ -107,13 +107,13 @@
   display: flex;
   border-bottom: 1px solid var(--line);
   padding: 16px;
-  gap: 10px;
+  gap: 8px;
 }
 .palette input {
   flex: 1;
   min-width: 0;
   border: 0;
-  padding: 6px;
+  padding: 8px;
   color: inherit;
   background: transparent;
 }
@@ -153,16 +153,16 @@
 }
 @media (max-width: 450px) {
   .c-projects .c-projects__nav {
-    gap: 5px;
+    gap: 4px;
   }
   .c-projects__nav svg[width] {
-    width: 34px;
+    width: 32px;
   }
   .c-portfolio .c-header nav {
     gap: 4px;
   }
   .c-portfolio .c-header .mail {
-    padding: 9px;
+    padding: 8px;
   }
 }
 @media (max-width: 365px) {
@@ -170,17 +170,17 @@
     display: none;
   }
   .c-projects .c-projects__nav a:last-child {
-    padding: 6px;
+    padding: 8px;
   }
   .site-tools button {
-    width: 26px;
+    width: 24px;
   }
   .c-portfolio .c-header .mail,
   .c-projects .c-projects__nav a {
     white-space: nowrap;
   }
   .c-projects .c-projects__nav svg[width] {
-    width: 30px;
+    width: 32px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -213,7 +213,7 @@
   top: calc(100% + 8px);
   left: 50%;
   translate: -50% 0;
-  padding: 5px 9px;
+  padding: 4px 8px;
   border-radius: 6px;
   background: var(--inverse);
   color: var(--on-inverse);
