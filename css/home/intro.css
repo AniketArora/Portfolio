@@ -4,6 +4,9 @@
     display: flex;
     align-items: center;
     min-height: clamp(392px, 41vw, 568px);
+    /* The replay controls sit at the foot of the hero: keep the divider
+       below them clear. */
+    margin-bottom: 24px;
   }
   article {
     position: relative;
@@ -62,7 +65,7 @@
   @media (max-width: 850px) {
     .hero {
       min-height: 352px;
-      padding-block: 24px;
+      padding-block: 24px 0;
     }
     article p {
       max-width: 17em;
