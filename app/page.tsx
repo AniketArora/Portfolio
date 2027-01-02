@@ -1,3 +1,4 @@
+import LabFeature from "./components/LabFeature";
 import { Portrait, Keyword } from "./components/About";
 import { ViewTransition } from "react";
 import { email, emailLink } from "../lib/site";
@@ -178,6 +179,13 @@ M396 142 C470 155 540 211 540 268 C540 310 520 338 502 372 C479 366 474 359 443 
         </div>
       </section>
 
+      <section id="lab" className="lab">
+        <div className="work-heading">
+          <h2>The Lab<em>.</em></h2>
+          <Link href="/lab">Explore The Lab →</Link>
+        </div>
+        <LabFeature />
+      </section>
       <Impact />
       <section className="split" id="experience">
         <span className="legacy-anchor" id="Experience" aria-hidden="true" />

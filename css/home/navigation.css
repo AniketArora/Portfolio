@@ -31,6 +31,7 @@ body:has(.c-portfolio) {
     fill: var(--blue);
   }
   .mail {
+    white-space: nowrap;
     justify-self: end;
     border: 1px solid var(--line-strong);
     padding: 8px 16px;

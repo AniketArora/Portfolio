@@ -17,7 +17,8 @@
     "next": "16.5.3",
     "node-latex-compiler": "^1.0.3",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "shiki": "^4.8.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

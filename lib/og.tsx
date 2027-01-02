@@ -29,7 +29,7 @@ export function cardImage(kicker: string, title: string, line: string) {
         <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center" }}>
           <div style={{ fontSize: 30, color: brandBlue }}>{kicker}</div>
           <div style={{ display: "flex", fontSize: title === siteName ? 110 : 64, fontWeight: 700, letterSpacing: "-0.05em", marginTop: 16, lineHeight: 1.1 }}>
-            {title}<span style={{ color: brandBlue }}>.</span>
+            {title}{!title.endsWith("?") && <span style={{ color: brandBlue }}>.</span>}
           </div>
           <div style={{ fontSize: 30, marginTop: 22, lineHeight: 1.35, color: "#475367" }}>
             {line}

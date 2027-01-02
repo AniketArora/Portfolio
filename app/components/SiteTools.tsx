@@ -1,5 +1,6 @@
 "use client";
 
+import { experiment } from "../../lib/lab";
 import Link from "next/link";
 import { projectFields, type ProjectField } from "../../lib/projects";
 import {
@@ -66,6 +67,8 @@ const shortcuts: Item[] = [
   { href: "/#about", title: "About me" },
   { href: "/#work", title: "Selected work" },
   { href: "/projects", title: "All projects" },
+  { href: "/lab", title: "The Lab", keywords: "research notebooks" },
+  { href: experiment.path, title: experiment.title, keywords: "lab arXiv Python trends forecasting" },
   { href: "/#impact", title: "Professional impact" },
   { href: "/#experience", title: "Experience and skills" },
   { href: "/#beyond", title: "Beyond work" },
