@@ -4,7 +4,7 @@ import { emailLink } from "../../lib/site";
 import { useEffect, useRef, useState } from "react";
 import { monogramParts } from "../../lib/brand";
 
-const sections = ["About", "Work", "Impact", "Experience", "Beyond"];
+const sections = ["About", "Work", "Lab", "Impact", "Experience", "Beyond"];
 export default function Navigation() {
   const taps = useRef(0);
   const nav = useRef<HTMLElement>(null);
@@ -194,7 +194,7 @@ export default function Navigation() {
             href={"#" + name.toLowerCase()}
             onClick={() => setExpanded(false)}
           >
-            {name === "Beyond" ? "Beyond work" : name}
+            {name === "Beyond" ? "Beyond work" : name === "Lab" ? "The Lab" : name}
           </a>
         ))}
         <a href="/resume.pdf" onClick={() => setExpanded(false)}>

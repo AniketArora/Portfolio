@@ -5,6 +5,8 @@
   font-weight: 200 800;
 }
 :root {
+  --lab-orange: #b94514;
+  --lab-purple: #7943b6;
   /* "only" stops Chrome's auto dark mode from darkening the light theme. */
   color-scheme: only light;
   /* Surfaces */
@@ -151,6 +153,8 @@ img {
 /* The theme script in app/layout.tsx sets data-theme before first paint:
    the stored choice, else the system setting. */
 :root[data-theme="dark"] {
+  --lab-orange: #ffa270;
+  --lab-purple: #ca9fff;
   color-scheme: dark;
   --bg: #0b1120;
   --surface: #121a2c;
