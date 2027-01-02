@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { experiment } from "../lib/lab";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -35,6 +36,9 @@ test("audio preference and searchable command palette", async ({ page }) => {
   await page
     .getByRole("combobox", { name: "Search projects and pages" })
     .fill("forecasting");
+  const options = page.getByRole("listbox", { name: "Portfolio results" }).getByRole("option");
+  await expect(options.first()).toHaveText("Financial forecasting");
+  await expect(options.filter({ hasText: experiment.title })).toHaveCount(1);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/projects\/financial-forecasting$/);
   await expect(page.locator("dialog.palette")).toBeHidden();

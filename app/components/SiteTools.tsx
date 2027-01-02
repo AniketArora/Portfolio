@@ -76,6 +76,21 @@ const shortcuts: Item[] = [
   { href: "/resume.pdf", title: "Résumé", keywords: "resume cv" },
 ];
 
+function searchPortfolio(projects: Item[], term: string) {
+  const field = projectFields.find((name) => name.toLowerCase() === term);
+  if (field) return projects.filter((item) => item.fields?.includes(field));
+
+  const titles: Item[] = [];
+  const keywords: Item[] = [];
+  for (const item of [...shortcuts, ...projects]) {
+    const title = item.title.toLowerCase();
+    if (title.includes(term)) titles.push(item);
+    else if ([title, item.keywords].join(" ").toLowerCase().includes(term))
+      keywords.push(item);
+  }
+  return titles.concat(keywords);
+}
+
 export default function SiteTools({
   children,
   projects,
@@ -89,12 +104,7 @@ export default function SiteTools({
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const term = query.trim().toLowerCase().replace(/\s+/g, " ");
-  const field = projectFields.find((name) => name.toLowerCase() === term);
-  const results = field
-    ? projects.filter((item) => item.fields?.includes(field))
-    : [...shortcuts, ...projects].filter((item) =>
-        [item.title, item.keywords].join(" ").toLowerCase().includes(term),
-      );
+  const results = searchPortfolio(projects, term);
 
   function open() {
     setIndex(0);
