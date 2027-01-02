@@ -103,6 +103,8 @@ test("homepage and projects have accessible controls", async ({ page }) => {
   await page.getByRole("button", { name: "Decline" }).click();
   for (const path of [
     "/",
+    "/lab",
+    "/lab/ai-trends",
     "/projects",
     "/projects/apollo-fitness",
     "/projects/pit-wall",
@@ -274,4 +276,46 @@ test("security.txt is plain text and renewed before it expires", async ({
   // leaves time to renew it.
   expect(ahead).toBeGreaterThan(30 * day);
   expect(ahead).toBeLessThan(365 * day);
+});
+
+test("the Lab exposes the Python behind each result", async ({ page, isMobile }) => {
+  await page.getByRole("button", { name: "Decline" }).click();
+  if (isMobile) await page.locator(".menu-toggle").click();
+  await page.locator('nav [href="#lab"]').click();
+  await page.getByText("Explore The Lab").click();
+  await expect(page).toHaveURL(/\/lab$/);
+  await page.locator(".c-lab-feature").click();
+  await expect(page.getByText(/Momentum caught 14 breakouts/)).toBeVisible();
+  await page.getByRole("button", {name: "LLM agents"}).click();
+  await expect(page.locator(".c-watch .c-tip")).toContainText("1,063");
+  await page.getByLabel("Watchlist year").press("ArrowLeft");
+  await expect(page.locator(".c-watch .c-tip")).toContainText("276");
+  await expect(page.locator(".c-watch").getByText("2025", { exact: true })).toHaveCSS("font-weight", "800");
+  const code = page.locator("article code");
+  await expect(code).toHaveCount(6);
+  for (const block of await code.all()) await expect(block).toBeVisible();
+  await expect(page.locator("article details, article [download], article [href*='intent/tweet']")).toHaveCount(0);
+  expect((await page.request.get("/lab/ai-trends.ipynb")).status()).toBe(404);
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(
+    page.viewportSize()!.width,
+  );
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.getByRole("button", { name: "Copy code" }).first().click();
+  const source = await code.first().textContent();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(source);
+  await page.getByRole("button", { name: "Play timeline" }).click();
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await page.getByRole("button", { name: "Reveal 2022" }).click();
+  await expect(page.getByText("2 of 5 broke out")).toBeVisible();
+  await page.getByLabel("Rank by").selectOption("size");
+  await expect(page.getByText("0 of 5 broke out")).toBeVisible();
+  await page.getByLabel("Stop at").selectOption({ label: "Sep 2023" });
+  await page.getByLabel("Rank by").selectOption("momentum");
+  await page.getByRole("button", { name: "Reveal 2024" }).click();
+  await expect(page.getByText("4 of 5 broke out")).toBeVisible();
+  await page.getByLabel(/Minimum growth/).press("ArrowRight");
+  await expect(page.getByText("Minimum growth · 55%")).toBeVisible();
+  await page.getByLabel("All tracked phrases").selectOption("diffusion models");
+  await page.getByRole("button", { name: "2021, 14 papers" }).click();
+  await expect(page.locator(".c-study a").first()).toHaveAttribute("href", /^https:\/\/arxiv.org\/abs\/2/);
 });

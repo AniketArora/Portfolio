@@ -24,7 +24,7 @@ export const twitterHandle = "@AniketArora_1";
 
 export const homeTitle = "Aniket Arora, Senior Data Scientist in Brussels";
 export const homeDescription =
-  "Explore Aniket Arora’s data science work at IBM Consulting, interactive Formula 1 replay, AI fitness prototype and enterprise case studies.";
+  "Explore Aniket Arora’s data science work at IBM Consulting, interactive Formula 1 replay, AI fitness prototype and The Lab’s data science notebooks.";
 
 export const sameAs = [
   "https://www.linkedin.com/in/aniket-arora/",
@@ -32,7 +32,7 @@ export const sameAs = [
   "https://x.com/AniketArora_1"
 ];
 
-export const contentDate = "2027-01-01";
+export const contentDate = "2027-01-02";
 export const resumeLastModified = "2026-08-23T23:29:59+02:00";
 
 type PageCopy = {

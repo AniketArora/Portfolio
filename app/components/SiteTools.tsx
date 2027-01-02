@@ -1,5 +1,6 @@
 "use client";
 
+import { experiment } from "../../lib/lab";
 import Link from "next/link";
 import { projectFields, type ProjectField } from "../../lib/projects";
 import {
@@ -66,12 +67,29 @@ const shortcuts: Item[] = [
   { href: "/#about", title: "About me" },
   { href: "/#work", title: "Selected work" },
   { href: "/projects", title: "All projects" },
+  { href: "/lab", title: "The Lab", keywords: "research notebooks" },
+  { href: experiment.path, title: experiment.title, keywords: "lab arXiv Python trends forecasting" },
   { href: "/#impact", title: "Professional impact" },
   { href: "/#experience", title: "Experience and skills" },
   { href: "/#beyond", title: "Beyond work" },
   { href: "/#contact", title: "Get in touch" },
   { href: "/resume.pdf", title: "Résumé", keywords: "resume cv" },
 ];
+
+function searchPortfolio(projects: Item[], term: string) {
+  const field = projectFields.find((name) => name.toLowerCase() === term);
+  if (field) return projects.filter((item) => item.fields?.includes(field));
+
+  const titles: Item[] = [];
+  const keywords: Item[] = [];
+  for (const item of [...shortcuts, ...projects]) {
+    const title = item.title.toLowerCase();
+    if (title.includes(term)) titles.push(item);
+    else if ([title, item.keywords].join(" ").toLowerCase().includes(term))
+      keywords.push(item);
+  }
+  return titles.concat(keywords);
+}
 
 export default function SiteTools({
   children,
@@ -86,12 +104,7 @@ export default function SiteTools({
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const term = query.trim().toLowerCase().replace(/\s+/g, " ");
-  const field = projectFields.find((name) => name.toLowerCase() === term);
-  const results = field
-    ? projects.filter((item) => item.fields?.includes(field))
-    : [...shortcuts, ...projects].filter((item) =>
-        [item.title, item.keywords].join(" ").toLowerCase().includes(term),
-      );
+  const results = searchPortfolio(projects, term);
 
   function open() {
     setIndex(0);

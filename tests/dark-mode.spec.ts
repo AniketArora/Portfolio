@@ -92,6 +92,8 @@ test("every page meets contrast and has no light patches", async ({
   await page.getByRole("button", { name: "Decline" }).click();
   const paths = [
     "/",
+    "/lab",
+    "/lab/ai-trends",
     "/projects",
     ...projects.map((p) => "/projects/" + p.slug),
     "/missing-page",

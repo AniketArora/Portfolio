@@ -1,0 +1,61 @@
+:is(.c-portfolio, .c-projects) a.c-lab-feature {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 8%;
+  color: var(--ink);
+  text-decoration: none;
+  padding: clamp(24px, 4vw, 56px);
+  margin-top: 24px;
+  background: var(--surface-2);
+  border-radius: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  strong, b {
+    color: var(--blue);
+    font-size: 15px;
+  }
+  h3 {
+    font-size: clamp(26px, 3vw, 40px);
+    letter-spacing: -0.05em;
+    margin: 12px 0;
+  }
+  p {
+    color: var(--copy);
+    margin-bottom: 20px;
+    font-size: 17px;
+  }
+  figure {
+    color: var(--blue);
+    text-align: center;
+    margin: 0;
+  }
+  svg {
+    display: block;
+    margin: auto;
+    width: min(100%, 400px);
+  }
+  figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  &:hover b {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .c-lab-feature:is(:hover, :focus-visible) polyline {
+    stroke-dasharray: 1;
+    animation: trace-trend 1s var(--ease-change);
+  }
+  @keyframes trace-trend {
+    from { stroke-dashoffset: 1; }
+  }
+}

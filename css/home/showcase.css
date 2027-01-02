@@ -1,5 +1,5 @@
 .c-portfolio {
-  .work {
+  :is(.work, .lab) {
     padding: 68px 0;
   }
   .grid {
@@ -166,7 +166,7 @@
     justify-content: space-between;
     margin: 16px 0 8px;
   }
-  .work {
+  :is(.work, .lab) {
     border-top: 1px solid var(--line);
     padding-top: 40px;
   }
@@ -254,7 +254,7 @@
     justify-content: space-between;
   }
   @media (max-width: 850px) {
-    .work {
+    :is(.work, .lab) {
       padding: 48px 0;
     }
     .grid {
@@ -266,7 +266,7 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 36px;
     }
-    .work {
+    :is(.work, .lab) {
       padding-top: 28px;
     }
   }
