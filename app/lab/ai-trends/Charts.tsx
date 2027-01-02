@@ -479,7 +479,7 @@ export function Watchlist() {
           <time
             key={year}
             style={{ left: k * 20 + "%" }}
-            data-current={i === k}
+            data-current={year === years[i]}
           >
             {year}
           </time>

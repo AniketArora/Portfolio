@@ -290,6 +290,7 @@ test("the Lab exposes the Python behind each result", async ({ page, isMobile })
   await expect(page.locator(".c-watch .c-tip")).toContainText("1,063");
   await page.getByLabel("Watchlist year").press("ArrowLeft");
   await expect(page.locator(".c-watch .c-tip")).toContainText("276");
+  await expect(page.locator(".c-watch").getByText("2025", { exact: true })).toHaveCSS("font-weight", "800");
   const code = page.locator("article code");
   await expect(code).toHaveCount(6);
   for (const block of await code.all()) await expect(block).toBeVisible();
